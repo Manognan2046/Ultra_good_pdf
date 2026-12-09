@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 680 500" role="img" aria-labelledby="title description">
+  <title id="title">Kridaz ground discovery window</title>
+  <desc id="description">A framed sports-ground scene with cricket, football and badminton filters.</desc>
+  <defs>
+    <linearGradient id="window-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f8f3"/>
+    </linearGradient>
+    <filter id="window-shadow" x="-15%" y="-15%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="13" stdDeviation="15" flood-color="#147a50" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="18" y="18" width="644" height="464" rx="22" fill="url(#window-fill)" stroke="#dce5df" stroke-width="2" filter="url(#window-shadow)"/>
+  <path d="M20 70h640" fill="none" stroke="#dce5df" stroke-width="2"/>
+  <circle cx="45" cy="45" r="6" fill="#e86e5b"/>
+  <circle cx="66" cy="45" r="6" fill="#e5a33b"/>
+  <circle cx="87" cy="45" r="6" fill="#147a50"/>
+  <rect x="190" y="33" width="300" height="24" rx="12" fill="#f2f6f3" stroke="#dce5df" stroke-width="2"/>
+  <text x="340" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#14251f">KRIDAZ · GROUND DISCOVERY</text>
+  <g transform="translate(60 58) scale(0.9)">
+    <polygon points="530,209 344,316 344,354 530,247" fill="#5e9561" stroke="#14251f" stroke-width="2"/>
+<polygon points="344,316 32,136 32,174 344,354" fill="#78a96b" stroke="#14251f" stroke-width="2"/>
+<polygon points="218,29 530,209 344,316 32,136" fill="#e3f0d7" stroke="#14251f" stroke-width="2" stroke-linejoin="round" />
+<polygon points="221,48 498,208 341,298 64,138" fill="#78b964" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+<polygon points="224,64 470,206 338,282 92,140" fill="#85c875" stroke="#14251f" stroke-width="2" stroke-linejoin="round" />
+<polyline points="359,128 202,218" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="196,62 253,94 144,156 88,124" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="473,222 417,189 309,252 365,284" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="176,74 203,90 137,128 109,112" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="453,234 425,218 358,256 386,272" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="305,186 299,188 294,190 287,191 281,192 275,191 268,190 263,188 258,186 254,183 251,180 249,176 248,172 249,169 251,165 254,162 258,159 263,157 268,155 275,154 281,154 287,154 294,155 299,157 305,159 308,162 312,165 313,169 314,172 313,176 312,180 308,183 305,186" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="281" cy="172" rx="4" ry="2" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<circle cx="235" cy="106" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="186" cy="158" r="5" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="377" cy="185" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="325" cy="238" r="5" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="317" cy="190" r="5" fill="#e86e5b" stroke="#ffffff" stroke-width="2"/>
+<polygon points="152,87 141,80 122,92 133,98" fill="#dcefe1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+<polyline points="141,80 122,92" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="137,82 149,89" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="133,85 144,92" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="129,88 140,94" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="124,90 136,96" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polygon points="429,247 441,254 422,264 410,258" fill="#dcefe1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+<polyline points="441,254 422,264" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="437,256 426,249" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="433,258 422,252" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="428,260 417,254" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="424,263 413,256" fill="none" stroke="#9dbba2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M222 56V-12m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="216" cy="-16" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="222" cy="-16" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="228" cy="-16" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<path d="M482 206V138m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="476" cy="134" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="482" cy="134" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="488" cy="134" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<path d="M81 137V69m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="75" cy="65" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="81" cy="65" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="87" cy="65" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<path d="M341 287V219m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="335" cy="215" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="341" cy="215" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="347" cy="215" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+  </g>
+  <text x="42" y="417" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#52635d">SPORT FILTERS</text>
+  <rect x="42" y="433" width="72" height="28" rx="14" fill="#e8f4e9" stroke="#147a50" stroke-width="2"/><text x="78" y="452" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#14251f">Cricket</text><rect x="126" y="433" width="82" height="28" rx="14" fill="#ffffff" stroke="#dce5df" stroke-width="2"/><text x="167" y="452" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#14251f">Football</text><rect x="220" y="433" width="100" height="28" rx="14" fill="#ffffff" stroke="#dce5df" stroke-width="2"/><text x="270" y="452" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#14251f">Badminton</text>
+  <text x="600" y="451" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#147a50">DISCOVER</text>
+</svg>

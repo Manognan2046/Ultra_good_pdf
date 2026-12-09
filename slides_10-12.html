@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 10–12</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-green);
+    }
+
+    .slide-header {
+      margin-bottom: 14px;
+    }
+
+    .slide-content {
+      margin-bottom: 46px;
+    }
+
+    .slide-10 {
+      --accent: var(--kridaz-green);
+    }
+
+    .scope-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 92px;
+    }
+
+    .scope-title {
+      min-width: 0;
+    }
+
+    .scope-title h1 {
+      margin: 0;
+    }
+
+    .scope-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-right: 10px;
+    }
+
+    .scope-pitch {
+      display: block;
+      width: 184px;
+      height: 104px;
+      object-fit: contain;
+      filter: drop-shadow(0 9px 13px rgb(20 122 80 / 14%));
+    }
+
+    .scope-count {
+      display: grid;
+      width: 88px;
+      height: 88px;
+      align-content: center;
+      justify-items: center;
+      border: 1px solid #d2e8c1;
+      border-radius: 22px;
+      background: #e8f4d8;
+      box-shadow: var(--kridaz-shadow-lifted);
+      color: #315d31;
+    }
+
+    .scope-count strong {
+      padding-bottom: 2px;
+      font-size: 39px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1.1;
+    }
+
+    .scope-count span {
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .module-grid {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .module-tile {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-content: center;
+      align-items: center;
+      gap: 11px;
+      padding: 15px 13px;
+      border: 1px solid #deebe0;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .module-tile.is-spotlight::after {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      width: 7px;
+      height: 7px;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      background: var(--kridaz-amber);
+      box-shadow: 0 0 0 1px #e8c98c;
+      content: "";
+    }
+
+    .module-icon-frame {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--module-accent) 20%, #ffffff);
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--module-accent) 9%, #ffffff);
+      color: var(--module-accent);
+    }
+
+    .module-icon {
+      display: block;
+      width: 29px;
+      height: 29px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .module-copy {
+      min-width: 0;
+    }
+
+    .module-name {
+      margin: 0;
+      color: var(--kridaz-ink);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .module-purpose {
+      margin: 5px 0 0;
+      color: var(--kridaz-muted);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .slide-11 {
+      --accent: var(--kridaz-blue);
+    }
+
+    .technology-layout {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+      gap: 27px;
+    }
+
+    .technology-column,
+    .reason-column {
+      display: grid;
+      min-height: 0;
+      grid-template-rows: 28px minmax(0, 1fr);
+    }
+
+    .technology-heading {
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      color: #60716a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .technology-rows,
+    .reason-rows {
+      display: grid;
+      min-height: 0;
+      grid-template-rows: repeat(9, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .technology-row {
+      display: grid;
+      min-width: 0;
+      align-items: center;
+      padding-right: 8px;
+    }
+
+    .technology-slab {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      height: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 29px 9px 19px;
+      clip-path: polygon(0 8px, 16px 0, calc(100% - 16px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 8px));
+      background: linear-gradient(180deg, var(--slab-top) 0 38%, var(--slab-front) 38% 100%);
+      color: #17362a;
+    }
+
+    .technology-slab::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 14px;
+      height: 100%;
+      background: var(--slab-side);
+      clip-path: polygon(0 0, 100% 8px, 100% calc(100% - 8px), 0 100%);
+      content: "";
+    }
+
+    .technology-layer {
+      min-width: 92px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .technology-name {
+      min-width: 0;
+      color: #38594b;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .reason-row {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: 34px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      padding: 0 15px 0 0;
+      border-bottom: 1px solid #e8edf4;
+      background: linear-gradient(90deg, rgb(37 99 235 / 4%), transparent 48%);
+    }
+
+    .reason-connector {
+      position: relative;
+      display: block;
+      width: 34px;
+      height: 8px;
+    }
+
+    .reason-connector::before {
+      position: absolute;
+      top: 3px;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: #8db4f0;
+      content: "";
+    }
+
+    .reason-connector::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      box-sizing: border-box;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      background: var(--kridaz-blue);
+      content: "";
+    }
+
+    .reason-text {
+      margin: 0;
+      color: #344840;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .slide-12 {
+      --accent: var(--kridaz-amber);
+    }
+
+    .approach-layout {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.62fr);
+      grid-template-rows: minmax(0, 1fr) 126px;
+      gap: 13px 26px;
+    }
+
+    .cycle-panel,
+    .timeline-panel,
+    .workflow-panel {
+      min-width: 0;
+      border: 1px solid #dce5ef;
+      border-radius: 13px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .cycle-panel,
+    .timeline-panel {
+      padding: 15px 17px;
+    }
+
+    .approach-heading {
+      margin: 0;
+      color: var(--kridaz-ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .cycle-diagram {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 27px);
+      min-height: 292px;
+      margin-top: 10px;
+    }
+
+    .cycle-arrows {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .cycle-node {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border: 1px solid #e5c27c;
+      border-radius: 14px;
+      background: #fffaf0;
+      box-shadow: 0 5px 12px rgb(90 70 30 / 7%);
+      color: #5b492d;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .cycle-node.planning {
+      top: 0;
+      left: 50%;
+      width: 172px;
+      min-height: 62px;
+      transform: translateX(-50%);
+    }
+
+    .cycle-node.build {
+      top: 50%;
+      right: 0;
+      width: 139px;
+      min-height: 78px;
+      transform: translateY(-50%);
+    }
+
+    .cycle-node.demo {
+      bottom: 0;
+      left: 50%;
+      width: 172px;
+      min-height: 62px;
+      transform: translateX(-50%);
+    }
+
+    .cycle-node.review {
+      top: 50%;
+      left: 0;
+      width: 139px;
+      min-height: 78px;
+      transform: translateY(-50%);
+    }
+
+    .timeline-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-rail {
+      position: relative;
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 19px;
+    }
+
+    .timeline-rail::before {
+      position: absolute;
+      top: 12px;
+      right: 10%;
+      left: 10%;
+      height: 2px;
+      background: #d7e1ed;
+      content: "";
+    }
+
+    .timeline-phase {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 26px 13px 13px;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--phase-color);
+      border-radius: 8px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--phase-color) 7%, #ffffff), #ffffff 46%);
+    }
+
+    .timeline-phase::before {
+      position: absolute;
+      top: -20px;
+      left: 16px;
+      width: 11px;
+      height: 11px;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      background: var(--phase-color);
+      box-shadow: 0 0 0 1px var(--phase-color);
+      content: "";
+    }
+
+    .phase-date {
+      margin: 0;
+      color: #334940;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .phase-work {
+      margin: 8px 0 0;
+      color: #596a63;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .workflow-panel {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 92px minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      padding: 15px 20px;
+    }
+
+    .workflow-content {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 17px;
+    }
+
+    .workflow-node {
+      display: grid;
+      min-width: 126px;
+      min-height: 42px;
+      place-items: center;
+      padding: 7px 13px;
+      border: 1px solid #cfdae9;
+      border-radius: 9px;
+      background: #f7f9fc;
+      color: #334b63;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .workflow-node.branch {
+      min-width: 164px;
+      border-color: #dfc786;
+      background: #fff9eb;
+      color: #70581f;
+    }
+
+    .branch-merge {
+      display: block;
+      width: 126px;
+      height: 54px;
+      flex: 0 0 126px;
+      fill: none;
+      stroke: #8299b1;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .workflow-arrow {
+      display: block;
+      width: 38px;
+      height: 18px;
+      flex: 0 0 38px;
+      fill: none;
+      stroke: #8299b1;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .review-merge {
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      color: #5e6f65;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+    <symbol id="icon-venue" viewBox="0 0 48 48"><path d="M8 40V18L24 8l16 10v22H8Z"/><path d="M17 40V27h14v13M14 20h4m12 0h4"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 48 48"><path d="M8 13h29a4 4 0 0 1 4 4v20H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4h25v4"/><path d="M31 22h10v9H31a4 4 0 0 1 0-9Z"/></symbol>
+    <symbol id="icon-whistle" viewBox="0 0 48 48"><path d="M7 25h17l8-8 9 9-9 9H19a12 12 0 0 1-12-10Z"/><circle cx="18" cy="25" r="3"/><path d="M34 14v-5m6 8 4-3"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 48 48"><path d="M24 5 39 11v12c0 9-6 16-15 20C15 39 9 32 9 23V11l15-6Z"/><path d="m17 24 5 5 10-11"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 48 48"><path d="M7 10h34v23H23l-10 8v-8H7V10Z"/><path d="M14 18h20m-20 7h14"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 48 48"><path d="M15 8h18v10a9 9 0 0 1-18 0V8Zm9 19v9m-9 4h18m-15-4h12"/><path d="M15 12H7v5a8 8 0 0 0 8 8m18-13h8v5a8 8 0 0 1-8 8"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="30" rx="3"/><path d="M15 6v10m18-10v10M7 20h34M14 27h5m5 0h5m-15 7h5m5 0h5"/></symbol>
+    <symbol id="icon-bank" viewBox="0 0 48 48"><path d="m5 17 19-11 19 11H5Zm4 4v16m10-16v16m10-16v16m10-16v16M5 42h38M7 37h34"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 48 48"><rect x="8" y="21" width="32" height="22" rx="3"/><path d="M15 21v-7a9 9 0 0 1 18 0v7m-9 9v5"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 48 48"><path d="M11 33h26l-4-6V19a9 9 0 0 0-18 0v8l-4 6Zm9 5a4 4 0 0 0 8 0"/></symbol>
+    <symbol id="icon-database" viewBox="0 0 48 48"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v27c0 4 7 7 16 7s16-3 16-7V10M8 20c0 4 7 7 16 7s16-3 16-7m-32 9c0 4 7 7 16 7s16-3 16-7"/></symbol>
+    <symbol id="icon-queue" viewBox="0 0 48 48"><path d="M7 11h21m-21 9h21m-21 9h21m-21 9h21m7-25 7 7-7 7"/></symbol>
+    <symbol id="icon-server" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="14" rx="2"/><rect x="7" y="27" width="34" height="14" rx="2"/><path d="M13 14h1m-1 20h1m7-20h14m-14 20h14"/></symbol>
+    <symbol id="icon-football" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="m24 13 7 5-3 8h-8l-3-8 7-5Zm0 0-1-7m8 12 7-3m-10 14 2 8m-12-11-7 4m3-12-1-8m18 0 1-7m-1 35 7-3m-20-4-7 4"/></symbol>
+  </svg>
+
+  <section class="slide mint slide-10" aria-labelledby="slide-10-title">
+    <header class="slide-header scope-header">
+      <div class="scope-title">
+        <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 10 / 40</p>
+        <h1 id="slide-10-title">Platform scope: 15 modules</h1>
+      </div>
+      <div class="scope-hero">
+        <img class="scope-pitch" src="assets/generated/football-pitch-isometric.svg" alt="Isometric football pitch with goals and players">
+        <div class="scope-count" aria-label="15 modules">
+          <strong>15</strong>
+          <span>modules</span>
+        </div>
+      </div>
+    </header>
+    <main class="slide-content">
+      <div class="module-grid" aria-label="15 Kridaz platform modules">
+        <article class="module-tile" style="--module-accent:#147a50">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-queue"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Home</h2><p class="module-purpose">Feed, upcoming games</p></div>
+        </article>
+        <article class="module-tile is-spotlight" style="--module-accent:#147a50">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-venue"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Venue Bookings</h2><p class="module-purpose">Discovery, slots, payment</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#e86e5b">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chat"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Community</h2><p class="module-purpose">Feed, reels, stories</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#e5a33b">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-calendar"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Games</h2><p class="module-purpose">Browse and host</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#2563eb">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-whistle"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Players</h2><p class="module-purpose">Nearby discovery</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#2563eb">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Profile</h2><p class="module-purpose">Avatar, status, stats</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#e86e5b">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chat"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Messages</h2><p class="module-purpose">Real-time chat</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#147a50">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-bank"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">My Team</h2><p class="module-purpose">Roster and invites</p></div>
+        </article>
+        <article class="module-tile is-spotlight" style="--module-accent:#e5a33b">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-calendar"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">My Bookings</h2><p class="module-purpose">History, cancellation</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#147a50">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-whistle"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">My Hosted Games</h2><p class="module-purpose">Games the user hosts</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#2563eb">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-football"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">My Joined Games</h2><p class="module-purpose">Games the user joined</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#e5a33b">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-trophy"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Global Leaderboard</h2><p class="module-purpose">Player rankings</p></div>
+        </article>
+        <article class="module-tile is-spotlight" style="--module-accent:#147a50">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-wallet"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">My Wallet</h2><p class="module-purpose">Credits and ledger</p></div>
+        </article>
+        <article class="module-tile" style="--module-accent:#e86e5b">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-football"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Scoring</h2><p class="module-purpose">Ball-by-ball scoring</p></div>
+        </article>
+        <article class="module-tile is-spotlight" style="--module-accent:#2563eb">
+          <span class="module-icon-frame"><svg class="module-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-server"/></svg></span>
+          <div class="module-copy"><h2 class="module-name">Role Dashboard</h2><p class="module-purpose">Professional and owner analytics</p></div>
+        </article>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">10</span></footer>
+  </section>
+
+  <section class="slide slide-11" aria-labelledby="slide-11-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 11 / 40</p>
+      <h1 id="slide-11-title">Technology stack</h1>
+    </header>
+    <main class="slide-content">
+      <div class="technology-layout">
+        <div class="technology-column">
+          <div class="technology-heading">Layer · technology</div>
+          <div class="technology-rows">
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e8f3fb;--slab-front:#d9eaf7;--slab-side:#b7d2e8"><span class="technology-layer">Frontend</span><span class="technology-name">React 18, Vite</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e5efff;--slab-front:#d4e2fb;--slab-side:#afc7ef"><span class="technology-layer">State and data</span><span class="technology-name">Redux Toolkit, RTK Query</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#ebf1ff;--slab-front:#dce5f8;--slab-side:#bbc9e7"><span class="technology-layer">Styling</span><span class="technology-name">Tailwind CSS</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e5edfc;--slab-front:#d4def2;--slab-side:#aebbd8"><span class="technology-layer">Backend</span><span class="technology-name">Node.js, Express.js, JWT, Zod</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e4f0f3;--slab-front:#d1e4e9;--slab-side:#a7c7cf"><span class="technology-layer">Database</span><span class="technology-name">PostgreSQL, Prisma</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e5eff1;--slab-front:#d2e3e6;--slab-side:#a8c3c7"><span class="technology-layer">Cache and locks</span><span class="technology-name">Redis</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e6f2f1;--slab-front:#d3e8e4;--slab-side:#a9cbc5"><span class="technology-layer">Real time</span><span class="technology-name">Socket.io</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e8eff8;--slab-front:#d6e2f1;--slab-side:#b2c5dd"><span class="technology-layer">Mobile</span><span class="technology-name">Capacitor 8, Capgo</span></div></div>
+            <div class="technology-row"><div class="technology-slab" style="--slab-top:#e6edf7;--slab-front:#d3deef;--slab-side:#acbdd6"><span class="technology-layer">Services</span><span class="technology-name">Razorpay, Cloudflare R2</span></div></div>
+          </div>
+        </div>
+        <div class="reason-column">
+          <div class="technology-heading">Why it is used</div>
+          <div class="reason-rows">
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Reusable components, fast builds</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Global state, API caching and refresh</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Mobile-first design</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">REST API, login and roles, validation</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Relational data, typed queries</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Slot locks and caching</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Messages and live scores</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Android build and over-the-air updates</p></div>
+            <div class="reason-row"><span class="reason-connector"></span><p class="reason-text">Payments; media and documents</p></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">11</span></footer>
+  </section>
+
+  <section class="slide blue slide-12" aria-labelledby="slide-12-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 12 / 40</p>
+      <h1 id="slide-12-title">Approach: one-week Agile sprints</h1>
+    </header>
+    <main class="slide-content">
+      <div class="approach-layout">
+        <article class="cycle-panel shadow-card">
+          <h2 class="approach-heading">Cycle</h2>
+          <div class="cycle-diagram">
+            <svg class="cycle-arrows" viewBox="0 0 360 300" preserveAspectRatio="none" role="img" aria-label="Four-step sprint cycle">
+              <defs>
+                <marker id="cycle-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth" viewBox="0 0 10 10">
+                  <path d="M1 1 9 5 1 9Z" fill="#e5a33b"></path>
+                </marker>
+              </defs>
+              <path d="M260 66C266 78 267 91 264 104" fill="none" stroke="#e5a33b" stroke-width="2" marker-end="url(#cycle-arrow)"></path>
+              <path d="M264 196C267 208 267 221 264 234" fill="none" stroke="#e5a33b" stroke-width="2" marker-end="url(#cycle-arrow)"></path>
+              <path d="M126 237C101 224 81 207 67 188" fill="none" stroke="#e5a33b" stroke-width="2" marker-end="url(#cycle-arrow)"></path>
+              <path d="M67 112C81 92 101 76 126 67" fill="none" stroke="#e5a33b" stroke-width="2" marker-end="url(#cycle-arrow)"></path>
+            </svg>
+            <div class="cycle-node planning">Sprint planning</div>
+            <div class="cycle-node build">Build with daily stand-ups</div>
+            <div class="cycle-node demo">Weekly demo</div>
+            <div class="cycle-node review">Review and adjust</div>
+          </div>
+        </article>
+        <article class="timeline-panel shadow-card">
+          <h2 class="approach-heading">Timeline</h2>
+          <div class="timeline-rail">
+            <section class="timeline-phase" style="--phase-color:#147a50">
+              <h3 class="phase-date">May 1 to 15</h3>
+              <p class="phase-work">Codebase study, design tokens, setup, wireframes</p>
+            </section>
+            <section class="timeline-phase" style="--phase-color:#2563eb">
+              <h3 class="phase-date">May 16 to 31</h3>
+              <p class="phase-work">Pro Directory, HostGame, Community, Team popups, analytics dashboard</p>
+            </section>
+            <section class="timeline-phase" style="--phase-color:#e5a33b">
+              <h3 class="phase-date">June 1 onwards</h3>
+              <p class="phase-work">API integration, KYC, scoring, wallet and owner screens</p>
+            </section>
+          </div>
+        </article>
+        <article class="workflow-panel shadow-card">
+          <h2 class="approach-heading">Workflow</h2>
+          <div class="workflow-content">
+            <div class="workflow-node branch">personal branches</div>
+            <svg class="branch-merge" viewBox="0 0 140 60" aria-hidden="true">
+              <path d="M5 8h25c13 0 16 12 22 22m-47 0h47m-47 22h25c13 0 16-12 22-22m0 0h54m-13-8 13 8-13 8"></path>
+            </svg>
+            <div class="workflow-node">version3</div>
+            <div class="review-merge">
+              <svg class="workflow-arrow" viewBox="0 0 38 18" aria-hidden="true"><path d="M2 9h32m-8-7 8 7-8 7"></path></svg>
+              <span>after review</span>
+            </div>
+            <div class="workflow-node">main</div>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">12</span></footer>
+  </section>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 13–15</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-blue);
+    }
+
+    .slide-header {
+      margin-bottom: 14px;
+    }
+
+    .slide-content {
+      margin-bottom: 46px;
+    }
+
+    .slide-13 {
+      --accent: var(--kridaz-blue);
+    }
+
+    .architecture-layout {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .architecture-stack {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-rows: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr);
+    }
+
+    .architecture-tier {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: center;
+      gap: 22px;
+      padding: 12px 19px;
+      border: 1px solid #dfe7ef;
+      border-left: 4px solid var(--tier-accent);
+      border-radius: 12px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--tier-accent) 6%, #ffffff), #ffffff 40%);
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .architecture-connector {
+      display: grid;
+      place-items: center;
+      color: #8da7c3;
+    }
+
+    .architecture-connector svg {
+      display: block;
+      width: 24px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tier-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tier-label h2 {
+      margin: 0;
+      color: #233a30;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .tier-nodes {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: repeat(var(--node-count), minmax(0, 1fr));
+      align-items: stretch;
+      gap: 11px;
+    }
+
+    .architecture-node {
+      display: flex;
+      min-width: 0;
+      min-height: 62px;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 13px;
+      border: 1px solid #e1e8ef;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #31483e;
+    }
+
+    .architecture-node strong {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .architecture-node span {
+      margin-top: 5px;
+      color: #687970;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.32;
+    }
+
+    .architecture-node.service {
+      position: relative;
+      padding-left: 42px;
+    }
+
+    .service-mark {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: var(--tier-accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: translateY(-50%);
+    }
+
+    .architecture-note {
+      display: grid;
+      min-height: 62px;
+      grid-template-columns: 36px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border: 1px solid #d8e4f6;
+      border-radius: 10px;
+      background: #eff5ff;
+      color: #294265;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .note-mark {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 2px solid #2563eb;
+      border-radius: 50%;
+      color: #2563eb;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .architecture-note p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .slide-14 {
+      --accent: var(--kridaz-green);
+    }
+
+    .er-map {
+      position: relative;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+
+    .er-relations {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      fill: none;
+      stroke: #8db4a0;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .er-relations .user-relation {
+      stroke: #4c9a70;
+    }
+
+    .er-relations .flow-relation {
+      stroke: #4b83ce;
+    }
+
+    .er-relations .relationship-dot {
+      fill: #ffffff;
+      stroke: #4c9a70;
+    }
+
+    .er-grid {
+      position: absolute;
+      inset: 20px 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 80px 12px;
+    }
+
+    .er-table {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #c9d9cf;
+      border-radius: 9px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .er-table.users {
+      border: 2px solid #4f9b70;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .er-table h2 {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      margin: 0;
+      padding: 7px 10px;
+      border-bottom: 1px solid #d9e7dc;
+      background: #e8f2e9;
+      color: #0b4e37;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .er-table.users h2 {
+      background: #dcedd8;
+    }
+
+    .er-fields {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+      align-content: center;
+      gap: 7px;
+      margin: 0;
+      padding: 12px 10px;
+      list-style: none;
+    }
+
+    .er-fields li {
+      padding: 5px 7px;
+      border: 1px solid #e4ece5;
+      border-radius: 6px;
+      background: #f7faf7;
+      color: #52635d;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .er-fields .table-role {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #79887f;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .slide-15 {
+      --accent: var(--kridaz-blue);
+    }
+
+    .sequence-layout {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sequence-panel {
+      min-width: 0;
+      padding: 14px 18px 10px;
+      border: 1px solid #dce5ef;
+      border-radius: 13px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .sequence-diagram {
+      display: block;
+      width: 100%;
+      height: 302px;
+    }
+
+    .sequence-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin-top: 5px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      padding: 6px 13px;
+      border: 1px solid #c8d8e8;
+      border-radius: 999px;
+      background: #f4f8fc;
+      color: #435b72;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+    }
+
+    .status-pill.held {
+      border-color: #e6c46f;
+      background: #fff8e6;
+      color: #775c18;
+    }
+
+    .status-pill.confirmed {
+      border-color: #9dc9a7;
+      background: #edf8ef;
+      color: #28603b;
+    }
+
+    .status-arrow {
+      width: 42px;
+      height: 14px;
+      fill: none;
+      stroke: #91a3b4;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .booking-insights {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: 1fr 1fr 1fr 0.84fr;
+      gap: 11px;
+    }
+
+    .insight-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: 13px 15px;
+      border: 1px solid #e1e8ef;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .insight-kicker {
+      margin: 0;
+      color: #2563eb;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .insight-card p:last-child {
+      margin: 7px 0 0;
+      color: #4d6056;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .ground-anchor {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border: 1px solid #d8e8d8;
+      border-radius: 10px;
+      background: #f5faf4;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .ground-anchor img {
+      display: block;
+      width: 100%;
+      max-height: 80px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide slide-13" aria-labelledby="slide-13-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 13 / 40</p>
+      <h1 id="slide-13-title">System architecture</h1>
+    </header>
+    <main class="slide-content">
+      <div class="architecture-layout">
+        <div class="architecture-stack">
+          <section class="architecture-tier" style="--tier-accent:#147a50">
+            <div class="tier-label"><h2>Clients</h2></div>
+            <div class="tier-nodes" style="--node-count:2">
+              <article class="architecture-node"><strong>React web app</strong><span>role-based routes</span></article>
+              <article class="architecture-node"><strong>Capacitor Android app</strong></article>
+            </div>
+          </section>
+          <div class="architecture-connector"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M12 1v12m-5-5 5 5 5-5"></path></svg></div>
+          <section class="architecture-tier" style="--tier-accent:#2563eb">
+            <div class="tier-label"><h2>State layer</h2></div>
+            <div class="tier-nodes" style="--node-count:3">
+              <article class="architecture-node"><strong>Redux Toolkit</strong></article>
+              <article class="architecture-node"><strong>RTK Query</strong></article>
+              <article class="architecture-node"><strong>Socket.io client</strong></article>
+            </div>
+          </section>
+          <div class="architecture-connector"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M12 1v12m-5-5 5 5 5-5"></path></svg></div>
+          <section class="architecture-tier" style="--tier-accent:#e5a33b">
+            <div class="tier-label"><h2>API layer</h2></div>
+            <div class="tier-nodes" style="--node-count:5">
+              <article class="architecture-node"><strong>Express.js API</strong></article>
+              <article class="architecture-node"><strong>JWT role guards</strong></article>
+              <article class="architecture-node"><strong>Zod validation</strong></article>
+              <article class="architecture-node"><strong>REST</strong></article>
+              <article class="architecture-node"><strong>Socket.io rooms</strong></article>
+            </div>
+          </section>
+          <div class="architecture-connector"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M12 1v12m-5-5 5 5 5-5"></path></svg></div>
+          <section class="architecture-tier" style="--tier-accent:#147a50">
+            <div class="tier-label"><h2>Infrastructure<br>&amp; services</h2></div>
+            <div class="tier-nodes" style="--node-count:4">
+              <article class="architecture-node service">
+                <svg class="service-mark" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 2 4 3 8 3s8-1 8-3V5M4 10c0 2 4 3 8 3s8-1 8-3"></path></svg>
+                <strong>PostgreSQL + Prisma</strong>
+              </article>
+              <article class="architecture-node service">
+                <svg class="service-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"></path><path d="m3 8 9 5 9-5m-9 5v8"></path></svg>
+                <strong>Redis</strong><span>locks, cache</span>
+              </article>
+              <article class="architecture-node service">
+                <svg class="service-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 10h18m-13 5h4"></path></svg>
+                <strong>Razorpay</strong><span>payments</span>
+              </article>
+              <article class="architecture-node service">
+                <svg class="service-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"></path><path d="M15 3v5h4m-10 5h6m-6 4h6"></path></svg>
+                <strong>Cloudflare R2</strong><span>files</span>
+              </article>
+            </div>
+          </section>
+        </div>
+        <aside class="architecture-note">
+          <span class="note-mark" aria-hidden="true">!</span>
+          <p>Clients never access the database directly. Every request goes through the API.</p>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">13</span></footer>
+  </section>
+
+  <section class="slide mint slide-14" aria-labelledby="slide-14-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 14 / 40</p>
+      <h1 id="slide-14-title">Database design: 10 main tables</h1>
+    </header>
+    <main class="slide-content">
+      <div class="er-map" aria-label="Entity relationship map of ten Kridaz tables">
+        <svg class="er-relations" viewBox="0 0 1168 477" role="img" aria-label="Users connects to role profiles, venues, teams, wallets, bookings, reels, stories and messages; bookings lead to games and match scores">
+          <path class="user-relation" d="M584 20V8H112V18"></path><path d="m112 18-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M584 20V8H348V18"></path><path d="m348 18-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M584 20V8H820V18"></path><path d="m820 18-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M584 20V8H1056V18"></path><path d="m1056 18-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M584 200V244H112V278"></path><path d="m112 278-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M348 244V278"></path><path d="m348 278-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M584 200V278"></path><path d="m584 278-5-5m5 5v-7m0 7 5-5"></path>
+          <path class="user-relation" d="M348 200V218H460V370H472"></path><path d="m472 370-5-5m5 5-5 5m5-5h-7"></path>
+          <circle class="relationship-dot" cx="584" cy="244" r="4"></circle>
+          <path class="flow-relation" d="M696 370H708"></path><path d="m708 370-5-5m5 5-5 5m5-5h-7"></path>
+          <path class="flow-relation" d="M932 370H944"></path><path d="m944 370-5-5m5 5-5 5m5-5h-7"></path>
+        </svg>
+        <div class="er-grid">
+          <article class="er-table">
+            <h2>RoleProfiles</h2>
+            <ul class="er-fields"><li class="table-role">Belongs to a user</li><li>role</li><li>kycStatus</li><li>documents</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>Venues</h2>
+            <ul class="er-fields"><li class="table-role">Owned by a user</li><li>sports</li><li>hours</li><li>price</li><li>policy</li></ul>
+          </article>
+          <article class="er-table users">
+            <h2>Users</h2>
+            <ul class="er-fields"><li>name</li><li>phone</li><li>email</li><li>avatar</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>Teams</h2>
+            <ul class="er-fields"><li class="table-role">Led by a user</li><li>captain</li><li>name</li><li>sport</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>Wallet Transactions</h2>
+            <ul class="er-fields"><li class="table-role">Belongs to a user</li><li>type</li><li>amount</li><li>balance</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>ReelsStories</h2>
+            <ul class="er-fields"><li class="table-role">Created by users</li><li>media</li><li>body</li><li>timestamps</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>Messages</h2>
+            <ul class="er-fields"><li class="table-role">Created by users</li><li>media</li><li>body</li><li>timestamps</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>SlotBookings</h2>
+            <ul class="er-fields"><li class="table-role">Links user and venue</li><li>date</li><li>time</li><li>status</li><li>amount</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>Games</h2>
+            <ul class="er-fields"><li class="table-role">Uses a booking</li><li>host</li><li>slot</li><li>players needed</li></ul>
+          </article>
+          <article class="er-table">
+            <h2>MatchScores</h2>
+            <ul class="er-fields"><li class="table-role">Belongs to a game</li><li>innings</li><li>over</li><li>ball</li><li>runs</li></ul>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">14</span></footer>
+  </section>
+
+  <section class="slide slide-15" aria-labelledby="slide-15-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 15 / 40</p>
+      <h1 id="slide-15-title">Slot booking sequence</h1>
+    </header>
+    <main class="slide-content">
+      <div class="sequence-layout">
+        <div class="sequence-panel">
+          <svg class="sequence-diagram" viewBox="0 0 1128 302" role="img" aria-label="Six-step booking sequence across Player, API, Redis, Database and Razorpay">
+            <defs>
+              <marker id="sequence-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth" viewBox="0 0 10 10"><path d="M1 1 9 5 1 9Z" fill="#2563eb"></path></marker>
+              <marker id="sequence-arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth" viewBox="0 0 10 10"><path d="M1 1 9 5 1 9Z" fill="#e5a33b"></path></marker>
+            </defs>
+            <g fill="#f3f7fc" stroke="#d7e2ee" stroke-width="2">
+              <rect x="32" y="8" width="174" height="46" rx="12"></rect>
+              <rect x="255" y="8" width="174" height="46" rx="12"></rect>
+              <rect x="478" y="8" width="174" height="46" rx="12"></rect>
+              <rect x="701" y="8" width="174" height="46" rx="12"></rect>
+              <rect x="924" y="8" width="174" height="46" rx="12"></rect>
+            </g>
+            <g fill="#17352a" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">
+              <text x="119" y="36">Player</text>
+              <text x="342" y="36">API</text>
+              <text x="565" y="36">Redis</text>
+              <text x="788" y="36">Database</text>
+              <text x="1011" y="36">Razorpay</text>
+            </g>
+            <g fill="none" stroke="#c4d2df" stroke-dasharray="5 6" stroke-width="2">
+              <path d="M119 54V286"></path>
+              <path d="M342 54V286"></path>
+              <path d="M565 54V286"></path>
+              <path d="M788 54V286"></path>
+              <path d="M1011 54V286"></path>
+            </g>
+            <g fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#sequence-arrow-blue)">
+              <path d="M119 86H342"></path>
+              <path d="M342 132H565"></path>
+              <path d="M342 178H788"></path>
+              <path d="M342 224H1011"></path>
+              <path d="M1011 246H342"></path>
+              <path d="M342 276H788"></path>
+            </g>
+            <g fill="#ffffff" stroke="#2563eb" stroke-width="2">
+              <circle cx="142" cy="86" r="12"></circle>
+              <circle cx="365" cy="132" r="12"></circle>
+              <circle cx="365" cy="178" r="12"></circle>
+              <circle cx="365" cy="224" r="12"></circle>
+              <circle cx="988" cy="246" r="12"></circle>
+              <circle cx="365" cy="276" r="12"></circle>
+            </g>
+            <g fill="#2563eb" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+              <text x="142" y="90">1</text>
+              <text x="365" y="136">2</text>
+              <text x="365" y="182">3</text>
+              <text x="365" y="228">4</text>
+              <text x="988" y="250">5</text>
+              <text x="365" y="280">6</text>
+            </g>
+            <g fill="#435a4e" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">
+              <text x="177" y="78">Select venue, date, slot</text>
+              <text x="383" y="124">Lock slot</text>
+              <text x="383" y="170">Save booking as HELD</text>
+              <text x="383" y="216">Start Razorpay payment</text>
+              <text x="835" y="238">Webhook confirms payment</text>
+              <text x="383" y="268">Set status CONFIRMED</text>
+            </g>
+            <g transform="translate(506 91)">
+              <circle cx="14" cy="0" r="20" fill="#fff8e8" stroke="#e5a33b" stroke-width="2"></circle>
+              <path d="M14-12V0l8 5" fill="none" stroke="#b37b1e" stroke-width="2" stroke-linecap="round"></path>
+              <text x="0" y="34" fill="#785b1f" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">300 s</text>
+            </g>
+          </svg>
+          <div class="sequence-status" aria-label="Booking status changes from held to confirmed">
+            <span class="status-pill held">HELD</span>
+            <svg class="status-arrow" viewBox="0 0 42 14" aria-hidden="true"><path d="M2 7h36m-7-5 7 5-7 5"></path></svg>
+            <span class="status-pill confirmed">CONFIRMED</span>
+          </div>
+        </div>
+        <div class="booking-insights">
+          <article class="insight-card">
+            <p class="insight-kicker">Why a lock</p>
+            <p>Two players may choose the same slot at once. Only one can hold it.</p>
+          </article>
+          <article class="insight-card">
+            <p class="insight-kicker">Final safeguard</p>
+            <p>A unique database constraint stops a second confirmation.</p>
+          </article>
+          <article class="insight-card">
+            <p class="insight-kicker">Settlement</p>
+            <p>The design holds funds and releases them to the owner after the match.</p>
+          </article>
+          <div class="ground-anchor">
+            <img src="assets/generated/cricket-ground-isometric.svg" alt="Isometric cricket ground anchoring the player lane">
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">15</span></footer>
+  </section>
+</body>
+</html>

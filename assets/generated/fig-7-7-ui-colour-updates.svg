@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" rx="12" fill="#f8fafc"/>
+  <rect x="20" y="20" width="600" height="360" rx="10" fill="#fff" stroke="#dbe4ef" stroke-width="2"/>
+  <g fill="#8390a2" font-family="Arial, sans-serif" font-size="13" font-weight="700">
+    <text x="42" y="58">UI REVIEW · 19 MAY 2026</text>
+  </g>
+  <rect x="42" y="78" width="556" height="72" rx="8" fill="#eef4fb"/>
+  <rect x="42" y="78" width="8" height="72" rx="4" fill="#2f6fed"/>
+  <circle cx="67" cy="114" r="16" fill="#a7b3c2"/>
+  <text x="67" y="119" text-anchor="middle" fill="#fff" font-family="Arial" font-size="13" font-weight="700">JS</text>
+  <g font-family="Arial, sans-serif" fill="#31445e">
+    <text x="96" y="105" font-size="16" font-weight="700">Jay Shreeram · 19 May, 1:32 PM</text>
+    <text x="96" y="128" font-size="13">Colour updates completed across pages</text>
+  </g>
+  <rect x="42" y="168" width="556" height="88" rx="8" fill="#f5f7fb"/>
+  <circle cx="67" cy="205" r="16" fill="#d8e1ec"/>
+  <circle cx="67" cy="205" r="5" fill="#5d7187"/>
+  <g font-family="Arial, sans-serif" fill="#465a70" font-size="13">
+    <text x="96" y="198" font-weight="700">Work done</text>
+    <text x="96" y="221">Updated page colours and required pop-ups.</text>
+    <text x="96" y="244">UI elements refreshed according to the review.</text>
+  </g>
+  <g transform="translate(42 278)">
+    <rect width="172" height="70" rx="8" fill="#edf5ef"/>
+    <text x="86" y="30" text-anchor="middle" fill="#315943" font-family="Arial" font-size="14" font-weight="700">COLOUR UPDATE</text>
+    <text x="86" y="52" text-anchor="middle" fill="#587366" font-family="Arial" font-size="12">Pages &amp; theme</text>
+  </g>
+  <g transform="translate(234 278)">
+    <rect width="172" height="70" rx="8" fill="#edf3fb"/>
+    <text x="86" y="30" text-anchor="middle" fill="#1d4ed8" font-family="Arial" font-size="14" font-weight="700">POP-UP STATES</text>
+    <text x="86" y="52" text-anchor="middle" fill="#58709a" font-family="Arial" font-size="12">Page-specific UI</text>
+  </g>
+  <g transform="translate(426 278)">
+    <rect width="172" height="70" rx="8" fill="#fff7ed"/>
+    <text x="86" y="30" text-anchor="middle" fill="#a45e12" font-family="Arial" font-size="14" font-weight="700">REVIEWED</text>
+    <text x="86" y="52" text-anchor="middle" fill="#9a7551" font-family="Arial" font-size="12">19 May 2026</text>
+  </g>
+</svg>

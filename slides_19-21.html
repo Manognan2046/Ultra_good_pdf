@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 19–21</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-blue);
+    }
+
+    .slide-header {
+      margin-bottom: 14px;
+    }
+
+    .slide-content {
+      margin-bottom: 46px;
+    }
+
+    .slide-19 {
+      --accent: var(--kridaz-blue);
+      background: var(--kridaz-mint);
+    }
+
+    .registration-layout {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 20px;
+    }
+
+    .directory-stage {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 8px 0 8px 8px;
+    }
+
+    .directory-phone {
+      width: 280px;
+      height: 486px;
+      padding: 25px 10px 10px;
+      border-width: 6px;
+      border-radius: 27px;
+      box-shadow: 0 4px 12px rgb(20 37 31 / 6%), 0 24px 48px -12px rgb(37 99 235 / 13%);
+    }
+
+    .directory-phone::before {
+      top: 8px;
+      width: 42px;
+      height: 6px;
+    }
+
+    .directory-phone .phone-status {
+      margin: 0 3px 8px;
+      font-size: 8px;
+    }
+
+    .directory-screen {
+      height: calc(100% - 24px);
+      overflow: hidden;
+      padding: 12px 9px;
+      border-radius: 14px;
+      background: #f7fafb;
+    }
+
+    .directory-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      color: #14251f;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .directory-brand span {
+      color: #2563eb;
+      font-size: 7px;
+      letter-spacing: 0.03em;
+    }
+
+    .directory-title {
+      margin: 0 0 8px;
+      color: #14251f;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .directory-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .directory-stat {
+      padding: 7px 6px;
+      border: 1px solid #dce5ef;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .directory-stat strong,
+    .directory-stat span {
+      display: block;
+    }
+
+    .directory-stat strong {
+      color: #2563eb;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .directory-stat span {
+      margin-top: 2px;
+      color: #65756c;
+      font-size: 6px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .expert-heading {
+      margin: 0 0 5px;
+      color: #344b60;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .expert-item {
+      display: flex;
+      min-height: 31px;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 5px;
+      border-bottom: 1px solid #e3eaf0;
+      color: #263d32;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .expert-dot {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e6eefb;
+      color: #2563eb;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .directory-trust {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .trust-pill {
+      padding: 6px 7px;
+      border: 1px solid #dce5ef;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #344b60;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .filter-sheet {
+      position: absolute;
+      z-index: 3;
+      top: 147px;
+      left: 246px;
+      width: 294px;
+      padding: 13px 15px;
+      border: 1px solid #dce5df;
+      border-radius: 15px 15px 10px 10px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgb(20 37 31 / 6%), 0 20px 44px -12px rgb(37 99 235 / 16%);
+    }
+
+    .sheet-handle {
+      width: 35px;
+      height: 4px;
+      margin: 0 auto 9px;
+      border-radius: 4px;
+      background: #ccd7d0;
+    }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sheet-title-row h2 {
+      margin: 0;
+      color: #14251f;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .sheet-title-row span {
+      color: #2563eb;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .filter-group {
+      margin-top: 8px;
+    }
+
+    .filter-group h3 {
+      margin: 0 0 5px;
+      color: #66776e;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .filter-option {
+      padding: 4px 6px;
+      border: 1px solid #dce5df;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #43574c;
+      font-size: 7px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-option.selected {
+      border-color: #2563eb;
+      background: #edf3fd;
+      color: #214f99;
+    }
+
+    .filter-submit {
+      display: block;
+      margin-top: 10px;
+      padding: 8px 5px;
+      border-radius: 7px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .kyc-stack {
+      display: grid;
+      min-width: 0;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kyc-card {
+      min-width: 0;
+      padding: 13px 16px;
+      border: 1px solid #dce5df;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .kyc-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .kyc-card-header h2 {
+      margin: 0;
+      color: #14251f;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .kyc-step {
+      flex: 0 0 auto;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #edf3fd;
+      color: #214f99;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .wizard-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .wizard-track i {
+      height: 4px;
+      border-radius: 4px;
+      background: #e0e8e2;
+    }
+
+    .wizard-track i.active {
+      background: #2563eb;
+    }
+
+    .role-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .role-option {
+      padding: 5px 8px;
+      border: 1px solid #dce5df;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .role-option.selected {
+      border-color: #2563eb;
+      background: #edf3fd;
+      color: #214f99;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .field {
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1px solid #e1e8e3;
+      border-radius: 7px;
+      color: #32473b;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .field small {
+      display: block;
+      margin-bottom: 2px;
+      color: #74837b;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .wide-field {
+      grid-column: 1 / -1;
+    }
+
+    .kyc-approval {
+      margin: 0 0 7px;
+      padding: 7px 9px;
+      border: 1px solid #d7e8a7;
+      border-radius: 8px;
+      background: #f6fbe8;
+      color: #48651f;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .verify-button {
+      margin-top: 7px;
+      padding: 8px 9px;
+      border-radius: 7px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .slide-20 {
+      --accent: var(--kridaz-amber);
+      background: var(--kridaz-amber-tint);
+    }
+
+    .dashboard-layout {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.88fr);
+      gap: 18px;
+    }
+
+    .browser-window {
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #dce5df;
+      border-radius: 15px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgb(20 37 31 / 6%), 0 24px 48px -12px rgb(229 163 59 / 18%);
+    }
+
+    .browser-bar {
+      display: grid;
+      flex: 0 0 37px;
+      grid-template-columns: 54px 1fr 54px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      border-bottom: 1px solid #e2e8e3;
+      background: #f4f7f4;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .browser-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e86e5b;
+    }
+
+    .browser-dots i:nth-child(2) {
+      background: #e5a33b;
+    }
+
+    .browser-dots i:nth-child(3) {
+      background: #147a50;
+    }
+
+    .browser-url {
+      overflow: hidden;
+      padding: 4px 8px;
+      border: 1px solid #e0e7e1;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #66776e;
+      font-size: 7px;
+      font-weight: 700;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .browser-mark {
+      color: #147a50;
+      font-size: 8px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .dashboard-screen {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
+    }
+
+    .dashboard-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dashboard-heading h2 {
+      margin: 0;
+      color: #14251f;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .dashboard-heading p {
+      margin: 3px 0 0;
+      color: #66776e;
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .export-button {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border: 1px solid #d8e6d9;
+      border-radius: 7px;
+      background: #f5faf4;
+      color: #147a50;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .kpi {
+      min-width: 0;
+      padding: 8px 7px;
+      border: 1px solid #e1e8e2;
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    .kpi span {
+      display: block;
+      min-height: 20px;
+      color: #66776e;
+      font-size: 7px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .kpi strong {
+      display: block;
+      margin-top: 3px;
+      color: #17352a;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .kpi:nth-child(2) strong,
+    .kpi:nth-child(3) strong {
+      color: #147a50;
+    }
+
+    .chart-row {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .trend-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 9px;
+      border: 1px solid #e1e8e2;
+      border-radius: 10px;
+      background: #fbfcfb;
+    }
+
+    .trend-card h3 {
+      margin: 0;
+      color: #52635d;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .trend-chart {
+      display: block;
+      width: 100%;
+      height: 70px;
+      overflow: visible;
+    }
+
+    .trend-chart .grid-line {
+      fill: none;
+      stroke: #e2e9e3;
+      stroke-width: 2;
+    }
+
+    .trend-chart .series-line {
+      fill: none;
+      stroke: #147a50;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2.4;
+    }
+
+    .trend-chart .series-area {
+      fill: rgb(20 122 80 / 7%);
+    }
+
+    .trend-chart .series-dot {
+      fill: #ffffff;
+      stroke: #147a50;
+      stroke-width: 2;
+    }
+
+    .trend-card:nth-child(2) .series-line,
+    .trend-card:nth-child(2) .series-dot {
+      stroke: #2563eb;
+    }
+
+    .trend-card:nth-child(2) .series-area {
+      fill: rgb(37 99 235 / 7%);
+    }
+
+    .trend-card:nth-child(3) .series-line,
+    .trend-card:nth-child(3) .series-dot {
+      stroke: #e5a33b;
+    }
+
+    .trend-card:nth-child(3) .series-area {
+      fill: rgb(229 163 59 / 9%);
+    }
+
+    .chart-caption {
+      margin: 4px 0 0;
+      color: #86948d;
+      font-size: 7px;
+      font-weight: 600;
+    }
+
+    .scoring-phone-wrap {
+      display: flex;
+      min-width: 0;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .scoring-phone {
+      width: 100%;
+      max-width: 354px;
+      height: 100%;
+      min-height: 0;
+      padding: 25px 12px 12px;
+      border-width: 6px;
+      border-radius: 28px;
+      box-shadow: 0 4px 12px rgb(20 37 31 / 6%), 0 24px 48px -12px rgb(229 163 59 / 18%);
+    }
+
+    .scoring-phone::before {
+      top: 8px;
+      width: 42px;
+      height: 6px;
+    }
+
+    .scoring-phone .phone-status {
+      margin: 0 3px 8px;
+      font-size: 8px;
+    }
+
+    .scoring-screen {
+      display: flex;
+      min-height: 0;
+      height: calc(100% - 22px);
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      padding: 10px;
+      border-radius: 15px;
+      background: #f7f9f7;
+    }
+
+    .match-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .match-heading h2 {
+      margin: 0;
+      color: #17352a;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .match-heading p {
+      margin: 3px 0 0;
+      color: #687970;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .live-badge {
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: #e9f4d0;
+      color: #436a13;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .score-card {
+      padding: 10px;
+      border: 1px solid #e0e7e1;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .score-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .score-main strong {
+      color: #17352a;
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .score-main span {
+      color: #66776e;
+      font-size: 7px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .score-meta {
+      display: flex;
+      gap: 9px;
+      margin-top: 7px;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .player-stats {
+      display: grid;
+      gap: 4px;
+    }
+
+    .player-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #506257;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .player-stat strong {
+      color: #263d32;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ball-heading {
+      margin: 0;
+      color: #66776e;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .scoring-keypad {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .key-button {
+      display: grid;
+      min-width: 0;
+      place-items: center;
+      padding: 3px;
+      border: 1px solid #dce5df;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #263d32;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .key-button.accent {
+      border-color: #d3e2be;
+      background: #f1f8e6;
+      color: #42671b;
+    }
+
+    .key-button.warning {
+      border-color: #f0d7d1;
+      background: #fff6f3;
+      color: #bb5848;
+    }
+
+    .slide-21 {
+      --accent: var(--kridaz-green);
+      background: #ffffff;
+    }
+
+    .slide-21 .contribution-name {
+      max-width: 650px;
+      margin: 0;
+      color: var(--kridaz-ink);
+      font-size: 40px;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .journey-layout {
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .journey-strip {
+      display: flex;
+      flex: 0 0 33px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 12px;
+      border: 1px solid #dce5df;
+      border-radius: 9px;
+      background: #f6faf6;
+      color: #52635d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .journey-strip strong {
+      color: #147a50;
+    }
+
+    .journey-stages {
+      display: grid;
+      flex: 0 0 212px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-right: 7px;
+    }
+
+    .journey-stage {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 13px 15px 11px;
+      border: 1px solid #dce5df;
+      border-top: 3px solid var(--stage-accent, #147a50);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .journey-stage:not(:last-child)::after {
+      position: absolute;
+      z-index: 2;
+      top: 80px;
+      right: -11px;
+      width: 15px;
+      height: 15px;
+      border-top: 2px solid #91aa96;
+      border-right: 2px solid #91aa96;
+      background: #ffffff;
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .stage-heading {
+      display: flex;
+      min-height: 31px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-number {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      place-items: center;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--stage-accent, #147a50) 12%, white);
+      color: var(--stage-accent, #147a50);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .stage-heading h2 {
+      margin: 0;
+      color: #18352a;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .mini-ui {
+      position: relative;
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 8px;
+      overflow: hidden;
+      border: 1px solid #e2e9e3;
+      border-radius: 8px;
+      background: #f8fbf8;
+    }
+
+    .mini-ui-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .mini-ui-bar span:last-child {
+      color: #147a50;
+      font-size: 6px;
+    }
+
+    .mini-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .mini-filter {
+      padding: 3px 5px;
+      border: 1px solid #dce5df;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #52635d;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .mini-filter.active {
+      border-color: #147a50;
+      background: #e8f4e9;
+      color: #145a3c;
+    }
+
+    .mini-ground {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 90px;
+      opacity: 0.17;
+      pointer-events: none;
+    }
+
+    .mini-venue,
+    .mini-ledger-row,
+    .mini-booking-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 5px 6px;
+      border: 1px solid #e4ebe5;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #344b3b;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .mini-venue strong,
+    .mini-ledger-row strong,
+    .mini-booking-row strong {
+      color: #147a50;
+      font-size: 7px;
+    }
+
+    .mini-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mini-slot {
+      height: 16px;
+      border: 1px solid #dce5df;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    .mini-slot.booked {
+      border-color: #efc8bf;
+      background: #fbe9e5;
+    }
+
+    .mini-slot.selected {
+      border-color: #147a50;
+      background: #e0f0df;
+    }
+
+    .mini-slot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: #52635d;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .mini-slot-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mini-slot-legend i {
+      width: 7px;
+      height: 7px;
+      border: 1px solid #dce5df;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    .mini-slot-legend .booked-mark {
+      border-color: #efc8bf;
+      background: #fbe9e5;
+    }
+
+    .mini-slot-legend .selected-mark {
+      border-color: #147a50;
+      background: #e0f0df;
+    }
+
+    .mini-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding: 5px 6px;
+      border-radius: 6px;
+      background: #e8f4e9;
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .mini-summary strong {
+      color: #145a3c;
+      font-size: 8px;
+    }
+
+    .mini-ledger-row {
+      justify-content: flex-start;
+    }
+
+    .owner-panel {
+      display: grid;
+      flex: 0 0 145px;
+      grid-template-columns: 205px repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      padding: 11px 12px;
+      border: 1px solid #dce5df;
+      border-left: 4px solid #147a50;
+      border-radius: 12px;
+      background: #f6faf6;
+    }
+
+    .owner-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 8px;
+      border-right: 1px solid #dce5df;
+    }
+
+    .owner-intro h2 {
+      margin: 0 0 5px;
+      color: #18352a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .owner-intro p {
+      margin: 0;
+      color: #52635d;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .owner-tool {
+      display: grid;
+      grid-template-columns: 35px minmax(0, 1fr);
+      align-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border: 1px solid #e0e9e2;
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    .owner-icon {
+      width: 34px;
+      height: 34px;
+      fill: none;
+      stroke: var(--tool-accent);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .owner-tool strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #17352a;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .owner-tool span {
+      display: block;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .challenge-strip {
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border: 1px solid #efe3cc;
+      border-radius: 9px;
+      background: #fffbf2;
+    }
+
+    .challenge-label {
+      flex: 0 0 auto;
+      color: #9b6718;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .challenge-chip {
+      padding: 5px 8px;
+      border: 1px solid #eedcbb;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #70552c;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide mint slide-19" aria-labelledby="slide-19-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 19 / 40</p>
+      <h1 id="slide-19-title">Screens: Pro Directory and registration</h1>
+    </header>
+    <main class="slide-content">
+      <div class="registration-layout">
+        <section class="directory-stage" aria-label="Pro Directory phone with open search filters">
+          <div class="phone-frame directory-phone">
+            <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+            <div class="directory-screen">
+              <div class="directory-brand">KRIDAZ <span>PROS</span></div>
+              <h2 class="directory-title">THE PRO DIRECTORY</h2>
+              <div class="directory-stats">
+                <div class="directory-stat"><strong>500+</strong><span>Active Pros</span></div>
+                <div class="directory-stat"><strong>98%</strong><span>Success Rate</span></div>
+              </div>
+              <h3 class="expert-heading">Available Experts</h3>
+              <div class="expert-item"><span class="expert-dot">MC</span>Marcus Chen</div>
+              <div class="expert-item"><span class="expert-dot">ER</span>Elena Rodriguez</div>
+              <div class="expert-item"><span class="expert-dot">SJ</span>Sarah Jenkins</div>
+              <div class="expert-item"><span class="expert-dot">DO</span>David Okoro</div>
+              <div class="directory-trust">
+                <div class="trust-pill">Professional Onboarding</div>
+                <div class="trust-pill">Verified by Kridaz</div>
+              </div>
+            </div>
+          </div>
+
+          <section class="filter-sheet" aria-label="Pro Directory filters">
+            <span class="sheet-handle"></span>
+            <div class="sheet-title-row"><h2>Filters</h2><span>THE PRO DIRECTORY</span></div>
+            <div class="filter-group">
+              <h3>Specialty</h3>
+              <div class="filter-options">
+                <span class="filter-option selected">Coach</span><span class="filter-option">Umpire</span><span class="filter-option">Analyst</span><span class="filter-option">Nutrition</span>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Minimum rating</h3>
+              <div class="filter-options">
+                <span class="filter-option">4.0+</span><span class="filter-option selected">4.5+</span><span class="filter-option">5.0</span>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Availability</h3>
+              <div class="filter-options">
+                <span class="filter-option selected">This week</span><span class="filter-option">Remote only</span>
+              </div>
+            </div>
+            <div class="filter-submit">Show 24 experts</div>
+          </section>
+        </section>
+
+        <div class="kyc-stack">
+          <section class="kyc-card" aria-label="Professional onboarding step one of three">
+            <div class="kyc-card-header"><h2>Professional Onboarding</h2><span class="kyc-step">Step 1 / 3</span></div>
+            <div class="wizard-track" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+            <div class="role-options">
+              <span class="role-option selected">Umpire</span><span class="role-option">Coach</span><span class="role-option">Venue Owner</span>
+            </div>
+            <div class="field-grid">
+              <div class="field"><small>Full name</small>Rahul Verma</div>
+              <div class="field"><small>Experience</small>6 years</div>
+              <div class="field wide-field"><small>Domain / sport</small>Cricket • Match officiating</div>
+              <div class="field"><small>Mobile number</small>Mobile number</div>
+              <div class="field"><small>OTP verification</small>OTP</div>
+            </div>
+          </section>
+
+          <section class="kyc-card" aria-label="Professional onboarding step three of three">
+            <div class="kyc-card-header"><h2>Approval and payout</h2><span class="kyc-step">Step 3 / 3</span></div>
+            <div class="wizard-track" aria-hidden="true"><i class="active"></i><i class="active"></i><i class="active"></i></div>
+            <p class="kyc-approval">Pending admin approval</p>
+            <div class="field-grid">
+            <div class="field"><small>Account holder</small></div>
+            <div class="field"><small>Bank account number</small></div>
+            <div class="field"><small>IFSC code</small></div>
+            <div class="field"><small>UPI ID (payout)</small></div>
+            </div>
+            <div class="verify-button">Submit for verification</div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">19</span></footer>
+  </section>
+
+  <section class="slide amber slide-20" aria-labelledby="slide-20-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 20 / 40</p>
+      <h1 id="slide-20-title">Screens: dashboard and scoring</h1>
+    </header>
+    <main class="slide-content">
+      <div class="dashboard-layout">
+        <section class="browser-window" aria-label="Umpire Analytics Dashboard browser mockup">
+          <div class="browser-bar">
+            <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="browser-url">KRIDAZ · UMPIRE ANALYTICS</div>
+            <div class="browser-mark">KRIDAZ</div>
+          </div>
+          <div class="dashboard-screen">
+            <div class="dashboard-heading">
+              <div>
+                <h2>Umpire Analytics Dashboard</h2>
+                <p>Last 30 days</p>
+              </div>
+              <span class="export-button">Export Report</span>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><span>Matches Officiated</span><strong>42</strong></div>
+              <div class="kpi"><span>Avg. Rating</span><strong>4.7</strong></div>
+              <div class="kpi"><span>Occupancy</span><strong>78%</strong></div>
+              <div class="kpi"><span>Earnings</span><strong>₹36,400</strong></div>
+              <div class="kpi"><span>Reviews</span><strong>118</strong></div>
+            </div>
+            <div class="chart-row">
+              <article class="trend-card">
+                <h3>Matches trend</h3>
+                <svg class="trend-chart" viewBox="0 0 180 72" role="img" aria-label="Matches trend chart area">
+                  <path class="grid-line" d="M4 18H176M4 36H176M4 54H176M4 68H176"></path>
+                  <path class="series-area" d="M6 58C18 55 25 60 36 52C47 44 54 50 64 46C76 41 82 44 92 38C104 31 112 38 122 31C132 24 142 29 152 21C160 16 168 19 174 12V68H6Z"></path>
+                  <path class="series-line" d="M6 58C18 55 25 60 36 52C47 44 54 50 64 46C76 41 82 44 92 38C104 31 112 38 122 31C132 24 142 29 152 21C160 16 168 19 174 12"></path>
+                  <circle class="series-dot" cx="174" cy="12" r="3.2"></circle>
+                </svg>
+                <p class="chart-caption">Last 30 days</p>
+              </article>
+              <article class="trend-card">
+                <h3>Occupancy trend</h3>
+                <svg class="trend-chart" viewBox="0 0 180 72" role="img" aria-label="Occupancy trend chart area">
+                  <path class="grid-line" d="M4 18H176M4 36H176M4 54H176M4 68H176"></path>
+                  <path class="series-area" d="M6 54C18 51 25 56 36 49C47 45 56 48 66 42C77 36 84 40 94 35C105 30 114 34 124 28C134 23 143 27 153 20C162 17 168 18 174 14V68H6Z"></path>
+                  <path class="series-line" d="M6 54C18 51 25 56 36 49C47 45 56 48 66 42C77 36 84 40 94 35C105 30 114 34 124 28C134 23 143 27 153 20C162 17 168 18 174 14"></path>
+                  <circle class="series-dot" cx="174" cy="14" r="3.2"></circle>
+                </svg>
+                <p class="chart-caption">Last 30 days</p>
+              </article>
+              <article class="trend-card">
+                <h3>Money trend</h3>
+                <svg class="trend-chart" viewBox="0 0 180 72" role="img" aria-label="Money trend chart area">
+                  <path class="grid-line" d="M4 18H176M4 36H176M4 54H176M4 68H176"></path>
+                  <path class="series-area" d="M6 60C16 57 24 62 34 55C44 49 52 53 62 48C74 41 82 46 92 39C103 34 112 37 122 31C133 25 142 29 152 21C162 16 168 19 174 10V68H6Z"></path>
+                  <path class="series-line" d="M6 60C16 57 24 62 34 55C44 49 52 53 62 48C74 41 82 46 92 39C103 34 112 37 122 31C133 25 142 29 152 21C162 16 168 19 174 10"></path>
+                  <circle class="series-dot" cx="174" cy="10" r="3.2"></circle>
+                </svg>
+                <p class="chart-caption">Last 30 days</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="scoring-phone-wrap" aria-label="Illustrative HTML scoring-console phone mockup">
+          <div class="phone-frame scoring-phone">
+            <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+            <div class="scoring-screen">
+              <div class="match-heading">
+                <div><h2>Falcons vs Titans</h2><p>T20 · Live · Innings 1</p></div>
+                <span class="live-badge">LIVE</span>
+              </div>
+              <div class="score-card">
+                <div class="score-main"><strong>128/3</strong><span>Overs 14.2<br>CRR 8.93</span></div>
+              </div>
+              <div class="player-stats">
+                <div class="player-stat"><span>Striker</span><strong>A. Reddy 54*</strong></div>
+                <div class="player-stat"><span>Non-striker</span><strong>K. Rao 21</strong></div>
+                <div class="player-stat"><span>Bowler</span><strong>S. Ali 2/24</strong></div>
+              </div>
+              <p class="ball-heading">Ball-by-ball input</p>
+              <div class="scoring-keypad" aria-label="Scoring input buttons">
+                <span class="key-button">0</span><span class="key-button">1</span><span class="key-button">2</span>
+                <span class="key-button">3</span><span class="key-button accent">4</span><span class="key-button accent">6</span>
+                <span class="key-button warning">W</span><span class="key-button">Wd</span><span class="key-button">Nb</span>
+                <span class="key-button">Bye</span><span class="key-button">Undo</span><span class="key-button">End Over</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">20</span></footer>
+  </section>
+
+  <section class="slide slide-21" aria-labelledby="slide-21-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 21 / 40</p>
+      <h1 class="contribution-name" id="slide-21-title">Manognan Chinthamaduka</h1>
+    </header>
+    <main class="slide-content">
+      <div class="journey-layout">
+        <div class="journey-strip"><span>Individual contribution</span><strong>BOOKING JOURNEY · 4 MODULES</strong></div>
+
+        <div class="journey-stages" aria-label="Four stages of the booking journey">
+          <article class="journey-stage" style="--stage-accent:#147a50">
+            <div class="stage-heading"><span class="stage-number">01</span><h2>Find a venue</h2></div>
+            <div class="mini-ui">
+              <img class="mini-ground" src="assets/generated/cricket-ground-isometric.svg" alt="">
+              <div class="mini-filters"><span class="mini-filter active">Sport filters</span><span class="mini-filter">Ratings</span><span class="mini-filter">Operating hours</span></div>
+            </div>
+          </article>
+
+          <article class="journey-stage" style="--stage-accent:#2563eb">
+            <div class="stage-heading"><span class="stage-number">02</span><h2>Choose a slot</h2></div>
+            <div class="mini-ui">
+              <div class="mini-slot-grid" aria-label="Available, booked and selected slot states">
+                <span class="mini-slot"></span><span class="mini-slot booked"></span><span class="mini-slot"></span><span class="mini-slot selected"></span>
+                <span class="mini-slot booked"></span><span class="mini-slot"></span><span class="mini-slot selected"></span><span class="mini-slot"></span>
+              </div>
+              <div class="mini-slot-legend"><span><i></i>Available</span><span><i class="booked-mark"></i>Booked</span><span><i class="selected-mark"></i>Selected</span></div>
+              <div class="mini-summary"><span>Live price summary</span></div>
+            </div>
+          </article>
+
+          <article class="journey-stage" style="--stage-accent:#e5a33b">
+            <div class="stage-heading"><span class="stage-number">03</span><h2>Confirm booking</h2></div>
+            <div class="mini-ui">
+              <div class="mini-booking-row"><span>Slot selection</span><strong>Payment confirmation</strong></div>
+              <div class="mini-summary"><span>My Bookings</span></div>
+            </div>
+          </article>
+
+          <article class="journey-stage" style="--stage-accent:#147a50">
+            <div class="stage-heading"><span class="stage-number">04</span><h2>Track the wallet</h2></div>
+            <div class="mini-ui">
+              <div class="mini-ui-bar"><span>Credit ledger</span></div>
+              <div class="mini-ledger-row"><span>Top-ups</span><strong>+</strong></div>
+              <div class="mini-ledger-row"><span>Debits</span><strong>−</strong></div>
+              <div class="mini-ledger-row"><span>Refunds</span><strong>↺</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <section class="owner-panel" aria-label="Venue-owner experience">
+          <div class="owner-intro">
+            <h2>Venue-owner experience</h2>
+            <p>Owner dashboard + slot-management interfaces</p>
+          </div>
+          <article class="owner-tool" style="--tool-accent:#147a50">
+            <svg class="owner-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="27" rx="3"></rect><path d="M5 15h30M12 22h6m-6 6h12"></path><path d="M27 21v8m-4-4h8"></path></svg>
+            <div><strong>Open / Block</strong><span>Control slot availability</span></div>
+          </article>
+          <article class="owner-tool" style="--tool-accent:#2563eb">
+            <svg class="owner-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="25" rx="3"></rect><path d="M13 5v8m14-8v8M7 17h26m-20 6h14m-14 5h9"></path></svg>
+            <div><strong>View bookings</strong><span>See upcoming reservations</span></div>
+          </article>
+          <article class="owner-tool" style="--tool-accent:#e5a33b">
+            <svg class="owner-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33V20m9 13V12m9 21V17m9 16V7"></path><path d="M5 34h32M5 16l11-8 9 5 10-9"></path></svg>
+            <div><strong>Track occupancy</strong><span>Understand venue usage</span></div>
+          </article>
+        </section>
+
+        <div class="challenge-strip" aria-label="Challenges addressed">
+          <span class="challenge-label">Challenges</span>
+          <span class="challenge-chip">Real-time slot consistency</span>
+          <span class="challenge-chip">Clear refunds and partial payments</span>
+          <span class="challenge-chip">Owner tables on smaller screens</span>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">21</span></footer>
+  </section>
+</body>
+</html>

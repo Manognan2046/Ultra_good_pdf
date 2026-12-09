@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slide 34</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide-34 {
+      --accent: #38bdf8;
+      background: #10241b;
+      color: #f8fafc;
+    }
+
+    .slide-34::before {
+      background:
+        radial-gradient(ellipse at 18% 70%, rgb(56 189 248 / 12%), transparent 34%),
+        radial-gradient(ellipse at 92% 18%, rgb(197 243 106 / 12%), transparent 30%);
+    }
+
+    .slide-34 .slide-header {
+      margin-bottom: 15px;
+    }
+
+    .slide-34 .eyebrow {
+      color: #38bdf8;
+    }
+
+    .slide-34 .eyebrow::before {
+      background: #c5f36a;
+    }
+
+    .slide-34 h1 {
+      font-size: 36px;
+    }
+
+    .slide-34 .lead {
+      margin-top: 7px;
+      color: #bfd0d4;
+      font-size: 15px;
+    }
+
+    .slide-34 .slide-content {
+      gap: 14px;
+      margin-bottom: 46px;
+    }
+
+    .architecture-canvas {
+      position: relative;
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: 700px 424px;
+      gap: 44px;
+      padding-top: 2px;
+    }
+
+    .architecture-stack {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 0;
+      grid-template-rows: 66px 24px 78px 24px 78px 24px 78px;
+    }
+
+    .architecture-tier {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      grid-template-columns: 184px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      padding: 8px 15px;
+      border: 1px solid var(--tier-border);
+      border-left: 4px solid var(--tier-accent);
+      border-radius: 12px;
+      background:
+        linear-gradient(110deg, var(--tier-wash), rgb(17 37 31 / 94%) 56%),
+        #13251f;
+      box-shadow:
+        0 2px 6px rgb(3 14 9 / 16%),
+        0 12px 28px -6px var(--tier-shadow);
+    }
+
+    .architecture-tier::after {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      bottom: 10px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--tier-border), transparent);
+      content: "";
+    }
+
+    .tier-clients {
+      --tier-accent: #38bdf8;
+      --tier-border: rgb(56 189 248 / 42%);
+      --tier-wash: rgb(56 189 248 / 12%);
+      --tier-shadow: rgb(56 189 248 / 12%);
+    }
+
+    .tier-gateway {
+      --tier-accent: #38bdf8;
+      --tier-border: rgb(56 189 248 / 34%);
+      --tier-wash: rgb(56 189 248 / 9%);
+      --tier-shadow: rgb(56 189 248 / 9%);
+    }
+
+    .tier-domain {
+      --tier-accent: #c5f36a;
+      --tier-border: rgb(197 243 106 / 40%);
+      --tier-wash: rgb(197 243 106 / 10%);
+      --tier-shadow: rgb(197 243 106 / 10%);
+    }
+
+    .tier-storage {
+      --tier-accent: #38bdf8;
+      --tier-border: rgb(56 189 248 / 34%);
+      --tier-wash: rgb(56 189 248 / 8%);
+      --tier-shadow: rgb(56 189 248 / 8%);
+    }
+
+    .tier-heading {
+      min-width: 0;
+      margin: 0;
+      color: #e9f4f4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .tier-nodes {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: repeat(var(--node-count), minmax(0, 1fr));
+      align-items: stretch;
+      gap: 8px;
+      padding-right: 7px;
+    }
+
+    .architecture-node {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7px 10px;
+      border: 1px solid rgb(205 229 232 / 17%);
+      border-radius: 8px;
+      background: rgb(4 17 20 / 44%);
+      color: #edf5f5;
+    }
+
+    .architecture-node strong {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .architecture-node span {
+      margin-top: 4px;
+      color: #b7cacc;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .tier-link {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tier-link svg {
+      width: 24px;
+      height: 22px;
+      fill: none;
+      stroke: #70d7f0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .tier-link span {
+      position: absolute;
+      left: calc(50% + 18px);
+      padding: 3px 7px;
+      border: 1px solid rgb(56 189 248 / 25%);
+      border-radius: 999px;
+      background: #142a29;
+      color: #c9edf2;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .async-lane {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .async-label {
+      position: absolute;
+      z-index: 1;
+      top: 147px;
+      left: 0;
+      margin: 0;
+      color: #a7dff0;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+    }
+
+    .async-node,
+    .broker-node {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 1px solid rgb(56 189 248 / 44%);
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgb(29 65 76 / 96%), rgb(16 36 27 / 97%));
+      box-shadow:
+        0 2px 6px rgb(3 14 9 / 18%),
+        0 12px 28px -6px rgb(56 189 248 / 12%);
+      color: #f1f8f8;
+    }
+
+    .async-node {
+      top: 188px;
+      width: 198px;
+      height: 86px;
+    }
+
+    .notification-node {
+      left: 0;
+    }
+
+    .worker-node {
+      right: 0;
+      width: 214px;
+    }
+
+    .broker-node {
+      top: 294px;
+      right: 0;
+      left: 0;
+      height: 78px;
+      border-color: rgb(197 243 106 / 48%);
+      background: linear-gradient(110deg, rgb(50 76 40 / 96%), rgb(16 36 27 / 97%));
+      box-shadow:
+        0 2px 6px rgb(3 14 9 / 18%),
+        0 12px 28px -6px rgb(197 243 106 / 12%);
+    }
+
+    .async-node strong,
+    .broker-node strong {
+      color: #f3fbfb;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .async-node span,
+    .broker-node span {
+      margin-top: 5px;
+      color: #c4d7d9;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .broker-node strong {
+      color: #d7f790;
+    }
+
+    .async-connections {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      width: 1168px;
+      height: 400px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .async-connections path {
+      fill: none;
+      stroke: #86dff2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .async-connections .publish-path {
+      stroke: #c5f36a;
+    }
+
+    .async-edge-label {
+      position: absolute;
+      z-index: 2;
+      padding: 3px 6px;
+      border: 1px solid rgb(197 243 106 / 28%);
+      border-radius: 999px;
+      background: #172a1d;
+      color: #d9f6a0;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .publish-label-one {
+      top: 274px;
+      left: 112px;
+    }
+
+    .publish-label-two {
+      top: 274px;
+      right: 38px;
+    }
+
+    .architecture-summary {
+      display: grid;
+      flex: 0 0 auto;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 12px;
+    }
+
+    .summary-panel {
+      min-width: 0;
+      padding: 10px 14px 11px;
+      border: 1px solid rgb(164 203 194 / 19%);
+      border-left: 3px solid var(--summary-accent);
+      border-radius: 9px;
+      background: rgb(255 255 255 / 4%);
+    }
+
+    .summary-panel:first-child {
+      --summary-accent: #38bdf8;
+    }
+
+    .summary-panel:last-child {
+      --summary-accent: #c5f36a;
+    }
+
+    .summary-panel h2 {
+      margin: 0 0 4px;
+      color: var(--summary-accent);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .summary-panel p {
+      margin: 0;
+      color: #d3e1df;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .slide-34 .slide-footer {
+      border-color: #315a47;
+      color: #b5c6bb;
+    }
+
+    @media print {
+      .slide-34 {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide dark slide-34 layout-architecture" aria-labelledby="slide-34-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 34 / 40</p>
+      <h1 id="slide-34-title">Backend architecture and implemented features</h1>
+      <p class="lead">A REST API supported by WebSocket, notification and background-worker services</p>
+    </header>
+
+    <main class="slide-content">
+      <div class="architecture-canvas" aria-label="Layered backend architecture and asynchronous event flow">
+        <div class="architecture-stack">
+          <section class="architecture-tier tier-clients" aria-label="Clients">
+            <h2 class="tier-heading">Clients</h2>
+            <div class="tier-nodes" style="--node-count:1">
+              <div class="architecture-node"><strong>Web &amp; Android</strong><span>Players · Professionals · Owners</span></div>
+            </div>
+          </section>
+
+          <div class="tier-link" aria-label="HTTPS and events">
+            <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1v17m-6-6 6 6 6-6"></path></svg>
+            <span>HTTPS / events</span>
+          </div>
+
+          <section class="architecture-tier tier-gateway" aria-label="API and real-time gateway">
+            <h2 class="tier-heading">API + real-time gateway</h2>
+            <div class="tier-nodes" style="--node-count:2">
+              <div class="architecture-node"><strong>REST controllers</strong><span>Authentication · role checks</span></div>
+              <div class="architecture-node"><strong>WebSocket</strong><span>Supported live updates</span></div>
+            </div>
+          </section>
+
+          <div class="tier-link" aria-label="Validated calls">
+            <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1v17m-6-6 6 6 6-6"></path></svg>
+            <span>validated calls</span>
+          </div>
+
+          <section class="architecture-tier tier-domain" aria-label="Domain modules">
+            <h2 class="tier-heading">Domain modules</h2>
+            <div class="tier-nodes" style="--node-count:3">
+              <div class="architecture-node"><strong>Identity</strong></div>
+              <div class="architecture-node"><strong>Venues</strong></div>
+              <div class="architecture-node"><strong>Bookings</strong></div>
+            </div>
+          </section>
+
+          <div class="tier-link" aria-label="Persist and cache">
+            <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1v17m-6-6 6 6 6-6"></path></svg>
+            <span>persist / cache</span>
+          </div>
+
+          <section class="architecture-tier tier-storage" aria-label="Data and storage">
+            <h2 class="tier-heading">Data &amp; storage</h2>
+            <div class="tier-nodes" style="--node-count:3">
+              <div class="architecture-node"><strong>DB</strong></div>
+              <div class="architecture-node"><strong>Redis</strong></div>
+              <div class="architecture-node"><strong>S3-compatible</strong><span>Cloudflare R2</span></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="async-lane" aria-label="Asynchronous notification and worker lane">
+          <p class="async-label">ASYNC / EVENTS</p>
+          <article class="async-node notification-node">
+            <strong>Notification service</strong>
+            <span>API · consumers · dispatch</span>
+          </article>
+          <article class="async-node worker-node">
+            <strong>Background workers</strong>
+            <span>Outbox · scheduled jobs</span>
+          </article>
+          <article class="broker-node">
+            <strong>Message broker</strong>
+            <span>RabbitMQ · retries · DLQ</span>
+          </article>
+          <span class="async-edge-label publish-label-one">publish</span>
+          <span class="async-edge-label publish-label-two">publish</span>
+        </aside>
+
+        <svg class="async-connections" viewBox="0 0 1168 400" role="img" aria-label="Domain modules branch into the notification service and background workers; both publish to the message broker">
+          <defs>
+            <marker id="async-arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth" viewBox="0 0 10 10">
+              <path d="M1 1 9 5 1 9Z" fill="#86dff2"></path>
+            </marker>
+            <marker id="async-arrow-lime" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth" viewBox="0 0 10 10">
+              <path d="M1 1 9 5 1 9Z" fill="#c5f36a"></path>
+            </marker>
+          </defs>
+          <path d="M700 233H744" marker-end="url(#async-arrow-cyan)"></path>
+          <path d="M700 233H724V172H1061V189" marker-end="url(#async-arrow-cyan)"></path>
+          <path class="publish-path" d="M843 276 850 296" marker-end="url(#async-arrow-lime)"></path>
+          <path class="publish-path" d="M1061 276 1050 296" marker-end="url(#async-arrow-lime)"></path>
+        </svg>
+      </div>
+
+      <div class="architecture-summary">
+        <section class="summary-panel" aria-labelledby="how-it-fits">
+          <h2 id="how-it-fits">How it fits together</h2>
+          <p>Client requests enter through the REST API, where input is validated and authentication and role checks are applied before domain logic runs. WebSocket modules deliver supported live updates. Notifications and background workers handle asynchronous work outside the request-response path.</p>
+        </section>
+        <section class="summary-panel" aria-labelledby="architecture-note">
+          <h2 id="architecture-note">Architecture note</h2>
+          <p>Service-oriented application architecture; domain modules share the backend runtime and supporting infrastructure.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">34</span></footer>
+  </section>
+</body>
+</html>

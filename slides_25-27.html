@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 25–27</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-blue);
+    }
+
+    .slide-header {
+      margin-bottom: 14px;
+    }
+
+    .slide-content {
+      margin-bottom: 46px;
+    }
+
+    .slide-25 {
+      --accent: var(--kridaz-blue);
+      background: var(--kridaz-mint);
+    }
+
+    .contribution-layout {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .contribution-copy {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      padding: 8px 0;
+    }
+
+    .contribution-label,
+    .responsibility-label,
+    .screen-eyebrow,
+    .phone-section-label {
+      color: var(--kridaz-blue);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .contribution-name {
+      max-width: 650px !important;
+      margin: 8px 0 0 !important;
+      color: var(--kridaz-ink) !important;
+      font-size: 40px !important;
+      line-height: 1.06 !important;
+      letter-spacing: -0.035em !important;
+    }
+
+    .focus-line {
+      max-width: 540px;
+      margin: 12px 0 21px;
+      color: #355a83;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .responsibility-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .responsibility-item {
+      display: grid;
+      grid-template-columns: 25px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      color: #344a3f;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .responsibility-number {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      place-items: center;
+      border: 1px solid #b9d1c2;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--kridaz-green);
+      font-size: 9px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .evidence-badge {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 10px 13px;
+      border: 1px solid #c9d9cf;
+      border-radius: 9px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .evidence-count {
+      color: var(--kridaz-blue);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .evidence-copy {
+      color: var(--kridaz-muted);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .screen-deck {
+      position: relative;
+      min-width: 0;
+      height: 440px;
+      isolation: isolate;
+    }
+
+    .screen-deck::before {
+      position: absolute;
+      z-index: -1;
+      right: 12px;
+      bottom: 20px;
+      left: 18px;
+      height: 118px;
+      border-radius: 50%;
+      background: rgb(20 122 80 / 9%);
+      content: "";
+      filter: blur(25px);
+    }
+
+    .deck-card {
+      position: absolute;
+      display: flex;
+      width: 94px;
+      height: 330px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #d5e0d9;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-lifted);
+      transform-origin: 50% 90%;
+    }
+
+    .deck-card:nth-child(1) {
+      top: 64px;
+      left: 10px;
+      z-index: 1;
+      transform: rotate(-4deg);
+    }
+
+    .deck-card:nth-child(2) {
+      top: 35px;
+      left: 110px;
+      z-index: 2;
+      transform: rotate(-2deg);
+    }
+
+    .deck-card:nth-child(3) {
+      top: 20px;
+      left: 210px;
+      z-index: 3;
+      transform: rotate(0deg);
+    }
+
+    .deck-card:nth-child(4) {
+      top: 35px;
+      left: 310px;
+      z-index: 2;
+      transform: rotate(2deg);
+    }
+
+    .deck-card:nth-child(5) {
+      top: 64px;
+      left: 410px;
+      z-index: 1;
+      transform: rotate(4deg);
+    }
+
+    .deck-card-header {
+      display: flex;
+      min-height: 25px;
+      align-items: center;
+      gap: 5px;
+      padding: 0 9px;
+      border-bottom: 1px solid #e6ece8;
+      background: #f5f8f6;
+    }
+
+    .deck-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a7b6ad;
+    }
+
+    .deck-dot:first-child { background: var(--kridaz-coral); }
+    .deck-dot:nth-child(2) { background: var(--kridaz-amber); }
+    .deck-dot:nth-child(3) { background: var(--kridaz-green); }
+
+    .deck-screen {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      padding: 8px 7px;
+      color: var(--kridaz-ink);
+    }
+
+    .deck-screen h2 {
+      margin: 0 0 8px;
+      color: #18372a;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .deck-screen p {
+      margin: 0 0 8px;
+      color: var(--kridaz-muted);
+      font-size: 7px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .deck-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin: 3px 0 9px;
+    }
+
+    .deck-stat {
+      padding: 5px 4px;
+      border: 1px solid #e0e9e2;
+      border-radius: 6px;
+      background: #f8fbf8;
+    }
+
+    .deck-stat strong,
+    .deck-stat span {
+      display: block;
+    }
+
+    .deck-stat strong {
+      color: var(--kridaz-green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .deck-stat span {
+      margin-top: 2px;
+      color: #687970;
+      font-size: 5px;
+      font-weight: 700;
+    }
+
+    .deck-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 6px 0;
+      border-top: 1px solid #e9efeb;
+      color: #40564a;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .deck-chip {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 17px;
+      align-items: center;
+      margin: 0 3px 4px 0;
+      padding: 3px 4px;
+      border: 1px solid #dbe5df;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #40564a;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .deck-highlight {
+      margin-top: auto;
+      padding: 6px;
+      border-radius: 6px;
+      background: #e8f4e9;
+      color: #145a3c;
+      font-size: 6px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .profile-mini {
+      display: grid;
+      justify-items: center;
+      margin: 4px 0 10px;
+    }
+
+    .profile-mini svg {
+      display: block;
+      width: 52px;
+      height: 60px;
+    }
+
+    .profile-status {
+      padding: 5px 8px;
+      border-radius: 12px;
+      background: #e8f4e9;
+      color: #145a3c;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .slide-26 {
+      --accent: var(--kridaz-blue);
+      background: #ffffff;
+    }
+
+    .slide-26 .lead {
+      max-width: 1000px;
+      font-size: 15px;
+    }
+
+    .feature-delivery {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.5fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .directory-stage {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0 10px 0 0;
+    }
+
+    .directory-phone {
+      width: 100%;
+      max-width: 300px;
+      height: 420px;
+      padding: 22px 10px 10px;
+      border-width: 6px;
+      border-radius: 27px;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .directory-phone::before {
+      top: 7px;
+      width: 42px;
+      height: 6px;
+    }
+
+    .directory-phone .phone-status {
+      margin: 0 3px 8px;
+      font-size: 8px;
+    }
+
+    .directory-screen {
+      position: relative;
+      display: flex;
+      min-height: 0;
+      height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: #f7faf8;
+    }
+
+    .directory-mark {
+      color: var(--kridaz-green);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+    }
+
+    .directory-screen h2 {
+      margin: 7px 0 6px;
+      color: var(--kridaz-ink);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .directory-search {
+      margin: 0 0 8px;
+      padding: 7px 8px;
+      border: 1px solid #dce5df;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #6b7b73;
+      font-size: 8px;
+    }
+
+    .directory-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .directory-stat {
+      padding: 7px;
+      border-radius: 7px;
+      background: #e7f2e7;
+    }
+
+    .directory-stat strong,
+    .directory-stat span {
+      display: block;
+    }
+
+    .directory-stat strong {
+      color: #147a50;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .directory-stat span {
+      margin-top: 2px;
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .directory-section-heading {
+      display: flex;
+      justify-content: space-between;
+      margin: 3px 0 6px;
+      color: #253d31;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .directory-filter-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .directory-chip {
+      padding: 4px 6px;
+      border: 1px solid #d7e3da;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #455b4d;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .expert-card {
+      margin-bottom: 5px;
+      padding: 6px 7px;
+      border: 1px solid #e0e9e2;
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
+    .expert-card strong,
+    .expert-card span {
+      display: block;
+    }
+
+    .expert-card strong {
+      color: #233a2e;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .expert-card span {
+      margin-top: 2px;
+      color: #64736a;
+      font-size: 6px;
+      font-weight: 600;
+    }
+
+    .directory-bottom-sheet {
+      margin-top: auto;
+      padding: 8px;
+      border: 1px solid #cbd9d0;
+      border-radius: 10px 10px 7px 7px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .directory-bottom-sheet h3 {
+      margin: 0 0 5px;
+      color: #21382b;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .directory-bottom-sheet p {
+      margin: 3px 0;
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .directory-bottom-sheet b {
+      color: var(--kridaz-blue);
+    }
+
+    .figure-caption {
+      margin: 6px 0 0;
+      color: #4b5e53;
+      font-size: 9px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .analytics-column {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+    }
+
+    .analytics-browser {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #d4dfd8;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .analytics-browser .browser-bar {
+      display: flex;
+      height: 27px;
+      flex: 0 0 27px;
+      align-items: center;
+      gap: 5px;
+      padding: 0 9px;
+      border-bottom: 1px solid #dce5df;
+      background: #f1f5f2;
+    }
+
+    .analytics-browser .browser-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a7b6ad;
+    }
+
+    .analytics-browser .browser-dot:first-child { background: var(--kridaz-coral); }
+    .analytics-browser .browser-dot:nth-child(2) { background: var(--kridaz-amber); }
+    .analytics-browser .browser-dot:nth-child(3) { background: var(--kridaz-green); }
+
+    .browser-address {
+      width: 56%;
+      margin: 0 auto;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #74837a;
+      font-size: 7px;
+      text-align: center;
+    }
+
+    .analytics-content {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      padding: 12px 13px 10px;
+    }
+
+    .analytics-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .analytics-heading h2 {
+      margin: 0;
+      color: var(--kridaz-ink);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .analytics-heading span {
+      color: var(--kridaz-muted);
+      font-size: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .analytics-kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .analytics-kpi {
+      min-width: 0;
+      padding: 8px 7px;
+      border: 1px solid #e0e8e2;
+      border-radius: 7px;
+      background: #f8faf8;
+    }
+
+    .analytics-kpi strong,
+    .analytics-kpi span {
+      display: block;
+    }
+
+    .analytics-kpi strong {
+      color: var(--kridaz-blue);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .analytics-kpi span {
+      margin-top: 3px;
+      color: #617168;
+      font-size: 7px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .analytics-trends {
+      display: grid;
+      min-height: 108px;
+      flex: 1 1 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .trend-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 7px 8px 4px;
+      border: 1px solid #e2e9e4;
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
+    .trend-card strong {
+      display: block;
+      color: #506258;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .trend-card svg {
+      display: block;
+      width: 100%;
+      min-height: 58px;
+      flex: 1 1 auto;
+      margin-top: 3px;
+    }
+
+    .analytics-detail {
+      display: grid;
+      min-height: 84px;
+      flex: 1 1 auto;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .analytics-panel {
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid #e2e9e4;
+      border-radius: 7px;
+      background: #f8faf8;
+    }
+
+    .analytics-panel h3 {
+      margin: 0 0 5px;
+      color: #30443a;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .history-line,
+    .rating-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 4px;
+      color: #627168;
+      font-size: 7px;
+      font-weight: 600;
+    }
+
+    .history-line span:last-child,
+    .rating-line span:last-child {
+      color: var(--kridaz-green);
+      font-weight: 800;
+    }
+
+    .export-button {
+      align-self: flex-end;
+      margin-top: 7px;
+      padding: 5px 9px;
+      border: 1px solid #9bb9a5;
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--kridaz-green);
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .analytics-caption {
+      margin-top: 6px;
+    }
+
+    .legacy-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      margin-top: 8px;
+      padding: 10px 13px;
+      border: 1px solid #d9e3dc;
+      border-left: 4px solid var(--kridaz-blue);
+      border-radius: 7px;
+      background: #f5f8f6;
+    }
+
+    .legacy-copy strong,
+    .legacy-copy span {
+      display: block;
+    }
+
+    .legacy-copy strong {
+      color: #17352a;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .legacy-copy span {
+      margin-top: 3px;
+      color: var(--kridaz-muted);
+      font-size: 8px;
+      font-weight: 600;
+    }
+
+    .legacy-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .legacy-benefits span {
+      padding: 5px 7px;
+      border: 1px solid #dce5df;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #455b4d;
+      font-size: 7px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .slide-27 {
+      --accent: var(--kridaz-amber);
+      background: var(--kridaz-amber-tint);
+    }
+
+    .slide-27 .lead {
+      max-width: 940px;
+      font-size: 15px;
+    }
+
+    .mobile-delivery {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: 214px minmax(0, 1fr) 214px;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .mobile-copy {
+      min-width: 0;
+      padding: 14px 13px;
+      border: 1px solid #eadfca;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 84%);
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .mobile-copy h2 {
+      margin: 0 0 11px;
+      color: var(--kridaz-ink);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .mobile-copy ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mobile-copy li {
+      position: relative;
+      padding-left: 13px;
+      color: #4f5b50;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .mobile-copy li::before {
+      position: absolute;
+      top: 5px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--kridaz-amber);
+      content: "";
+    }
+
+    .challenge-copy li::before {
+      background: var(--kridaz-coral);
+    }
+
+    .phone-fan {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      height: 460px;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+
+    .phone-fan::before {
+      position: absolute;
+      z-index: -1;
+      right: 10px;
+      bottom: 20px;
+      left: 10px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgb(20 37 31 / 8%);
+      content: "";
+      filter: blur(21px);
+    }
+
+    .fan-phone-wrap {
+      position: absolute;
+      display: flex;
+      width: 196px;
+      height: 360px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .fan-phone-wrap:nth-child(1) {
+      left: 15px;
+      z-index: 1;
+      transform: rotate(-11deg) translateY(15px);
+    }
+
+    .fan-phone-wrap:nth-child(2) {
+      left: calc(50% - 98px);
+      z-index: 3;
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    .fan-phone-wrap:nth-child(3) {
+      right: 15px;
+      z-index: 2;
+      transform: rotate(11deg) translateY(15px);
+    }
+
+    .fan-caption {
+      min-height: 21px;
+      margin: 0 0 4px;
+      color: #835723;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .fan-phone {
+      display: flex;
+      width: 100%;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      padding: 23px 8px 8px;
+      border-width: 6px;
+      border-radius: 26px;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .fan-phone::before {
+      top: 7px;
+      width: 38px;
+      height: 6px;
+    }
+
+    .fan-phone .phone-status {
+      margin: 0 3px 7px;
+      font-size: 7px;
+    }
+
+    .fan-screen {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 9px 8px;
+      border-radius: 13px;
+      background: #f8faf8;
+    }
+
+    .fan-screen h3 {
+      margin: 0 0 8px;
+      color: #17352a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .fan-screen p {
+      margin: 0 0 7px;
+      color: #687970;
+      font-size: 7px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .fan-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-bottom: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid #dce5df;
+      color: #506258;
+      font-size: 6px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .fan-post,
+    .team-roster,
+    .wallet-row {
+      margin-bottom: 6px;
+      padding: 7px;
+      border: 1px solid #e0e9e2;
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
+    .fan-post strong,
+    .fan-post span,
+    .team-roster strong,
+    .team-roster span {
+      display: block;
+    }
+
+    .fan-post strong,
+    .team-roster strong {
+      color: #30443a;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .fan-post span,
+    .team-roster span {
+      margin-top: 3px;
+      color: #697770;
+      font-size: 6px;
+      font-weight: 600;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 7px;
+      color: #627168;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .team-search {
+      margin: 2px 0 7px;
+      padding: 7px;
+      border: 1px solid #dce5df;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #6b7b73;
+      font-size: 7px;
+    }
+
+    .team-role {
+      display: inline-block;
+      margin: 0 3px 4px 0;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: #e9f1fb;
+      color: #315681;
+      font-size: 6px;
+      font-weight: 800;
+    }
+
+    .team-invite {
+      margin-top: auto;
+      padding: 7px;
+      border-radius: 6px;
+      background: var(--kridaz-blue);
+      color: #ffffff;
+      font-size: 7px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .wallet-head {
+      margin-bottom: 8px;
+      padding: 9px;
+      border-radius: 8px;
+      background: #e8f4e9;
+    }
+
+    .wallet-head span,
+    .wallet-head strong {
+      display: block;
+    }
+
+    .wallet-head span {
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .wallet-head strong {
+      margin: 3px 0;
+      color: #17352a;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .wallet-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      color: #40564a;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .wallet-row strong {
+      color: var(--kridaz-green);
+      font-size: 6px;
+      white-space: nowrap;
+    }
+
+    .wallet-row .wallet-debit {
+      color: #b45445;
+    }
+
+    .slide-25 .slide-footer,
+    .slide-26 .slide-footer,
+    .slide-27 .slide-footer {
+      z-index: 5;
+    }
+
+    @media print {
+      .slide-25,
+      .slide-26,
+      .slide-27 {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide mint slide-25" aria-labelledby="slide-25-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 25 / 40</p>
+    </header>
+    <main class="slide-content">
+      <div class="contribution-layout">
+        <section class="contribution-copy" aria-label="Abhiram Karthik Bhaskara contribution">
+          <p class="contribution-label">Individual contribution · Frontend and mobile web</p>
+          <h1 class="contribution-name" id="slide-25-title">Abhiram Karthik Bhaskara</h1>
+          <p class="focus-line">Frontend and mobile-web development across directory, analytics, booking and community experiences.</p>
+          <p class="responsibility-label">Responsibilities</p>
+          <ol class="responsibility-list">
+            <li class="responsibility-item"><span class="responsibility-number">01</span><span>Modernised Pro Directory filters and typography.</span></li>
+            <li class="responsibility-item"><span class="responsibility-number">02</span><span>Redesigned Coach Performance Overview as the Umpire Analytics Dashboard.</span></li>
+            <li class="responsibility-item"><span class="responsibility-number">03</span><span>Refined HostGame and Ground Booking for mobile.</span></li>
+            <li class="responsibility-item"><span class="responsibility-number">04</span><span>Delivered a responsive Community page and Team management popups.</span></li>
+            <li class="responsibility-item"><span class="responsibility-number">05</span><span>Updated profile avatar status UI and migrated personal-branch changes into version3 feature directories.</span></li>
+          </ol>
+          <div class="evidence-badge" aria-label="Evidence: 8 verified commits from May 16 to June 1, 2026">
+            <span class="evidence-count">8</span>
+            <span class="evidence-copy">verified commits · May 16–June 1, 2026<br>Branches: abhiram · version3 · main</span>
+          </div>
+        </section>
+
+        <section class="screen-deck" aria-label="Five delivered screen areas">
+          <article class="deck-card">
+            <div class="deck-card-header"><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></div>
+            <div class="deck-screen">
+              <span class="screen-eyebrow">Screen 01</span>
+              <h2>Pro Directory</h2>
+              <p>Hero · responsive filters · refined typography</p>
+              <div class="deck-stat-row"><div class="deck-stat"><strong>500+</strong><span>Active pros</span></div><div class="deck-stat"><strong>98%</strong><span>Success rate</span></div></div>
+              <span class="deck-chip">Sort by rating</span><span class="deck-chip">Verified cards</span>
+              <div class="deck-highlight">Professional search with specialty and availability filters</div>
+            </div>
+          </article>
+          <article class="deck-card">
+            <div class="deck-card-header"><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></div>
+            <div class="deck-screen">
+              <span class="screen-eyebrow">Screen 02</span>
+              <h2>Umpire Analytics</h2>
+              <div class="deck-stat-row"><div class="deck-stat"><strong>42</strong><span>Matches</span></div><div class="deck-stat"><strong>4.7</strong><span>Avg. rating</span></div></div>
+              <div class="deck-row"><span>KPI cards</span><span>Trend charts</span></div>
+              <div class="deck-row"><span>Match history</span><span>Ratings breakdown</span></div>
+              <div class="deck-highlight">Redesigned from Coach Performance Overview</div>
+            </div>
+          </article>
+          <article class="deck-card">
+            <div class="deck-card-header"><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></div>
+            <div class="deck-screen">
+              <span class="screen-eyebrow">Screen 03</span>
+              <h2>HostGame + Booking</h2>
+              <p>Mobile-first flows</p>
+              <div class="deck-row"><span>Host a game</span><span>01</span></div>
+              <div class="deck-row"><span>Choose ground</span><span>02</span></div>
+              <div class="deck-row"><span>Book a slot</span><span>03</span></div>
+              <div class="deck-highlight">Responsive booking journey</div>
+            </div>
+          </article>
+          <article class="deck-card">
+            <div class="deck-card-header"><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></div>
+            <div class="deck-screen">
+              <span class="screen-eyebrow">Screen 04</span>
+              <h2>Community + Team</h2>
+              <div class="deck-row"><span>Feed · Reels · Groups</span></div>
+              <div class="deck-row"><span>Roster</span><span>Roles</span></div>
+              <div class="deck-row"><span>Captain badge</span><span>Invites</span></div>
+              <div class="deck-highlight">Responsive feed and team popups</div>
+            </div>
+          </article>
+          <article class="deck-card">
+            <div class="deck-card-header"><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></div>
+            <div class="deck-screen">
+              <span class="screen-eyebrow">Screen 05</span>
+              <h2>Profile + migration</h2>
+              <div class="profile-mini">
+                <svg viewBox="0 0 64 72" stroke-width="2" role="img" aria-label="Profile avatar with status indicator">
+                  <path d="M8 68c1-17 9-25 24-25s23 8 24 25" fill="#2563eb" stroke="#14251f" stroke-width="2"/>
+                  <circle cx="32" cy="24" r="15" fill="#c98d67" stroke="#14251f" stroke-width="2"/>
+                  <path d="M17 23c1-13 8-20 16-19 9 1 14 8 14 18-8-1-14-5-18-11-3 5-7 9-12 12Z" fill="#14251f" stroke="#14251f" stroke-width="2"/>
+                  <circle cx="52" cy="50" r="7" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/>
+                </svg>
+                <span class="profile-status">Avatar status UI</span>
+              </div>
+              <div class="deck-row"><span>Personal branch</span><span>version3</span></div>
+              <div class="deck-highlight">Feature-directory migration</div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">25</span></footer>
+  </section>
+
+  <section class="slide slide-26" aria-labelledby="slide-26-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 26 / 40</p>
+      <h1 id="slide-26-title">Feature delivery: Pro Directory &amp; analytics</h1>
+      <p class="lead">Frontend improvements documented in Abhiram’s internship report Sections 5.2 and 5.4.</p>
+    </header>
+    <main class="slide-content">
+      <div class="feature-delivery">
+        <section class="directory-stage" aria-label="Illustrative Pro Directory phone mockup">
+          <div class="phone-frame directory-phone">
+            <div class="phone-status"><span>9:41</span><span>5G · 100%</span></div>
+            <div class="directory-screen">
+              <span class="directory-mark">THE PRO DIRECTORY</span>
+              <h2>Find a professional</h2>
+              <div class="directory-search">Search professionals</div>
+              <div class="directory-stats">
+                <div class="directory-stat"><strong>500+</strong><span>Active pros</span></div>
+                <div class="directory-stat"><strong>98%</strong><span>Success rate</span></div>
+              </div>
+              <div class="directory-section-heading"><span>Available experts</span><span>Sort by rating</span></div>
+              <div class="directory-filter-line"><span class="directory-chip">Coach</span><span class="directory-chip">Umpire</span><span class="directory-chip">Analyst</span></div>
+              <article class="expert-card"><strong>Marcus Chen · Verified</strong><span>Specialty · credentials · location · starting rate</span></article>
+              <article class="expert-card"><strong>Elena Rodriguez · Verified</strong><span>Professional profile</span></article>
+              <div class="directory-bottom-sheet">
+                <h3>Filters · mobile bottom sheet</h3>
+                <p><b>Specialty:</b> Coach · Umpire · Analyst · Nutrition</p>
+                <p><b>Minimum rating:</b> 4.0+ · 4.5+ · 5.0</p>
+                <p><b>Availability:</b> This week · Remote only</p>
+              </div>
+            </div>
+          </div>
+          <p class="figure-caption">Fig. 5.12 · Pro Directory</p>
+        </section>
+
+        <section class="analytics-column" aria-label="Illustrative Umpire Analytics Dashboard browser mockup">
+          <div class="analytics-browser">
+            <div class="browser-bar">
+              <i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i>
+              <span class="browser-address">KRIDAZ · Umpire Analytics · Last 30 days</span>
+            </div>
+            <div class="analytics-content">
+              <div class="analytics-heading">
+                <h2>Umpire Analytics Dashboard</h2>
+                <span>Last 30 days</span>
+              </div>
+              <div class="analytics-kpis">
+                <div class="analytics-kpi"><strong>42</strong><span>Matches officiated</span></div>
+                <div class="analytics-kpi"><strong>4.7</strong><span>Avg. rating</span></div>
+                <div class="analytics-kpi"><strong>78%</strong><span>Occupancy</span></div>
+                <div class="analytics-kpi"><strong>₹36,400</strong><span>Earnings</span></div>
+                <div class="analytics-kpi"><strong>118</strong><span>Reviews</span></div>
+              </div>
+              <div class="analytics-trends" aria-label="Matches, occupancy and money trends">
+                <div class="trend-card"><strong>Matches trend</strong><svg viewBox="0 0 160 50" stroke-width="2" role="img" aria-label="Matches trend chart"><path d="M4 42H156M8 34l24-8 22 4 25-16 24 7 28-12 21-4" fill="none" stroke="#2563eb" stroke-width="2"/></svg></div>
+                <div class="trend-card"><strong>Occupancy trend</strong><svg viewBox="0 0 160 50" stroke-width="2" role="img" aria-label="Occupancy trend chart"><path d="M4 42H156M8 31l22 4 22-13 24 4 22-14 23 6 27-12" fill="none" stroke="#147a50" stroke-width="2"/></svg></div>
+                <div class="trend-card"><strong>Money trend</strong><svg viewBox="0 0 160 50" stroke-width="2" role="img" aria-label="Money trend chart"><path d="M4 42H156M8 36l22-8 22 2 24-11 22 4 22-14 29-5" fill="none" stroke="#e5a33b" stroke-width="2"/></svg></div>
+              </div>
+              <div class="analytics-detail">
+                <div class="analytics-panel">
+                  <h3>Recent match history</h3>
+                  <div class="history-line"><span>Match · Venue · Role</span><span>History</span></div>
+                  <div class="history-line"><span>Rating · Review</span><span>Details</span></div>
+                </div>
+                <div class="analytics-panel">
+                  <h3>Ratings breakdown</h3>
+                  <div class="rating-line"><span>Ratings</span><span>Overview</span></div>
+                  <div class="rating-line"><span>Performance</span><span>Review</span></div>
+                </div>
+              </div>
+              <button class="export-button" type="button">Export Report</button>
+            </div>
+          </div>
+          <p class="figure-caption analytics-caption">Fig. 5.13 · Match history and ratings breakdown</p>
+        </section>
+      </div>
+      <aside class="legacy-banner" aria-label="Professional Coaches call to action">
+        <div class="legacy-copy"><strong>BUILD YOUR LEGACY.</strong><span>Professional Coaches page</span></div>
+        <div class="legacy-benefits"><span>Manage Roster</span><span>Attract Athletes</span><span>Host Masterclasses</span></div>
+      </aside>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">26</span></footer>
+  </section>
+
+  <section class="slide amber slide-27" aria-labelledby="slide-27-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 27 / 40</p>
+      <h1 id="slide-27-title">Mobile experience: Community, Team &amp; profile UI</h1>
+      <p class="lead">Responsive frontend work across social, team-management and profile experiences.</p>
+    </header>
+    <main class="slide-content">
+      <div class="mobile-delivery">
+        <section class="mobile-copy delivered-copy" aria-labelledby="delivered-title">
+          <h2 id="delivered-title">Delivered</h2>
+          <ul>
+            <li>Community feed with reels, stories, followers, groups, likes, comments and sharing.</li>
+            <li>Responsive Team popup with captain badge, roster, roles and player search/invite.</li>
+            <li>Profile avatar status UI update.</li>
+            <li>HostGame and Ground Booking refinements for mobile.</li>
+          </ul>
+        </section>
+
+        <section class="phone-fan" aria-label="Three illustrative phone mockups for Team, Wallet and Community">
+          <article class="fan-phone-wrap">
+            <p class="fan-caption">Fig. 5.14 · Team invite</p>
+            <div class="phone-frame fan-phone">
+              <div class="phone-status"><span>9:41</span><span>5G · 100%</span></div>
+              <div class="fan-screen">
+                <h3>My Team</h3>
+                <p>Captain badge · roster · roles</p>
+                <span class="team-role">Captain</span><span class="team-role">Batter</span><span class="team-role">Bowler</span>
+                <div class="team-roster"><strong>Team roster</strong><span>Member roles and status</span></div>
+                <div class="team-search">Search players</div>
+                <div class="team-invite">Invite player</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="fan-phone-wrap">
+            <p class="fan-caption">Fig. 5.15 · Wallet ledger</p>
+            <div class="phone-frame fan-phone">
+              <div class="phone-status"><span>9:41</span><span>5G · 100%</span></div>
+              <div class="fan-screen">
+                <h3>My Wallet</h3>
+                <div class="wallet-head"><span>Available credits</span><strong>₹1,850</strong><span>+Add money</span></div>
+                <p>Transactions</p>
+                <div class="wallet-row"><span>Refund Green Arena</span><strong>+₹600</strong></div>
+                <div class="wallet-row"><span>Slot booking</span><strong class="wallet-debit">−₹2,400</strong></div>
+                <div class="wallet-row"><span>Top-up via Razorpay</span><strong>+₹3,000</strong></div>
+                <div class="wallet-row"><span>Game split Hawks</span><strong class="wallet-debit">−₹171</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="fan-phone-wrap">
+            <p class="fan-caption">Fig. 5.16 · Community feed</p>
+            <div class="phone-frame fan-phone">
+              <div class="phone-status"><span>9:41</span><span>5G · 100%</span></div>
+              <div class="fan-screen">
+                <h3>Community</h3>
+                <div class="fan-nav"><span>Feed</span><span>Reels</span><span>Followers</span><span>Groups</span></div>
+                <article class="fan-post"><strong>Arjun R.</strong><span>Community post</span></article>
+                <article class="fan-post"><strong>Imran S.</strong><span>Community post</span></article>
+                <div class="post-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="mobile-copy challenge-copy" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges</h2>
+          <ul>
+            <li>Kept dense professional cards, analytics tables and popups readable and tappable on phones.</li>
+            <li>Migrated personal-branch changes into version3 feature directories without losing history.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">27</span></footer>
+  </section>
+</body>
+</html>

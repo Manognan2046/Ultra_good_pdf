@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 31–33</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide { --accent: var(--kridaz-green); }
+    .slide-header { margin-bottom: 12px; }
+    .slide-content { margin-bottom: 44px; }
+
+    .slide-31 { --accent: var(--kridaz-blue); background: #ffffff; }
+    .slide-31 .lead { max-width: 960px; font-size: 15px; }
+
+    .broadcast-layout {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-rows: minmax(0, 1fr) 48px;
+      gap: 10px;
+    }
+
+    .broadcast-stage {
+      position: relative;
+      display: flex;
+      min-height: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px;
+      border: 1px solid #dce7df;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #fbfdfb 0%, #f3f8f4 100%);
+      box-shadow: var(--kridaz-shadow-card);
+      overflow: hidden;
+    }
+
+    .broadcast-asset {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pitch-watermark {
+      position: absolute;
+      right: 70px;
+      bottom: -38px;
+      width: 310px;
+      height: 170px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .broadcaster-phone {
+      position: relative;
+      z-index: 2;
+      width: 168px;
+      margin: 0 auto;
+      padding: 24px 10px 10px;
+      border: 7px solid #17372a;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .broadcaster-phone::before {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 42px;
+      height: 6px;
+      border-radius: 8px;
+      background: #17372a;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .scorer-title {
+      display: block;
+      margin: 4px 0 8px;
+      color: #20372a;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .run-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .run-grid span {
+      display: grid;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #d9e5dc;
+      border-radius: 7px;
+      background: #f7faf8;
+      color: #1f4432;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .run-grid span.live { background: var(--kridaz-green); color: #ffffff; }
+
+    .event-arcs {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 170px;
+      align-self: center;
+      color: var(--kridaz-blue);
+    }
+
+    .match-room {
+      position: relative;
+      z-index: 3;
+      width: 180px;
+      height: 138px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2px solid #9ab9a5;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 14px 34px rgb(37 99 235 / 10%), 0 4px 10px rgb(20 122 80 / 8%);
+      text-align: center;
+    }
+
+    .match-room strong { color: #1b4632; font-size: 14px; }
+    .match-room span { color: #64756c; font-size: 9px; font-weight: 700; }
+    .match-room .server-label { max-width: 130px; color: #52675a; font-size: 8px; line-height: 1.25; }
+
+    .ball-node {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 2px solid #c4e2cd;
+      border-radius: 50%;
+      background: #eff8f1;
+      color: var(--kridaz-green);
+    }
+
+    .ball-node svg { width: 22px; height: 22px; }
+
+    .spectator-fan {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 8px;
+    }
+
+    .spectator-phone {
+      width: 138px;
+      min-height: 74px;
+      margin: 0 auto;
+      padding: 13px 10px 8px;
+      border: 5px solid #1f3a31;
+      border-radius: 17px;
+      background: #ffffff;
+      box-shadow: 0 7px 16px rgb(20 37 31 / 10%);
+    }
+
+    .spectator-phone:nth-child(1) { transform: translateX(-22px) rotate(-2deg); }
+    .spectator-phone:nth-child(2) { transform: scale(1.05); }
+    .spectator-phone:nth-child(3) { transform: translateX(22px) rotate(2deg); }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: #2b4939;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .score-bar {
+      height: 6px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--kridaz-green) 68%, #dce8e1 68%);
+    }
+
+    .broadcast-arrows {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 170px;
+      align-self: center;
+      color: var(--kridaz-green);
+    }
+
+    .mobile-strip {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid #cfded4;
+      border-left: 4px solid var(--kridaz-blue);
+      border-radius: 8px;
+      background: #f7faf8;
+      color: #42564b;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .android-icon { display: grid; width: 34px; height: 34px; place-items: center; color: var(--kridaz-green); }
+    .android-icon svg { width: 30px; height: 30px; }
+
+    .flow-ribbon {
+      display: grid;
+      grid-template-columns: repeat(9, auto);
+      align-items: center;
+      gap: 6px;
+      color: #65766d;
+      font-size: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .flow-ribbon i { width: 14px; height: 2px; background: #9eb1a5; }
+
+    .chip-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    .cap-chip { padding: 5px 7px; border-radius: 12px; background: #edf5ef; color: #315943; font-size: 8px; font-weight: 800; }
+
+    .slide-32 { --accent: var(--kridaz-amber); background: var(--kridaz-blue-tint); }
+    .slide-32 .lead { max-width: 930px; font-size: 15px; }
+
+    .evidence-layout {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .work-checklist {
+      display: grid;
+      align-content: stretch;
+      gap: 7px;
+      padding: 12px;
+      border: 1px solid #d8e2ef;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .work-checklist h2 { margin: 0 0 2px; color: #31445e; font-size: 12px; font-weight: 800; }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #f8fafc;
+      color: #465a70;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .work-icon {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 7px;
+      background: #edf3fb;
+      color: var(--kridaz-blue);
+    }
+
+    .work-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .figure-timeline {
+      position: relative;
+      display: grid;
+      min-height: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-content: stretch;
+    }
+
+    .figure-card {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .figure-node { display: none; }
+
+    .figure-frame {
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+      align-items: stretch;
+      justify-content: stretch;
+      border: 1px dashed #9fb1c4;
+      border-radius: 10px;
+      background: #fbfdff;
+      overflow: hidden;
+      color: #53667b;
+    }
+
+    .figure-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+
+    .figure-caption {
+      min-height: 58px;
+      padding: 7px 8px;
+      border: 1px solid #dce5ef;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #4a5d70;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .figure-caption time { display: block; margin-bottom: 4px; color: var(--kridaz-amber); font-size: 9px; font-weight: 800; }
+
+    .slide-33 { --accent: var(--kridaz-green); background: #ffffff; }
+
+    .git-layout {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: 820px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .terminal-window {
+      min-width: 0;
+      border: 1px solid #21352c;
+      border-radius: 12px;
+      background: #10241b;
+      box-shadow: var(--kridaz-shadow-deep);
+      overflow: hidden;
+    }
+
+    .terminal-window > img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #10241b;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-bottom: 1px solid #315a47;
+      background: #163326;
+    }
+
+    .terminal-dot { width: 8px; height: 8px; border-radius: 50%; background: #789587; }
+    .terminal-dot.red { background: #e86e5b; }
+    .terminal-dot.amber { background: #e5a33b; }
+    .terminal-dot.green { background: #c5f36a; }
+
+    .terminal-command {
+      margin-left: 8px;
+      color: #dbe8df;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 11px;
+    }
+
+    .terminal-command b { color: #c5f36a; }
+
+    .git-log {
+      display: grid;
+      gap: 0;
+      padding: 12px 16px 10px;
+    }
+
+    .git-line {
+      display: grid;
+      grid-template-columns: 82px 72px 1fr;
+      align-items: center;
+      min-height: 54px;
+      border-bottom: 1px solid #244137;
+      color: #dce8e1;
+      font-size: 10px;
+    }
+
+    .git-line:last-child { border-bottom: 0; }
+
+    .git-hash {
+      display: inline-flex;
+      width: 70px;
+      justify-content: center;
+      padding: 5px 6px;
+      border: 1px solid #4e725f;
+      border-radius: 5px;
+      background: #1a3a2c;
+      color: #c5f36a;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .git-date { color: #a9bbb1; font-family: "DejaVu Sans Mono", monospace; font-size: 9px; }
+    .git-message { color: #f1f6f3; font-size: 10px; font-weight: 700; }
+
+    .commit-side {
+      display: grid;
+      grid-template-rows: 132px 1fr;
+      gap: 12px;
+    }
+
+    .commit-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #dce6df;
+      border-top: 5px solid var(--kridaz-green);
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+      text-align: center;
+    }
+
+    .commit-stat strong { color: var(--kridaz-green); font-size: 44px; line-height: 1; }
+    .commit-stat span { margin-top: 7px; color: #5a6b62; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+
+    .branch-note {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #dce6df;
+      border-radius: 10px;
+      background: #f8faf8;
+    }
+
+    .branch-pill {
+      align-self: flex-start;
+      padding: 7px 9px;
+      border: 1px solid #bfdbca;
+      border-radius: 6px;
+      background: #edf7f0;
+      color: #276343;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .branch-note p { margin: 0; color: #4e6156; font-size: 9px; font-weight: 700; line-height: 1.45; }
+    .branch-note p strong { color: #274b38; }
+  </style>
+</head>
+<body>
+  <section class="slide slide-31" aria-labelledby="slide-31-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 31 / 40</p>
+      <h1 id="slide-31-title">Live scoring and platform integration</h1>
+      <p class="lead">One ball event travels from the scorer through the match room to every spectator.</p>
+    </header>
+    <main class="slide-content">
+      <div class="broadcast-layout">
+        <section class="broadcast-stage" aria-label="Scorer broadcasts a ball event to spectator scoreboards">
+          <img class="broadcast-asset" src="assets/generated/slide31-live-scoring-broadcast.svg" alt="Scorer phone sending a ball event through Socket.io to a match room and three spectator phones">
+        </section>
+
+        <aside class="mobile-strip" aria-label="Mobile delivery and update flow">
+          <span class="android-icon">
+            <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Android device"><rect x="8" y="3" width="14" height="24" rx="3"/><path d="M12 23h6M11 7h8"/><circle cx="15" cy="18" r="1"/></svg>
+          </span>
+          <div class="flow-ribbon">
+            <span>Scorer UI</span><i></i><span>Socket.io</span><i></i><span>Server</span><i></i><span>Match room</span><i></i><span>Spectators</span>
+          </div>
+          <div class="chip-row"><span class="cap-chip">RTK Query</span><span class="cap-chip">Global Leaderboard</span><span class="cap-chip">15 modules</span><span class="cap-chip">Out-of-order events</span><span class="cap-chip">Browser vs WebView</span><span class="cap-chip">Capacitor 8 device QA</span></div>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">31</span></footer>
+  </section>
+
+  <section class="slide blue slide-32" aria-labelledby="slide-32-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 32 / 40</p>
+      <h1 id="slide-32-title">UI improvements, collaboration and testing evidence</h1>
+      <p class="lead">Documented team activity from May 19–28, 2026</p>
+    </header>
+    <main class="slide-content">
+      <div class="evidence-layout">
+        <aside class="work-checklist" aria-label="Shared UI and QA work">
+          <h2>Shared UI &amp; QA work</h2>
+          <div class="work-item"><span class="work-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></svg></span><span>Updated colours and UI elements across pages</span></div>
+          <div class="work-item"><span class="work-icon"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12"/><path d="M8 20v-7h8v7"/></svg></span><span>Refined typography, Scorer and Pros icons, and card gradients</span></div>
+          <div class="work-item"><span class="work-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span><span>Created page-specific pop-ups</span></div>
+          <div class="work-item"><span class="work-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-4 2-6 5-6m8 0c3 0 5 2 5 6"/></svg></span><span>Collaborated with Abhiram on dashboard improvements</span></div>
+          <div class="work-item"><span class="work-icon"><svg viewBox="0 0 24 24"><path d="M4 20V6l8-3 8 3v14M8 9h8M8 13h8M8 17h5"/></svg></span><span>Contributed to visual refinement of the Professionals dashboard</span></div>
+          <div class="work-item"><span class="work-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h4"/><path d="M17 17l3 3m0-3-3 3"/></svg></span><span>Tested the venue page, documented bugs and shared the report</span></div>
+        </aside>
+
+        <section class="figure-timeline" aria-label="Evidence figures from May 19 to 28, 2026">
+          <article class="figure-card">
+            <span class="figure-node"></span>
+            <div class="figure-frame"><img src="assets/generated/fig-7-7-ui-colour-updates.svg" alt="Fig. 7.7 UI colour updates and pop-ups"></div>
+            <div class="figure-caption"><time datetime="2026-05-19">19 May 2026</time>Illustrative figure frame: real screenshot unavailable.</div>
+          </article>
+          <article class="figure-card">
+            <span class="figure-node"></span>
+            <div class="figure-frame"><img src="assets/generated/fig-7-8-dashboard-collaboration.svg" alt="Fig. 7.8 Dashboard collaboration"></div>
+            <div class="figure-caption"><time datetime="2026-05-23">23 May 2026</time>Illustrative figure frame: collaboration with Abhiram on dashboard improvements.</div>
+          </article>
+          <article class="figure-card">
+            <span class="figure-node"></span>
+            <div class="figure-frame"><img src="assets/generated/fig-7-9-venue-testing.svg" alt="Fig. 7.9 Venue-page testing and reporting"></div>
+            <div class="figure-caption"><time datetime="2026-05-25">25–28 May 2026</time>Illustrative figure frame: issue identification and reporting.</div>
+          </article>
+          <article class="figure-card">
+            <span class="figure-node"></span>
+            <div class="figure-frame"><img src="assets/generated/fig-7-10-professionals-dashboard.svg" alt="Fig. 7.10 Professionals dashboard visual refinement"></div>
+            <div class="figure-caption"><time datetime="2026-05-26">26 May 2026</time>Illustrative figure frame: joint development and visual refinement.</div>
+          </article>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">32</span></footer>
+  </section>
+
+  <section class="slide slide-33" aria-labelledby="slide-33-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 33 / 40</p>
+      <h1 id="slide-33-title">GitHub contribution trail</h1>
+      <p class="lead">Verified commits under GitHub user 8jayram4 · main branch · May 22–28, 2026</p>
+    </header>
+    <main class="slide-content">
+      <div class="git-layout">
+        <section class="terminal-window" aria-label="Git log for 8jayram4">
+          <img src="assets/generated/github-contribution-trail.svg" alt="Git log with five verified commits by 8jayram4 on the main branch">
+        </section>
+
+        <aside class="commit-side">
+          <div class="commit-stat"><strong>5</strong><span>commits</span></div>
+          <div class="branch-note">
+            <span class="branch-pill">main</span>
+            <p><strong>Source:</strong> Internship Report, Section 7.3, pages 19–19A.</p>
+            <p>Merge commits also recorded on May 26–28 while syncing <strong>main</strong> and <strong>version3</strong> into the Jay-Shreeram branch.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">33</span></footer>
+  </section>
+</body>
+</html>

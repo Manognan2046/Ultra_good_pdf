@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 28–30</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-green);
+    }
+
+    .slide-header {
+      margin-bottom: 14px;
+    }
+
+    .slide-content {
+      margin-bottom: 46px;
+    }
+
+    .slide-28 {
+      --accent: var(--kridaz-blue);
+      background: var(--kridaz-blue-tint);
+    }
+
+    .slide-28 .lead {
+      max-width: 1030px;
+      font-size: 15px;
+    }
+
+    .commit-layout {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .timeline-board {
+      position: relative;
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: 1fr 30px 1fr;
+      gap: 0 8px;
+      padding: 8px 11px 6px;
+      border: 1px solid #d5e0eb;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .timeline-board::before {
+      position: absolute;
+      top: 50%;
+      right: 24px;
+      left: 24px;
+      height: 2px;
+      background: #b7c8dd;
+      content: "";
+      transform: translateY(-50%);
+    }
+
+    .commit-event {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .commit-event.top { grid-row: 1; }
+    .commit-event.bottom { grid-row: 3; }
+    .commit-event.col-1 { grid-column: 1; }
+    .commit-event.col-2 { grid-column: 2; }
+    .commit-event.col-3 { grid-column: 3; }
+    .commit-event.col-4 { grid-column: 4; }
+    .commit-event.col-5 { grid-column: 5; }
+    .commit-event.col-6 { grid-column: 6; }
+
+    .commit-event.top { justify-content: flex-end; }
+    .commit-event.bottom { justify-content: flex-start; }
+
+    .commit-node {
+      display: grid;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      place-items: center;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      background: var(--feature-color, var(--kridaz-blue));
+      box-shadow: 0 0 0 2px var(--feature-color, var(--kridaz-blue));
+    }
+
+    .commit-card {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 7px;
+      border: 1px solid #dce5ef;
+      border-top: 3px solid var(--feature-color, var(--kridaz-blue));
+      border-radius: 8px;
+      background: #f9fbfe;
+      text-align: left;
+    }
+
+    .commit-event.top .commit-card { margin-bottom: 8px; }
+    .commit-event.bottom .commit-card { margin-top: 8px; }
+
+    .commit-date {
+      display: block;
+      margin-bottom: 4px;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .commit-hash {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      padding: 3px 5px;
+      border-radius: 4px;
+      background: #edf2fb;
+      color: #244f91;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .commit-message {
+      display: block;
+      margin-top: 5px;
+      color: #31465b;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .timeline-date {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-row: 2;
+      place-items: center;
+      color: #425975;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .timeline-date.col-1 { grid-column: 1; }
+    .timeline-date.col-2 { grid-column: 2; }
+    .timeline-date.col-3 { grid-column: 3; }
+    .timeline-date.col-4 { grid-column: 4; }
+    .timeline-date.col-5 { grid-column: 5; }
+    .timeline-date.col-6 { grid-column: 6; }
+
+    .feature-legend {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .feature-legend span {
+      display: flex;
+      min-width: 0;
+      min-height: 34px;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border: 1px solid #dce5ef;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #45596c;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .feature-legend i {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--feature-color);
+    }
+
+    .commit-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 13px;
+      border-left: 4px solid var(--kridaz-blue);
+      border-radius: 7px;
+      background: #e7eefb;
+      color: #324967;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .commit-summary strong {
+      color: var(--kridaz-blue);
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .slide-29 {
+      --accent: var(--kridaz-green);
+      background: #ffffff;
+    }
+
+    .slide-29 .lead {
+      max-width: 1090px;
+      color: #234b36;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .jay-layout {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 13px;
+    }
+
+    .pillar-grid {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .jay-pillar {
+      --pillar-accent: var(--kridaz-blue);
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 17px 18px 15px;
+      border: 1px solid #dce5df;
+      border-top: 4px solid var(--pillar-accent);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .jay-pillar:nth-child(2) { --pillar-accent: var(--kridaz-amber); }
+    .jay-pillar:nth-child(3) { --pillar-accent: var(--kridaz-green); }
+
+    .pillar-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--pillar-accent) 11%, white);
+      color: var(--pillar-accent);
+    }
+
+    .pillar-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pillar-heading h2 {
+      margin: 0;
+      color: #20372a;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .pillar-kicker {
+      margin: 0 0 7px;
+      color: var(--pillar-accent);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pillar-summary {
+      margin: 0 0 11px;
+      color: #52635d;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .pillar-details {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pillar-details li {
+      position: relative;
+      padding-left: 12px;
+      color: #44564b;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.34;
+    }
+
+    .pillar-details li::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--pillar-accent);
+      content: "";
+    }
+
+    .pillar-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 13px;
+    }
+
+    .pillar-flow span {
+      padding: 6px 7px;
+      border: 1px solid color-mix(in srgb, var(--pillar-accent) 24%, white);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--pillar-accent) 7%, white);
+      color: #3e5548;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .pillar-flow b {
+      color: var(--pillar-accent);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .jay-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .challenge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .challenge-chip {
+      padding: 6px 9px;
+      border: 1px solid #eadfd1;
+      border-radius: 15px;
+      background: #fffbf6;
+      color: #78513b;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .scope-chip {
+      max-width: 300px;
+      padding: 9px 12px;
+      border: 1px solid #b9d5c1;
+      border-radius: 8px;
+      background: #edf7ee;
+      color: #205338;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .slide-30 {
+      --accent: var(--kridaz-blue);
+      background: var(--kridaz-mint);
+    }
+
+    .slide-30 .lead {
+      max-width: 1000px;
+      font-size: 15px;
+    }
+
+    .role-count-badge {
+      position: absolute;
+      top: 39px;
+      right: 56px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid #c9d9cf;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #274c37;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .role-count-badge strong {
+      color: var(--kridaz-blue);
+      font-size: 15px;
+    }
+
+    .wizard-layout {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wizard-frames {
+      display: grid;
+      min-height: 0;
+      flex: 1 1 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .wizard-frame {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 16px 17px 14px;
+      border: 1px solid #d6e3d9;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .wizard-frame:nth-child(2) {
+      transform: translateY(10px);
+    }
+
+    .wizard-frame:nth-child(3) {
+      transform: translateY(20px);
+    }
+
+    .wizard-frame-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .wizard-step-title {
+      margin: 0;
+      color: #21382b;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .wizard-progress-label {
+      color: var(--kridaz-blue);
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .wizard-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 13px;
+    }
+
+    .wizard-progress i {
+      height: 5px;
+      border-radius: 5px;
+      background: #dce6df;
+    }
+
+    .wizard-progress i.active {
+      background: var(--kridaz-green);
+    }
+
+    .wizard-body {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .wizard-field {
+      padding: 8px 9px;
+      border: 1px solid #e0e9e2;
+      border-radius: 7px;
+      background: #fbfcfb;
+      color: #51645a;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .wizard-field strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #294435;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .wizard-note {
+      margin-top: auto;
+      padding: 8px 9px;
+      border-radius: 7px;
+      background: #eef5ff;
+      color: #3b587c;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .wizard-footer {
+      display: grid;
+      grid-template-columns: auto minmax(100px, 1fr) minmax(0, 1.5fr);
+      gap: 13px;
+      align-items: center;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border: 1px solid #c9d9cf;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .role-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .role-pill {
+      padding: 7px 10px;
+      border: 1px solid #d6e2d9;
+      border-radius: 15px;
+      background: #f8fbf8;
+      color: #355340;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .wizard-arrow {
+      width: 100%;
+      height: 24px;
+      color: var(--kridaz-blue);
+    }
+
+    .wizard-arrow path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .shared-wizard {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border: 1px solid #bed3c4;
+      border-radius: 8px;
+      background: #f0f8f1;
+    }
+
+    .shared-wizard-mark {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      flex: 0 0 31px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--kridaz-green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .shared-wizard strong,
+    .shared-wizard span {
+      display: block;
+    }
+
+    .shared-wizard strong {
+      color: #20462f;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .shared-wizard span {
+      margin-top: 2px;
+      color: #5b6d61;
+      font-size: 8px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .implementation-challenge {
+      margin: 0;
+      padding: 8px 11px;
+      border-left: 4px solid var(--kridaz-blue);
+      border-radius: 6px;
+      background: #eaf1ff;
+      color: #355174;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide blue slide-28" aria-labelledby="slide-28-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 28 / 40</p>
+      <h1 id="slide-28-title">Abhiram’s GitHub contribution trail</h1>
+      <p class="lead">Eight verified commits across six distinct days, from May 16 to June 1, 2026.</p>
+    </header>
+    <main class="slide-content">
+      <div class="commit-layout">
+        <section class="timeline-board" aria-label="Commit timeline from May 16 to June 1, 2026">
+          <article class="commit-event top col-1" style="--feature-color:#2563eb">
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-16">May 16</time><code class="commit-hash">881c9b6</code><span class="commit-message">Pro Directory modernization</span></div>
+            <span class="commit-node" aria-hidden="true"></span>
+          </article>
+          <article class="commit-event bottom col-2" style="--feature-color:#e5a33b">
+            <span class="commit-node" aria-hidden="true"></span>
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-18">May 18</time><code class="commit-hash">ce8f379</code><span class="commit-message">HostGame &amp; booking mobile refinements</span></div>
+          </article>
+          <article class="commit-event top col-3" style="--feature-color:#e86e5b">
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-19">May 19</time><code class="commit-hash">03381a4</code><span class="commit-message">Community and Team popup redesign</span></div>
+            <span class="commit-node" aria-hidden="true"></span>
+          </article>
+          <article class="commit-event bottom col-3" style="--feature-color:#64748b">
+            <span class="commit-node" aria-hidden="true"></span>
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-19">May 19</time><code class="commit-hash">d1dc2b2</code><span class="commit-message">Migration into version3 feature directories</span></div>
+          </article>
+          <article class="commit-event top col-4" style="--feature-color:#147a50">
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-28">May 28</time><code class="commit-hash">512338b</code><span class="commit-message">Umpire Analytics Dashboard redesign</span></div>
+            <span class="commit-node" aria-hidden="true"></span>
+          </article>
+          <article class="commit-event bottom col-4" style="--feature-color:#147a50">
+            <span class="commit-node" aria-hidden="true"></span>
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-28">May 28</time><code class="commit-hash">ca11cb6</code><span class="commit-message">Professional overview request UI</span></div>
+          </article>
+          <article class="commit-event top col-5" style="--feature-color:#c26431">
+            <div class="commit-card"><time class="commit-date" datetime="2026-05-30">May 30</time><code class="commit-hash">b672bd3</code><span class="commit-message">Profile avatar status UI</span></div>
+            <span class="commit-node" aria-hidden="true"></span>
+          </article>
+          <article class="commit-event bottom col-6" style="--feature-color:#2563eb">
+            <span class="commit-node" aria-hidden="true"></span>
+            <div class="commit-card"><time class="commit-date" datetime="2026-06-01">Jun 1</time><code class="commit-hash">539a014</code><span class="commit-message">Pro Directory layout refinement</span></div>
+          </article>
+
+          <span class="timeline-date col-1">May 16</span>
+          <span class="timeline-date col-2">May 18</span>
+          <span class="timeline-date col-3">May 19</span>
+          <span class="timeline-date col-4">May 28</span>
+          <span class="timeline-date col-5">May 30</span>
+          <span class="timeline-date col-6">Jun 1</span>
+        </section>
+
+        <section class="feature-legend" aria-label="Feature areas represented">
+          <span><i style="--feature-color:#2563eb"></i>Pro Directory</span>
+          <span><i style="--feature-color:#e5a33b"></i>HostGame and Ground Booking</span>
+          <span><i style="--feature-color:#e86e5b"></i>Community and Team</span>
+          <span><i style="--feature-color:#147a50"></i>Umpire Analytics</span>
+          <span><i style="--feature-color:#c26431"></i>Profile</span>
+          <span><i style="--feature-color:#64748b"></i>Code organisation</span>
+        </section>
+
+        <aside class="commit-summary">
+          <strong>8 commits</strong>
+          <span>Across 6 distinct days · May 16–June 1, 2026 · branches: main, version3 and abhiram. Lane colours represent feature areas; individual commit branches are not specified.</span>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">28</span></footer>
+  </section>
+
+  <section class="slide slide-29" aria-labelledby="slide-29-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 29 / 40</p>
+      <h1 id="slide-29-title">Individual contribution: Jay Shreeram Yeraballi</h1>
+      <p class="lead">Role onboarding, live scoring and client-server integration.</p>
+    </header>
+    <main class="slide-content">
+      <div class="jay-layout">
+        <div class="pillar-grid">
+          <article class="jay-pillar">
+            <div class="pillar-heading">
+              <span class="pillar-icon">
+                <svg viewBox="0 0 40 40" stroke-width="2" role="img" aria-label="Verification shield">
+                  <path d="M20 4 33 9v10c0 8-5 13-13 18C12 32 7 27 7 19V9l13-5Z"/>
+                  <path d="m13 20 5 5 10-11"/>
+                </svg>
+              </span>
+              <h2>Onboarding</h2>
+            </div>
+            <p class="pillar-kicker">Role-aware KYC</p>
+            <p class="pillar-summary">Build multi-role registration and verification for Umpire, Coach and Venue Owner.</p>
+            <ul class="pillar-details">
+              <li>One three-step flow: personal details with mobile OTP, document upload, admin approval and payout setup.</li>
+              <li>Role-specific proof: NIS / BCCI / AIFF certificates for professionals; GST and property documents for venue owners.</li>
+            </ul>
+            <div class="pillar-flow" aria-label="Onboarding stages">
+              <span>Details + OTP</span><b>→</b><span>Documents</span><b>→</b><span>Approval + payout</span>
+            </div>
+          </article>
+
+          <article class="jay-pillar">
+            <div class="pillar-heading">
+              <span class="pillar-icon">
+                <svg viewBox="0 0 40 40" stroke-width="2" role="img" aria-label="Live cricket scoreboard">
+                  <rect x="4" y="7" width="32" height="26" rx="3"/>
+                  <path d="M9 13h7m-7 6h4m-4 6h7m4-12h8m-8 6h8m-8 6h8"/>
+                  <circle cx="30" cy="12" r="1"/>
+                </svg>
+              </span>
+              <h2>Live scoring</h2>
+            </div>
+            <p class="pillar-kicker">Scoring + leaderboard</p>
+            <p class="pillar-summary">Build ball-by-ball cricket scoring and Global Leaderboard interfaces.</p>
+            <ul class="pillar-details">
+              <li>Support runs, wickets and extras in the scoring interface.</li>
+              <li>Use Socket.io live updates with rooms per match for score delivery.</li>
+              <li>Keep scorer and spectator scoreboard state consistent when messages arrive out of order.</li>
+            </ul>
+            <div class="pillar-flow" aria-label="Scoring update destinations">
+              <span>Scoring UI</span><b>→</b><span>Socket.io room</span><b>→</b><span>Leaderboard</span>
+            </div>
+          </article>
+
+          <article class="jay-pillar">
+            <div class="pillar-heading">
+              <span class="pillar-icon">
+                <svg viewBox="0 0 40 40" stroke-width="2" role="img" aria-label="Client and service integration">
+                  <rect x="4" y="6" width="20" height="15" rx="2"/>
+                  <path d="M10 26h8m-4-5v5"/>
+                  <rect x="27" y="10" width="9" height="21" rx="2"/>
+                  <path d="M30 27h3M24 13h3m-3 15h3"/>
+                </svg>
+              </span>
+              <h2>Integration</h2>
+            </div>
+            <p class="pillar-kicker">Web + Android</p>
+            <p class="pillar-summary">Connect client services and own the Android build and device QA.</p>
+            <ul class="pillar-details">
+              <li>Wire RTK Query endpoints and cache tags for server data and mutations.</li>
+              <li>Connect Socket.io client updates across platform modules.</li>
+              <li>Deliver the Capacitor 8 Android build; resolve browser and Android WebView differences.</li>
+            </ul>
+            <div class="pillar-flow" aria-label="Integration technologies">
+              <span>RTK Query</span><b>·</b><span>Socket.io</span><b>·</b><span>Capacitor 8</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="jay-bottom">
+          <div class="challenge-strip" aria-label="Challenges addressed">
+            <span class="challenge-chip">One wizard adapts across three roles</span>
+            <span class="challenge-chip">Score consistency for out-of-order events</span>
+            <span class="challenge-chip">Browser vs Android WebView</span>
+          </div>
+          <div class="scope-chip">Scope · Scoring · Global Leaderboard · KYC onboarding · integration across all 15 modules</div>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">29</span></footer>
+  </section>
+
+  <section class="slide mint slide-30" aria-labelledby="slide-30-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 30 / 40</p>
+      <h1 id="slide-30-title">Multi-role KYC onboarding</h1>
+      <p class="lead">One role-adaptive registration flow for three professional categories.</p>
+    </header>
+    <div class="role-count-badge"><strong>3 × 3</strong><span>ROLES · STEPS</span></div>
+    <main class="slide-content">
+      <div class="wizard-layout">
+        <div class="wizard-frames" aria-label="Three steps in the role-adaptive KYC wizard">
+          <article class="wizard-frame">
+            <div class="wizard-frame-header">
+              <h2 class="wizard-step-title">01 · Details &amp; OTP</h2>
+              <span class="wizard-progress-label">1 / 3</span>
+            </div>
+            <div class="wizard-progress" aria-label="Step 1 of 3"><i class="active"></i><i></i><i></i></div>
+            <div class="wizard-body">
+              <div class="wizard-field"><strong>Choose a role</strong>Umpire · Coach · Venue Owner</div>
+              <div class="wizard-field"><strong>Personal and domain details</strong>Capture role-specific profile information</div>
+              <div class="wizard-field"><strong>Mobile number</strong>Verify the number using OTP</div>
+              <p class="wizard-note">Identity starts with a role choice and verified contact.</p>
+            </div>
+          </article>
+
+          <article class="wizard-frame">
+            <div class="wizard-frame-header">
+              <h2 class="wizard-step-title">02 · Documents</h2>
+              <span class="wizard-progress-label">2 / 3</span>
+            </div>
+            <div class="wizard-progress" aria-label="Step 2 of 3"><i class="active"></i><i class="active"></i><i></i></div>
+            <div class="wizard-body">
+              <div class="wizard-field"><strong>Government ID</strong>Required for every role</div>
+              <div class="wizard-field"><strong>Professional certificates</strong>Umpire and Coach document requirements</div>
+              <div class="wizard-field"><strong>Venue documents</strong>Venue Owner requirements</div>
+              <p class="wizard-note">The selected role determines the required document set.</p>
+            </div>
+          </article>
+
+          <article class="wizard-frame">
+            <div class="wizard-frame-header">
+              <h2 class="wizard-step-title">03 · Approval &amp; Payout</h2>
+              <span class="wizard-progress-label">3 / 3</span>
+            </div>
+            <div class="wizard-progress" aria-label="Step 3 of 3"><i class="active"></i><i class="active"></i><i class="active"></i></div>
+            <div class="wizard-body">
+              <div class="wizard-field"><strong>Admin review</strong>Show approval status to the applicant</div>
+              <div class="wizard-field"><strong>Payout details</strong>Bank account · IFSC · UPI</div>
+              <div class="wizard-field"><strong>Onboarding</strong>Support approval and payout setup</div>
+              <p class="wizard-note">A single review and payout step completes the flow.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="wizard-footer">
+          <div class="role-switcher" aria-label="Role selection">
+            <span class="role-pill">Umpire</span>
+            <span class="role-pill">Coach</span>
+            <span class="role-pill">Venue Owner</span>
+          </div>
+          <svg class="wizard-arrow" viewBox="0 0 100 24" stroke-width="2" role="img" aria-label="Three roles lead to one shared wizard">
+            <path d="M3 12h88m-9-8 9 8-9 8"/>
+          </svg>
+          <div class="shared-wizard">
+            <span class="shared-wizard-mark">1</span>
+            <div><strong>One reusable, role-adaptive wizard</strong><span>Fields, documents and payout setup change for the selected role—not three separate flows.</span></div>
+          </div>
+        </div>
+        <p class="implementation-challenge">Implementation challenge: adapt fields and document requirements to three roles while maintaining one reusable onboarding flow.</p>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">30</span></footer>
+  </section>
+</body>
+</html>

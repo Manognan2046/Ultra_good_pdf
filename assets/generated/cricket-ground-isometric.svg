@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 560 390" role="img" aria-labelledby="title description">
+  <title id="title">Isometric cricket ground</title>
+  <desc id="description">A stylized cricket turf with central pitch, wickets, boundary, players and floodlights.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f8f3"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="150%" height="165%">
+      <feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#147a50" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="528" height="358" rx="20" fill="url(#canvas)"/>
+  <ellipse cx="288" cy="214" rx="206" ry="118" fill="#b9d99d" opacity="0.14"/>
+  <g filter="url(#soft-shadow)">
+    <polygon points="530,209 344,316 344,354 530,247" fill="#5e9561" stroke="#14251f" stroke-width="2"/>
+<polygon points="344,316 32,136 32,174 344,354" fill="#78a96b" stroke="#14251f" stroke-width="2"/>
+<polygon points="218,29 530,209 344,316 32,136" fill="#e3f0d7" stroke="#14251f" stroke-width="2" stroke-linejoin="round" />
+<polygon points="221,49 495,207 340,296 66,138" fill="#88be73" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+<polygon points="225,67 464,205 337,278 98,140" fill="#7fb86c" stroke="#14251f" stroke-width="2" stroke-linejoin="round" />
+<polyline points="144,94 417,252" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polygon points="284,144 331,171 279,201 232,174" fill="#cbb58a" stroke="#14251f" stroke-width="2" stroke-linejoin="round" />
+<polyline points="278,142 333,174" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="229,170 285,202" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="288,148 279,152" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="296,152 287,157" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="304,156 295,162" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="246,172 237,177" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="254,176 245,182" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="261,181 253,186" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="281" cy="172" rx="7" ry="4" fill="none" stroke="#ffffff" stroke-width="2"/>
+<circle cx="228" cy="103" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="185" cy="156" r="5" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="380" cy="184" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="333" cy="240" r="5" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323" cy="188" r="4" fill="#e86e5b" stroke="#ffffff" stroke-width="2"/>
+<path d="M222 56V-12m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="216" cy="-16" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="222" cy="-16" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="228" cy="-16" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<path d="M482 206V138m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="476" cy="134" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="482" cy="134" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="488" cy="134" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<path d="M81 137V69m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="75" cy="65" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="81" cy="65" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="87" cy="65" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<path d="M341 287V219m-9 0h18m-15-6h12" fill="none" stroke="#14251f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="335" cy="215" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="341" cy="215" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+<circle cx="347" cy="215" r="2" fill="#e5a33b" stroke="#14251f" stroke-width="2"/>
+  </g>
+</svg>

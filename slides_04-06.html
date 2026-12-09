@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 4–6</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-coral);
+    }
+
+    .slide-header {
+      margin-bottom: 16px;
+    }
+
+    .slide-content {
+      flex: 0 0 535px;
+      height: 535px;
+      gap: 12px;
+    }
+
+    .problem-grid {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .problem-card {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: 58px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      padding: 18px 19px;
+      border: 1px solid #e4e9e5;
+      border-top: 3px solid var(--kridaz-coral);
+      border-radius: 11px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .problem-icon {
+      width: 52px;
+      height: 52px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #fff1ee;
+      fill: none;
+      stroke: var(--kridaz-coral);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .problem-chain {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: minmax(110px, 0.88fr) 15px minmax(150px, 1.18fr) 15px minmax(128px, 1fr);
+      align-items: stretch;
+      gap: 5px;
+    }
+
+    .chain-step {
+      min-width: 0;
+      padding: 8px 9px;
+      border: 1px solid #e5e9e6;
+      border-radius: 7px;
+      background: #fafcfb;
+      color: #52635d;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .chain-step strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #697770;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .chain-step.problem {
+      border-color: #f0c3bb;
+      background: #fff8f6;
+      color: var(--kridaz-ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chain-step.effect {
+      border-color: #e86e5b;
+      background: #fff1ee;
+      color: #772f28;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chain-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--kridaz-coral);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .problem-banner {
+      display: flex;
+      flex: 0 0 54px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #f0d7d1;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #fff8f6, #ffffff 50%, #fff8f6);
+    }
+
+    .problem-banner svg {
+      width: 260px;
+      height: 44px;
+      stroke-width: 2px;
+    }
+
+    .slide-5 {
+      --accent: var(--kridaz-green);
+    }
+
+    .objective-layout {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .objective-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .objective-row {
+      display: grid;
+      min-height: 59px;
+      grid-template-columns: 34px 32px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid #dfe9e1;
+      border-radius: 9px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+      color: var(--kridaz-ink);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .objective-number {
+      color: var(--kridaz-green);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .objective-check {
+      width: 27px;
+      height: 27px;
+      padding: 5px;
+      border: 1px solid #cfe6d4;
+      border-radius: 50%;
+      background: #eaf6ed;
+      fill: none;
+      stroke: var(--kridaz-green);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .checklist-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .checklist-phone {
+      width: min(100%, 410px);
+      padding: 32px 20px 19px;
+      border-width: 8px;
+      border-radius: 36px;
+    }
+
+    .checklist-phone::before {
+      top: 11px;
+      width: 66px;
+      height: 8px;
+    }
+
+    .checklist-kicker {
+      margin: 5px 0 6px;
+      color: var(--kridaz-green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .criterion-list {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .criterion {
+      display: grid;
+      min-height: 49px;
+      grid-template-columns: 22px minmax(0, 1fr);
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border: 1px solid #e3ebe5;
+      border-radius: 7px;
+      background: #fbfdfb;
+      color: #40564a;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .criterion-mark {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border-radius: 50%;
+      background: #eaf6ed;
+      color: var(--kridaz-green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .slide-6 {
+      --accent: var(--kridaz-blue);
+    }
+
+    .evidence-header {
+      display: grid;
+      flex: 0 0 28px;
+      grid-template-columns: 220px minmax(0, 1fr) 215px 330px;
+      gap: 12px;
+      padding: 0 15px;
+      color: #697770;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .evidence-list {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .paper-card {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: 220px minmax(0, 1fr) 215px 330px;
+      align-items: stretch;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid #dfe6e2;
+      border-radius: 9px;
+      background:
+        linear-gradient(90deg, #ffffff 0 68%, #f8fafc 68% 100%);
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .paper-source {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      color: var(--kridaz-ink);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .paper-icon {
+      width: 34px;
+      height: 42px;
+      fill: none;
+      stroke: var(--kridaz-blue);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .paper-citation {
+      display: inline-block;
+      margin-bottom: 5px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #eaf1ff;
+      color: var(--kridaz-blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .paper-offer,
+    .paper-tech,
+    .paper-gap {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      color: #42534a;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .paper-tech {
+      align-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tech-chip {
+      padding: 4px 7px;
+      border: 1px solid #dce5df;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #40564a;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .paper-gap {
+      position: relative;
+      padding: 9px 10px 9px 35px;
+      border: 1px solid #f3d4ce;
+      border-radius: 7px;
+      background: #fff4f1;
+      color: #713e36;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .gap-mark {
+      position: absolute;
+      top: 50%;
+      left: 11px;
+      display: grid;
+      width: 16px;
+      height: 16px;
+      place-items: center;
+      border: 1px solid #e86e5b;
+      border-radius: 50%;
+      color: #b45445;
+      font-size: 11px;
+      font-weight: 800;
+      transform: translateY(-50%);
+    }
+
+    @media print {
+      .slide {
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide slide-4" aria-labelledby="slide-4-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 4 / 40</p>
+      <h1 id="slide-4-title">Problem statement</h1>
+    </header>
+    <main class="slide-content">
+      <div class="problem-grid">
+        <article class="problem-card">
+          <svg class="problem-icon" viewBox="0 0 64 64" role="img" aria-label="Two phones with a booking clash">
+            <rect x="4" y="12" width="21" height="38" rx="4"></rect>
+            <path d="M10 18h9M11 44h7M39 12h21v38H39zM45 18h9m-8 26h7"></path>
+            <path d="m25 27 8 8m0-8-8 8M25 46l8-8m0 8-8-8"></path>
+          </svg>
+          <div class="problem-chain">
+            <div class="chain-step problem"><strong>Problem</strong>Fragmented slot booking</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step"><strong>Today</strong>Players call venues one by one; owners use notebooks or chats</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step effect"><strong>Effect</strong>Two groups may be promised the same slot</div>
+          </div>
+        </article>
+        <article class="problem-card">
+          <svg class="problem-icon" viewBox="0 0 64 64" role="img" aria-label="Shield for professional verification">
+            <path d="m32 5 21 8v17c0 13-8 23-21 29C19 53 11 43 11 30V13l21-8z"></path>
+            <path d="M32 20v14m0 8h1"></path>
+          </svg>
+          <div class="problem-chain">
+            <div class="chain-step problem"><strong>Problem</strong>Unverified officials and coaches</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step"><strong>Today</strong>No easy way to check qualifications; reputation spreads by word of mouth</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step effect"><strong>Effect</strong>Players hire without proof</div>
+          </div>
+        </article>
+        <article class="problem-card">
+          <svg class="problem-icon" viewBox="0 0 64 64" role="img" aria-label="Wallet and tangled money tracking">
+            <rect x="7" y="15" width="48" height="35" rx="5"></rect>
+            <path d="M8 22h45M40 31h15v11H40a5 5 0 0 1 0-11zM16 31h9m-9 7h6"></path>
+            <path d="m14 10 5 5-5 5m31 35-5-5 5-5"></path>
+          </svg>
+          <div class="problem-chain">
+            <div class="chain-step problem"><strong>Problem</strong>Manual money tracking</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step"><strong>Today</strong>Captains chase members; refunds tracked by hand</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step effect"><strong>Effect</strong>No single view of who owes what</div>
+          </div>
+        </article>
+        <article class="problem-card">
+          <svg class="problem-icon" viewBox="0 0 64 64" role="img" aria-label="Scattered community conversations">
+            <path d="M5 10h34v23H21l-9 8v-8H5z"></path>
+            <path d="M25 22h25v18h-7l-7 7v-7h-5"></path>
+            <path d="M12 18h19m-19 7h11m12 4h6m-6 6h4"></path>
+          </svg>
+          <div class="problem-chain">
+            <div class="chain-step problem"><strong>Problem</strong>Disconnected communities</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step"><strong>Today</strong>Partners are found through scattered social groups</div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step effect"><strong>Effect</strong>Skilled players and open slots rarely meet</div>
+          </div>
+        </article>
+      </div>
+      <div class="problem-banner" aria-hidden="true">
+        <svg viewBox="0 0 260 44" role="img" aria-label="Sports ground linking four disconnected areas">
+          <path d="m12 22 32-16h170l34 16-34 16H44L12 22Z" fill="#eaf4e9" stroke="#147a50" stroke-width="2"></path>
+          <path d="m44 22 42-16v32m84-32v32m44-32-42 16 42 16M86 6l42 16 42-16m-84 32 42-16 42 16" fill="none" stroke="#7cae8c" stroke-width="2"></path>
+          <circle cx="128" cy="22" r="5" fill="#e5a33b" stroke="#147a50" stroke-width="2"></circle>
+        </svg>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">4</span></footer>
+  </section>
+
+  <section class="slide mint slide-5" aria-labelledby="slide-5-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 5 / 40</p>
+      <h1 id="slide-5-title">Objectives</h1>
+    </header>
+    <main class="slide-content">
+      <div class="objective-layout">
+        <ol class="objective-list">
+          <li class="objective-row"><span class="objective-number">01</span><svg class="objective-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"></path></svg><span>Allow online slot booking</span></li>
+          <li class="objective-row"><span class="objective-number">02</span><svg class="objective-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"></path></svg><span>Prevent double booking</span></li>
+          <li class="objective-row"><span class="objective-number">03</span><svg class="objective-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"></path></svg><span>List only verified professionals</span></li>
+          <li class="objective-row"><span class="objective-number">04</span><svg class="objective-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"></path></svg><span>Keep money traceable</span></li>
+          <li class="objective-row"><span class="objective-number">05</span><svg class="objective-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"></path></svg><span>Connect players</span></li>
+          <li class="objective-row"><span class="objective-number">06</span><svg class="objective-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"></path></svg><span>Work on web and Android</span></li>
+        </ol>
+        <div class="checklist-wrap">
+          <div class="phone-frame checklist-phone">
+            <div class="phone-status"><span>KRIDAZ</span><span>RELEASE CHECKLIST</span></div>
+            <p class="checklist-kicker">Success criteria</p>
+            <h2 class="phone-screen-title">Release checklist</h2>
+            <ul class="criterion-list">
+              <li class="criterion"><span class="criterion-mark">✓</span><span>Live slot calendar, policy shown, pay to confirm</span></li>
+              <li class="criterion"><span class="criterion-mark">✓</span><span>One slot can be confirmed only once</span></li>
+              <li class="criterion"><span class="criterion-mark">✓</span><span>KYC approval before directory listing</span></li>
+              <li class="criterion"><span class="criterion-mark">✓</span><span>Every credit, debit and refund in a ledger</span></li>
+              <li class="criterion"><span class="criterion-mark">✓</span><span>Teams, open games, messaging, leaderboard</span></li>
+              <li class="criterion"><span class="criterion-mark">✓</span><span>One React codebase for both</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">5</span></footer>
+  </section>
+
+  <section class="slide slide-6" aria-labelledby="slide-6-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 6 / 40</p>
+      <h1 id="slide-6-title">Literature survey: research papers</h1>
+    </header>
+    <main class="slide-content">
+      <div class="evidence-header" aria-hidden="true">
+        <span>Study</span><span>Offers</span><span>Technology</span><span>Gap</span>
+      </div>
+      <div class="evidence-list">
+        <article class="paper-card">
+          <div class="paper-source">
+            <svg class="paper-icon" viewBox="0 0 36 44" role="img" aria-label="Research paper">
+              <path d="M5 3h18l8 8v30H5zM23 3v9h8M11 19h14m-14 6h14m-14 6h10"></path>
+            </svg>
+            <span><span class="paper-citation">[1]</span><br>Chatterjee et al., 2025</span>
+          </div>
+          <div class="paper-offer">Real-time slots, calendar scheduling, payments, owner and admin tools</div>
+          <div class="paper-tech"><span class="tech-chip">HTML</span><span class="tech-chip">CSS</span><span class="tech-chip">Spring Boot</span><span class="tech-chip">MySQL</span></div>
+          <div class="paper-gap"><span class="gap-mark">!</span>Mobile app is future work; evaluation mostly qualitative</div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-source">
+            <svg class="paper-icon" viewBox="0 0 36 44" role="img" aria-label="Research paper">
+              <path d="M5 3h18l8 8v30H5zM23 3v9h8M11 19h14m-14 6h14m-14 6h10"></path>
+            </svg>
+            <span><span class="paper-citation">[2]</span><br>Talath et al., 2025</span>
+          </div>
+          <div class="paper-offer">Separate user, ground owner and admin modules; owner approval</div>
+          <div class="paper-tech"><span class="tech-chip">HTML</span><span class="tech-chip">CSS</span><span class="tech-chip">Java</span><span class="tech-chip">MySQL</span></div>
+          <div class="paper-gap"><span class="gap-mark">!</span>No payments or notifications; no measured results</div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-source">
+            <svg class="paper-icon" viewBox="0 0 36 44" role="img" aria-label="Research paper">
+              <path d="M5 3h18l8 8v30H5zM23 3v9h8M11 19h14m-14 6h14m-14 6h10"></path>
+            </svg>
+            <span><span class="paper-citation">[3]</span><br>Kamble, 2024</span>
+          </div>
+          <div class="paper-offer">Registration, venue booking, adding grounds and courts</div>
+          <div class="paper-tech"><span class="tech-chip">React</span><span class="tech-chip">Spring Boot</span><span class="tech-chip">MySQL</span></div>
+          <div class="paper-gap"><span class="gap-mark">!</span>Little testing detail</div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-source">
+            <svg class="paper-icon" viewBox="0 0 36 44" role="img" aria-label="Research paper">
+              <path d="M5 3h18l8 8v30H5zM23 3v9h8M11 19h14m-14 6h14m-14 6h10"></path>
+            </svg>
+            <span><span class="paper-citation">[4]</span><br>Ardiansyah et al.</span>
+          </div>
+          <div class="paper-offer">Booking design with online payment, history and security measures</div>
+          <div class="paper-tech"><span class="tech-chip">Web client-server design</span></div>
+          <div class="paper-gap"><span class="gap-mark">!</span>Not implemented or user tested</div>
+        </article>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">6</span></footer>
+  </section>
+</body>
+</html>

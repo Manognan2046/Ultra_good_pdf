@@ -1,0 +1,36 @@
+Before starting, read and follow BOTH workspace skills in full:
+- `.github/skills/gamma-deck/SKILL.md` (including `assets/slide-template.html` and `scripts/export_deck.py`)
+- `.github/skills/visual-assets/SKILL.md` (especially the 30° isometric grid, 3-plane shading, and shadow/depth system)
+
+You are building slides 4-40 of a 40-slide, 1280x720 HTML presentation called "Kridaz".
+
+READ THESE FILES FIRST, in full:
+1. `kridaz_slides_4-40_design_guide.md` -> layout, assets, accents, "Keep" lists per slide (follow it exactly)
+2. `content.md` -> source of truth for ALL text, numbers, dates, hashes
+3. `slides_01-03.html` (or `slides_01-03.pdf`) -> visual quality reference. Match its illustration style, fonts, shadows, and colours.
+
+STEP 1: `components.html` & `styles.css`
+Before creating any slide, create `components.html` containing reusable CSS + inline SVG snippets for components C1-C18 listed in Section 1 of the guide (phone frame, browser frame, monoline icons, stat tile, chips, node/arrow, isometric slab, ER table card, sequence lane, terminal, toast, wizard progress bar, bottom sheet, scoreboard, ledger table, avatar, isometric turf, timeline rail). Also create `styles.css` with the shared slide shell (`1280x720`, `overflow: hidden`, eyebrow, `h1`, lead, footer, `.mint`/`.blue`/`.amber`/`.dark` backgrounds, and the dual-layer elevation shadows from `visual-assets`). Stop and show me a short summary when done.
+
+STEP 2: Slides in batches of 3
+Generate slides in batches: `4-6`, `7-9`, `10-12`, ... `37-39`, `40`. Write each batch to `slides_NN-MM.html`, reusing `styles.css` and `components.html`. After each batch:
+- Run the QA checks in Section 4 of the guide
+- Fix any failures
+- Report: slide number, layout used, background, hero asset, and confirmation that every item in that slide's "Keep" list is present
+- Then STOP and wait for me to say "next".
+
+HARD RULES (every slide):
+- Follow the guide block for that slide: layout, BG, accent, asset. Do not substitute a generic card grid.
+- Every slide has at least one non-text visual (inline SVG, phone/browser mockup, or diagram).
+- Text comes only from `content.md`. Do not invent facts, numbers, screenshots, or logos. If real screenshots are missing, build labelled HTML mockups.
+- No "Detail N" / "Step N" headings, no empty containers, no "..." truncation.
+- No repeated callout text across slides. Use a callout only where `content.md` has a real note for that slide.
+- No two adjacent slides may share background, layout class, or visual medium. Check against the rhythm table in the guide.
+- 40-75 words of body copy, except slides marked "(dense)".
+- Each slide is `<section class="slide">` with a `1280x720` lock and nothing clipped.
+- Header kicker: `"KRIDAZ · INTERNSHIP PROJECT · N / 40"`. Footer: `"SAAVIK SOLUTIONS · SUMMER 2026"` + page number.
+- Every inline `<svg>` has an explicit `viewBox`, integer coordinates, `2px` strokes, flat isometric floor shadows where applicable, and no overlapping text.
+
+If something is ambiguous or missing (references slide, S3 vs Cloudflare R2, branch per commit), ask me instead of guessing.
+
+Start with STEP 1.

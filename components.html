@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kridaz · Component library</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body.component-library {
+      min-width: 0;
+      min-height: 100vh;
+      padding: 36px;
+      background: #eef3ef;
+    }
+
+    .library-header,
+    .component-grid {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+    }
+
+    .library-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .library-header h1 {
+      margin: 0;
+      color: var(--kridaz-ink);
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .library-header p {
+      margin: 8px 0 0;
+      color: var(--kridaz-muted);
+      font-size: 14px;
+    }
+
+    .library-kicker {
+      margin-bottom: 8px;
+      color: var(--kridaz-green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .component-entry {
+      min-width: 0;
+      min-height: 275px;
+      padding: 14px;
+      border: 1px solid var(--kridaz-line);
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .component-entry header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .component-entry h2 {
+      margin: 0;
+      color: var(--kridaz-ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .component-entry header span {
+      color: #6b7b73;
+      font-size: 10px;
+      text-align: right;
+    }
+
+    .component-stage {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px solid #e8eee9;
+      border-radius: 8px;
+      background: #f8faf8;
+    }
+
+    .component-stage > * {
+      max-width: 100%;
+    }
+
+    .component-stage svg {
+      display: block;
+    }
+
+    .component-stage .icon {
+      width: 34px;
+      height: 34px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 186px;
+      padding: 25px 10px 12px;
+      border: 6px solid #18372a;
+      border-radius: 26px;
+      background: #ffffff;
+      box-shadow: 0 9px 22px rgb(17 37 25 / 16%);
+    }
+
+    .phone-frame::before {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 48px;
+      height: 7px;
+      border-radius: 8px;
+      background: #18372a;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 2px 8px;
+      color: #687970;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .phone-screen-title {
+      margin: 0 0 8px;
+      color: var(--kridaz-ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .phone-location {
+      margin: 3px 0;
+      color: var(--kridaz-muted);
+      font-size: 8px;
+    }
+
+    .phone-thumb {
+      display: grid;
+      height: 54px;
+      margin-bottom: 7px;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #d8ebcc 0 48%, #9fca9a 48% 65%, #e8f1e5 65%);
+      color: #0b4e37;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .phone-action,
+    .mini-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 25px;
+      padding: 5px 8px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--kridaz-green);
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .browser-frame {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #d5e0d9;
+      border-radius: 9px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border-bottom: 1px solid #dce5df;
+      background: #eff4f0;
+    }
+
+    .browser-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a7b6ad;
+    }
+
+    .browser-address {
+      width: 58%;
+      margin: 0 auto;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #74837a;
+      font-size: 8px;
+      text-align: center;
+    }
+
+    .browser-content {
+      padding: 12px;
+    }
+
+    .browser-content h3 {
+      margin: 0 0 7px;
+      color: var(--kridaz-ink);
+      font-size: 13px;
+    }
+
+    .browser-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .browser-kpi {
+      padding: 7px;
+      border: 1px solid #e1e9e3;
+      border-radius: 5px;
+      background: #f8faf8;
+    }
+
+    .browser-kpi b,
+    .browser-kpi span {
+      display: block;
+    }
+
+    .browser-kpi b {
+      color: var(--kridaz-green);
+      font-size: 13px;
+    }
+
+    .browser-kpi span {
+      margin-top: 2px;
+      color: var(--kridaz-muted);
+      font-size: 7px;
+    }
+
+    .icon-family {
+      display: grid;
+      grid-template-columns: repeat(7, 42px);
+      gap: 12px 9px;
+      color: var(--kridaz-green);
+    }
+
+    .icon-sample {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+    }
+
+    .icon-sample span {
+      color: var(--kridaz-muted);
+      font-size: 7px;
+    }
+
+    .stat-tile {
+      display: flex;
+      min-width: 160px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--kridaz-line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .stat-tile strong {
+      color: var(--kridaz-green);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-tile span {
+      color: var(--kridaz-muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 25px;
+      padding: 5px 9px;
+      border: 1px solid #dce5df;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #40564a;
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--chip-color, var(--kridaz-green));
+      content: "";
+    }
+
+    .chip.blue { --chip-color: var(--kridaz-blue); }
+    .chip.amber { --chip-color: var(--kridaz-amber); }
+    .chip.coral { --chip-color: var(--kridaz-coral); }
+
+    .node-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .node {
+      min-width: 78px;
+      padding: 10px 8px;
+      border: 2px solid #147a50;
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--kridaz-ink);
+      font-size: 9px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .node.blue { border-color: var(--kridaz-blue); }
+    .node.amber { border-color: var(--kridaz-amber); }
+
+    .arrow-link {
+      width: 30px;
+      height: 16px;
+      color: var(--kridaz-blue);
+      flex: 0 0 auto;
+    }
+
+    .iso-stack {
+      width: 290px;
+      height: 150px;
+    }
+
+    .er-card {
+      width: 230px;
+      border: 1px solid #c9d9cf;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+      font-size: 9px;
+    }
+
+    .er-card h3 {
+      margin: 0;
+      padding: 8px 10px;
+      background: #e8f2e9;
+      color: #0b4e37;
+      font-size: 11px;
+    }
+
+    .er-card ul {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      padding: 9px 10px;
+      list-style: none;
+      color: #52635d;
+    }
+
+    .er-card li span {
+      display: inline-block;
+      min-width: 24px;
+      margin-right: 5px;
+      color: var(--kridaz-blue);
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .sequence-diagram {
+      width: 100%;
+      height: 170px;
+    }
+
+    .terminal-window {
+      width: 100%;
+      padding: 0 12px 12px;
+      overflow: hidden;
+      border: 1px solid #28483a;
+      border-radius: 8px;
+      background: #10241b;
+      color: #d7e7dc;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 8px;
+      line-height: 1.7;
+    }
+
+    .terminal-bar {
+      display: flex;
+      height: 29px;
+      align-items: center;
+      gap: 5px;
+      margin: 0 -12px 8px;
+      padding: 0 10px;
+      border-bottom: 1px solid #28483a;
+      color: #b5c6bb;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 8px;
+    }
+
+    .terminal-bar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--kridaz-coral);
+    }
+
+    .terminal-bar i:nth-child(2) { background: var(--kridaz-amber); }
+    .terminal-bar i:nth-child(3) { background: var(--kridaz-green); }
+
+    .terminal-line { color: #c5f36a; }
+    .terminal-hash { color: #7fb6ff; }
+
+    .toast {
+      display: flex;
+      width: 280px;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      border: 1px solid #cfe2d4;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 9px 22px rgb(20 37 31 / 11%);
+    }
+
+    .toast-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #e5f4e9;
+      color: var(--kridaz-green);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .toast strong,
+    .toast span { display: block; }
+
+    .toast strong {
+      color: var(--kridaz-ink);
+      font-size: 10px;
+    }
+
+    .toast span {
+      margin-top: 3px;
+      color: var(--kridaz-muted);
+      font-size: 8px;
+    }
+
+    .wizard-card {
+      width: 240px;
+      padding: 12px;
+      border: 1px solid #dce5df;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .wizard-heading {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: var(--kridaz-ink);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .wizard-heading span { color: var(--kridaz-green); }
+
+    .wizard-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .wizard-track i {
+      height: 4px;
+      border-radius: 4px;
+      background: #dfe8e1;
+    }
+
+    .wizard-track i.active { background: var(--kridaz-green); }
+
+    .wizard-field {
+      margin: 6px 0;
+      padding: 7px;
+      border: 1px solid #e2e9e4;
+      border-radius: 5px;
+      color: #65756c;
+      font-size: 8px;
+    }
+
+    .filter-sheet {
+      width: 245px;
+      padding: 13px;
+      border: 1px solid #dce5df;
+      border-radius: 12px 12px 6px 6px;
+      background: #ffffff;
+      box-shadow: 0 9px 22px rgb(20 37 31 / 10%);
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      margin: 0 auto 10px;
+      border-radius: 4px;
+      background: #d4dfd7;
+    }
+
+    .filter-sheet h3 {
+      margin: 0 0 8px;
+      color: var(--kridaz-ink);
+      font-size: 11px;
+    }
+
+    .filter-label {
+      margin: 8px 0 5px;
+      color: #63736a;
+      font-size: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .scoreboard {
+      width: 310px;
+      padding: 15px;
+      border: 1px solid #456b55;
+      border-radius: 7px;
+      background: #10241b;
+      color: #f8fafc;
+      box-shadow: 0 10px 24px rgb(16 36 27 / 22%);
+    }
+
+    .scoreboard-top {
+      display: flex;
+      justify-content: space-between;
+      color: #b5c6bb;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scoreboard-score {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 9px 0;
+    }
+
+    .scoreboard-score strong {
+      color: var(--kridaz-lime);
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .scoreboard-score span { color: #c3d2c8; font-size: 10px; }
+
+    .scoreboard-stats {
+      display: flex;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #315a47;
+      color: #c3d2c8;
+      font-size: 8px;
+    }
+
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      color: var(--kridaz-ink);
+      font-size: 8px;
+    }
+
+    .ledger th {
+      padding: 7px 6px;
+      background: #e8f2e9;
+      color: #0b4e37;
+      font-size: 7px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .ledger td {
+      padding: 7px 6px;
+      border-top: 1px solid #e8eee9;
+    }
+
+    .ledger .credit { color: var(--kridaz-green); font-weight: 800; }
+    .ledger .debit { color: #b45445; font-weight: 800; }
+
+    .avatar-row {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 56px;
+      justify-items: center;
+      gap: 6px;
+      color: var(--kridaz-muted);
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .avatar svg {
+      width: 50px;
+      height: 58px;
+      overflow: visible;
+    }
+
+    .turf-scene {
+      width: 300px;
+      height: 180px;
+    }
+
+    .timeline-rail {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .timeline-stages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .timeline-stage {
+      padding: 8px;
+      border-top: 3px solid var(--stage-color, var(--kridaz-green));
+      background: #ffffff;
+    }
+
+    .timeline-stage b,
+    .timeline-stage span { display: block; }
+
+    .timeline-stage b {
+      color: var(--kridaz-ink);
+      font-size: 8px;
+    }
+
+    .timeline-stage span {
+      margin-top: 3px;
+      color: var(--kridaz-muted);
+      font-size: 7px;
+    }
+
+    .step-loop {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      width: 170px;
+    }
+
+    .step-loop span {
+      padding: 7px;
+      border: 1px solid #cfdff3;
+      border-radius: 6px;
+      background: #f2f6fc;
+      color: #324967;
+      font-size: 7px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .sport-window {
+      width: 340px;
+      overflow: hidden;
+      border: 1px solid #dce5df;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .sport-window-bar {
+      display: flex;
+      height: 30px;
+      align-items: center;
+      gap: 6px;
+      padding: 0 11px;
+      border-bottom: 1px solid #e1e9e3;
+      background: #f4f8f4;
+    }
+
+    .sport-window-bar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a7b6ad;
+    }
+
+    .sport-window-bar i:first-child { background: var(--kridaz-coral); }
+    .sport-window-bar i:nth-child(2) { background: var(--kridaz-amber); }
+    .sport-window-bar i:nth-child(3) { background: var(--kridaz-green); }
+
+    .sport-window-title {
+      margin-left: auto;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .sport-window-scene {
+      display: block;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(180deg, #f8fbf8, #e8f3e7);
+    }
+
+    .sport-window-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 11px 7px;
+    }
+
+    .sport-window-meta strong {
+      color: var(--kridaz-ink);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .sport-window-meta span {
+      color: var(--kridaz-muted);
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .football-mark {
+      width: 54px;
+      height: 54px;
+      fill: #ffffff;
+      stroke: var(--kridaz-ink);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 5px 8px rgb(20 122 80 / 14%));
+    }
+
+    .ground-art-preview {
+      display: block;
+      width: 100%;
+      max-height: 196px;
+      object-fit: contain;
+    }
+
+    .ground-window-preview {
+      display: block;
+      width: min(100%, 360px);
+      height: auto;
+    }
+
+    @media (max-width: 950px) {
+      .component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      body.component-library { padding: 18px; }
+      .component-grid { grid-template-columns: 1fr; }
+      .library-header { align-items: start; }
+    }
+  </style>
+</head>
+<body class="component-library">
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+    <symbol id="icon-venue" viewBox="0 0 48 48"><path d="M8 40V18L24 8l16 10v22H8Z"/><path d="M17 40V27h14v13M14 20h4m12 0h4"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 48 48"><path d="M8 13h29a4 4 0 0 1 4 4v20H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4h25v4"/><path d="M31 22h10v9H31a4 4 0 0 1 0-9Z"/><circle cx="33" cy="26" r="1"/></symbol>
+    <symbol id="icon-whistle" viewBox="0 0 48 48"><path d="M7 25h17l8-8 9 9-9 9H19a12 12 0 0 1-12-10Z"/><circle cx="18" cy="25" r="3"/><path d="M34 14v-5m6 8 4-3"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 48 48"><path d="M24 5 39 11v12c0 9-6 16-15 20C15 39 9 32 9 23V11l15-6Z"/><path d="m17 24 5 5 10-11"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 48 48"><path d="M7 10h34v23H23l-10 8v-8H7V10Z"/><path d="M14 18h20m-20 7h14"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 48 48"><path d="M15 8h18v10a9 9 0 0 1-18 0V8Zm9 19v9m-9 4h18m-15-4h12"/><path d="M15 12H7v5a8 8 0 0 0 8 8m18-13h8v5a8 8 0 0 1-8 8"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="30" rx="3"/><path d="M15 6v10m18-10v10M7 20h34M14 27h5m5 0h5m-15 7h5m5 0h5"/></symbol>
+    <symbol id="icon-bank" viewBox="0 0 48 48"><path d="m5 17 19-11 19 11H5Zm4 4v16m10-16v16m10-16v16m10-16v16M5 42h38M7 37h34"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 48 48"><rect x="8" y="21" width="32" height="22" rx="3"/><path d="M15 21v-7a9 9 0 0 1 18 0v7m-9 9v5"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 48 48"><path d="M11 33h26l-4-6V19a9 9 0 0 0-18 0v8l-4 6Zm9 5a4 4 0 0 0 8 0"/></symbol>
+    <symbol id="icon-database" viewBox="0 0 48 48"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v27c0 4 7 7 16 7s16-3 16-7V10M8 20c0 4 7 7 16 7s16-3 16-7m-32 9c0 4 7 7 16 7s16-3 16-7"/></symbol>
+    <symbol id="icon-queue" viewBox="0 0 48 48"><path d="M7 11h21m-21 9h21m-21 9h21m-21 9h21m7-25 7 7-7 7"/></symbol>
+    <symbol id="icon-server" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="14" rx="2"/><rect x="7" y="27" width="34" height="14" rx="2"/><path d="M13 14h1m-1 20h1m7-20h14m-14 20h14"/></symbol>
+    <symbol id="icon-football" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="m24 13 7 5-3 8h-8l-3-8 7-5Zm0 0-1-7m8 12 7-3m-10 14 2 8m-12-11-7 4m3-12-1-8m18 0 1-7m-1 35 7-3m-20-4-7 4"/></symbol>
+  </svg>
+
+  <header class="library-header">
+    <div>
+      <div class="library-kicker">Kridaz · Shared interface parts</div>
+      <h1>Component library</h1>
+      <p>Reusable phone, data, diagram and sport-product elements for slides 4–40.</p>
+    </div>
+  </header>
+
+  <main class="component-grid" id="component-grid">
+    <article class="component-entry"><header><h2>C1 · Phone frame</h2><span>5, 18–20, 25, 27, 30–31</span></header><div class="component-stage" data-template="c1-phone"></div></article>
+    <article class="component-entry"><header><h2>C2 · Browser frame</h2><span>20, 26</span></header><div class="component-stage" data-template="c2-browser"></div></article>
+    <article class="component-entry"><header><h2>C3 · Monoline icon set</h2><span>13 sport and platform icons</span></header><div class="component-stage" data-template="c3-icons"></div></article>
+    <article class="component-entry"><header><h2>C4 · Stat tile</h2><span>12, 22, 39</span></header><div class="component-stage" data-template="c4-stat"></div></article>
+    <article class="component-entry"><header><h2>C5 · Chips</h2><span>Tech, status, hash</span></header><div class="component-stage" data-template="c5-chips"></div></article>
+    <article class="component-entry"><header><h2>C6 · Node and arrow</h2><span>13, 34, 36–37</span></header><div class="component-stage" data-template="c6-node"></div></article>
+    <article class="component-entry"><header><h2>C7 · Isometric slab</h2><span>11, 23, 34</span></header><div class="component-stage" data-template="c7-slab"></div></article>
+    <article class="component-entry"><header><h2>C8 · ER table card</h2><span>14</span></header><div class="component-stage" data-template="c8-er"></div></article>
+    <article class="component-entry"><header><h2>C9 · Sequence lane</h2><span>15</span></header><div class="component-stage" data-template="c9-sequence"></div></article>
+    <article class="component-entry"><header><h2>C10 · Terminal window</h2><span>33</span></header><div class="component-stage" data-template="c10-terminal"></div></article>
+    <article class="component-entry"><header><h2>C11 · Toast</h2><span>37</span></header><div class="component-stage" data-template="c11-toast"></div></article>
+    <article class="component-entry"><header><h2>C12 · Wizard progress</h2><span>19, 30</span></header><div class="component-stage" data-template="c12-wizard"></div></article>
+    <article class="component-entry"><header><h2>C13 · Bottom sheet</h2><span>19, 26–27</span></header><div class="component-stage" data-template="c13-sheet"></div></article>
+    <article class="component-entry"><header><h2>C14 · Scoreboard</h2><span>16, 20</span></header><div class="component-stage" data-template="c14-scoreboard"></div></article>
+    <article class="component-entry"><header><h2>C15 · Ledger table</h2><span>18, 36</span></header><div class="component-stage" data-template="c15-ledger"></div></article>
+    <article class="component-entry"><header><h2>C16 · Role avatar</h2><span>9, 17, 19, 25</span></header><div class="component-stage" data-template="c16-avatar"></div></article>
+    <article class="component-entry"><header><h2>C17 · Isometric turf</h2><span>4, 21, 40</span></header><div class="component-stage" data-template="c17-turf"></div></article>
+    <article class="component-entry"><header><h2>C18 · Timeline rail</h2><span>12, 28, 32, 40</span></header><div class="component-stage" data-template="c18-timeline"></div></article>
+    <article class="component-entry"><header><h2>C19 · Sports ground window</h2><span>Framed ground scene · soft green lift</span></header><div class="component-stage" data-template="c19-ground-window"></div></article>
+    <article class="component-entry"><header><h2>C20 · Football</h2><span>Monoline ball icon · sports accent</span></header><div class="component-stage" data-template="c20-football"></div></article>
+    <article class="component-entry"><header><h2>C21 · Cricket ground</h2><span>Isometric turf · wickets and floodlights</span></header><div class="component-stage" data-template="c21-cricket-ground"></div></article>
+    <article class="component-entry"><header><h2>C22 · Football pitch</h2><span>Isometric field · goals and center circle</span></header><div class="component-stage" data-template="c22-football-pitch"></div></article>
+    <article class="component-entry"><header><h2>C23 · Ground discovery window</h2><span>Framed sports visual · sport filters</span></header><div class="component-stage" data-template="c23-ground-discovery"></div></article>
+  </main>
+
+  <template id="c1-phone">
+    <div class="phone-frame">
+      <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+      <h3 class="phone-screen-title">Venue discovery</h3>
+      <div class="phone-thumb">GREEN ARENA TURF</div>
+      <p class="phone-location">Gachibowli · ₹1,200/hr · ★ 4.6</p>
+      <p class="phone-location">Cricket · Available slots</p>
+      <button class="phone-action" type="button">Choose a slot</button>
+    </div>
+  </template>
+
+  <template id="c2-browser">
+    <div class="browser-frame">
+      <div class="browser-bar"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><div class="browser-address">KRIDAZ · Analytics</div></div>
+      <div class="browser-content">
+        <h3>Umpire Analytics · Last 30 days</h3>
+        <div class="browser-kpis"><div class="browser-kpi"><b>42</b><span>Matches</span></div><div class="browser-kpi"><b>4.7</b><span>Avg. rating</span></div><div class="browser-kpi"><b>78%</b><span>Occupancy</span></div></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="c3-icons">
+    <div class="icon-family">
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-venue"/></svg><span>Venue</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-wallet"/></svg><span>Wallet</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-whistle"/></svg><span>Whistle</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-shield"/></svg><span>Shield</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-chat"/></svg><span>Chat</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-trophy"/></svg><span>Trophy</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-calendar"/></svg><span>Calendar</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-bank"/></svg><span>Bank</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-lock"/></svg><span>Lock</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-bell"/></svg><span>Bell</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-database"/></svg><span>Database</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-queue"/></svg><span>Queue</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-server"/></svg><span>Server</span></div>
+      <div class="icon-sample"><svg class="icon" viewBox="0 0 48 48"><use href="#icon-football"/></svg><span>Football</span></div>
+    </div>
+  </template>
+
+  <template id="c4-stat"><div class="stat-tile"><strong>15</strong><span>product modules</span></div></template>
+
+  <template id="c5-chips"><div class="chip-row"><span class="chip">React 18</span><span class="chip blue">RTK Query</span><span class="chip amber">CONFIRMED</span><span class="chip coral">1a0a17b</span></div></template>
+
+  <template id="c6-node">
+    <div class="node-flow"><div class="node">Clients</div><svg class="arrow-link" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h25m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="node blue">API</div><svg class="arrow-link" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h25m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="node amber">Services</div></div>
+  </template>
+
+  <template id="c7-slab">
+    <svg class="iso-stack" viewBox="0 0 290 150" role="img" aria-label="Isometric platform stack">
+      <path d="M35 42 143 12l111 32-109 32Z" fill="#dcefe1" stroke="#147a50" stroke-width="2"/>
+      <path d="m35 42 110 34v18L35 60Z" fill="#8ebc9c" stroke="#147a50" stroke-width="2"/>
+      <path d="m145 76 109-32v18l-109 32Z" fill="#6d9d7c" stroke="#147a50" stroke-width="2"/>
+      <path d="m48 73 97 30 97-29-96-29Z" fill="#e8f1ff" stroke="#2563eb" stroke-width="2"/>
+      <path d="m48 73 97 31v17l-97-31Z" fill="#9eb4e6" stroke="#2563eb" stroke-width="2"/>
+      <path d="m145 104 97-30v17l-97 30Z" fill="#7894d5" stroke="#2563eb" stroke-width="2"/>
+      <path d="m61 103 84 26 83-26-83-26Z" fill="#fff2d8" stroke="#e5a33b" stroke-width="2"/>
+      <path d="m61 103 84 26v14l-84-26Z" fill="#e9bd73" stroke="#e5a33b" stroke-width="2"/>
+      <path d="m145 129 83-26v14l-83 26Z" fill="#d59b48" stroke="#e5a33b" stroke-width="2"/>
+    </svg>
+  </template>
+
+  <template id="c8-er">
+    <article class="er-card"><h3>Users</h3><ul><li><span>PK</span>name</li><li><span>KEY</span>phone</li><li><span>KEY</span>email</li><li><span>FK</span>avatar</li></ul></article>
+  </template>
+
+  <template id="c9-sequence">
+    <svg class="sequence-diagram" viewBox="0 0 520 170" role="img" aria-label="Slot booking sequence lanes">
+      <defs><marker id="sequence-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#2563eb"/></marker></defs>
+      <g fill="#14251f" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle"><text x="52" y="19">Player</text><text x="155" y="19">API</text><text x="260" y="19">Redis</text><text x="365" y="19">Database</text><text x="468" y="19">Razorpay</text></g>
+      <g stroke="#c6d6cc" stroke-dasharray="4 5" stroke-width="2"><path d="M52 27v130M155 27v130M260 27v130M365 27v130M468 27v130"/></g>
+      <g fill="none" marker-end="url(#sequence-arrow)" stroke="#2563eb" stroke-width="2"><path d="M52 48h98M155 71h100M155 94h205M155 117h310M468 140H160"/></g>
+      <g fill="#52635d" font-family="Plus Jakarta Sans, sans-serif" font-size="9"><text x="75" y="42">Select slot</text><text x="172" y="65">Lock · 300 s</text><text x="175" y="88">Create HELD</text><text x="175" y="111">Start payment</text><text x="174" y="134">Confirm booking</text></g>
+    </svg>
+  </template>
+
+  <template id="c10-terminal">
+    <div class="terminal-window"><div class="terminal-bar"><i></i><i></i><i></i><span>git log --oneline --author=8jayram4</span></div><div><span class="terminal-hash">1a0a17b</span> Updated colours and typography</div><div><span class="terminal-hash">b71ad26</span> Updated UI elements, icons and theme</div><div><span class="terminal-hash">1927390</span> Updated Scorer icon</div><div class="terminal-line">$ main · May 22–28, 2026</div></div>
+  </template>
+
+  <template id="c11-toast"><div class="toast"><div class="toast-mark">✓</div><div><strong>Booking confirmed</strong><span>Payment status updated</span></div></div></template>
+
+  <template id="c12-wizard"><div class="wizard-card"><div class="wizard-heading">Professional onboarding <span>Step 1 / 3</span></div><div class="wizard-track"><i class="active"></i><i></i><i></i></div><div class="wizard-field">Role · Umpire, Coach or Venue Owner</div><div class="wizard-field">Mobile number · OTP verification</div></div></template>
+
+  <template id="c13-sheet"><div class="filter-sheet"><div class="sheet-handle"></div><h3>Search filters</h3><div class="filter-label">Specialty</div><div class="chip-row"><span class="chip">Coach</span><span class="chip blue">Umpire</span></div><div class="filter-label">Availability</div><div class="chip-row"><span class="chip amber">This week</span><span class="chip">Remote only</span></div></div></template>
+
+  <template id="c14-scoreboard"><div class="scoreboard"><div class="scoreboard-top"><span>Falcons vs Titans</span><span>T20 · Live</span></div><div class="scoreboard-score"><strong>128/3</strong><span>Innings 1</span></div><div class="scoreboard-stats"><span>Overs 14.2</span><span>CRR 8.93</span><span>A. Reddy 54*</span></div></div></template>
+
+  <template id="c15-ledger"><table class="ledger"><thead><tr><th>Date</th><th>Transaction</th><th>Amount</th><th>Balance</th></tr></thead><tbody><tr><td>—</td><td>Refund Green Arena</td><td class="credit">+₹600</td><td>—</td></tr><tr><td>—</td><td>Slot booking</td><td class="debit">−₹2,400</td><td>—</td></tr><tr><td>—</td><td>Top-up via Razorpay</td><td class="credit">+₹3,000</td><td>—</td></tr><tr><td>—</td><td>Game split Hawks</td><td class="debit">−₹171</td><td>—</td></tr></tbody></table></template>
+
+  <template id="c16-avatar">
+    <div class="avatar-row">
+      <div class="avatar"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M8 53c1-13 7-19 17-19s16 6 17 19" fill="#2563eb" stroke="#14251f" stroke-width="2"/><circle cx="25" cy="20" r="12" fill="#c98d67" stroke="#14251f" stroke-width="2"/><path d="M13 19c1-10 7-15 13-14 7 1 11 6 11 13-6-1-11-4-14-8-2 4-6 7-10 9Z" fill="#14251f" stroke="#14251f" stroke-width="2"/><circle cx="39" cy="42" r="6" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/></svg><span>Player</span></div>
+      <div class="avatar"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M8 53c1-13 7-19 17-19s16 6 17 19" fill="#147a50" stroke="#14251f" stroke-width="2"/><circle cx="25" cy="20" r="12" fill="#e0af87" stroke="#14251f" stroke-width="2"/><path d="M13 19c1-10 7-15 13-14 7 1 11 6 11 13-6-1-11-4-14-8-2 4-6 7-10 9Z" fill="#14251f" stroke="#14251f" stroke-width="2"/><path d="M35 38h9v5h-9" fill="none" stroke="#e5a33b" stroke-width="2"/></svg><span>Professional</span></div>
+      <div class="avatar"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M8 53c1-13 7-19 17-19s16 6 17 19" fill="#e5a33b" stroke="#14251f" stroke-width="2"/><circle cx="25" cy="20" r="12" fill="#8d5d42" stroke="#14251f" stroke-width="2"/><path d="M13 19c1-10 7-15 13-14 7 1 11 6 11 13-6-1-11-4-14-8-2 4-6 7-10 9Z" fill="#14251f" stroke="#14251f" stroke-width="2"/><path d="m37 39 6 6-6 6" fill="none" stroke="#ffffff" stroke-width="2"/></svg><span>Venue owner</span></div>
+      <div class="avatar"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M8 53c1-13 7-19 17-19s16 6 17 19" fill="#e86e5b" stroke="#14251f" stroke-width="2"/><circle cx="25" cy="20" r="12" fill="#b87756" stroke="#14251f" stroke-width="2"/><path d="M13 19c1-10 7-15 13-14 7 1 11 6 11 13-6-1-11-4-14-8-2 4-6 7-10 9Z" fill="#14251f" stroke="#14251f" stroke-width="2"/><path d="m39 36 6 3v7c-2 3-4 5-6 6-3-1-5-3-6-6v-7l6-3Z" fill="#ffffff" stroke="#14251f" stroke-width="2"/></svg><span>Admin</span></div>
+    </div>
+  </template>
+
+  <template id="c17-turf">
+    <svg class="turf-scene" viewBox="0 0 300 180" role="img" aria-label="Isometric sports venue">
+      <path d="m30 69 121-54 119 55-119 58Z" fill="#dcefcf" stroke="#9dbba2" stroke-width="2"/>
+      <path d="m30 69 121 59v22L30 91Z" fill="#276244" stroke="#276244" stroke-width="2"/>
+      <path d="m151 128 119-58v22l-119 58Z" fill="#356c4a" stroke="#356c4a" stroke-width="2"/>
+      <path d="m49 69 102-45 99 46-99 48Z" fill="#afd29d" stroke="#ffffff" stroke-width="2"/>
+      <path d="m50 69 101 49 99-48M151 25v93m-27-81 27-12 28 13v18l-28 14-27-14Zm0 55 27-13 28 13v18l-28 13-27-13Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path d="M87 61h26v12H87z" fill="#2563eb"/><path d="M183 78h26v12h-26z" fill="#e5a33b"/>
+    </svg>
+  </template>
+
+  <template id="c18-timeline">
+    <div class="timeline-rail"><div class="timeline-stages"><div class="timeline-stage" style="--stage-color:#147a50"><b>May 1–15</b><span>Study · Setup · Wireframes</span></div><div class="timeline-stage" style="--stage-color:#2563eb"><b>May 16–31</b><span>Directory · Community · Analytics</span></div><div class="timeline-stage" style="--stage-color:#e5a33b"><b>June onward</b><span>Integration · KYC · Scoring</span></div></div></div>
+  </template>
+
+  <template id="c19-ground-window">
+    <div class="sport-window">
+      <div class="sport-window-bar"><i></i><i></i><i></i><span class="sport-window-title">SPORTS GROUND</span></div>
+      <svg class="sport-window-scene" viewBox="0 0 360 158" role="img" aria-label="Illustrated isometric sports ground">
+        <path d="m18 96 151-63 173 51-153 65L18 96Z" fill="#dbeed9" stroke="#147a50" stroke-width="2"/>
+        <path d="m18 96 171 53v8L18 104Z" fill="#8fbd8b" stroke="#147a50" stroke-width="2"/>
+        <path d="m189 149 153-65v8l-153 65Z" fill="#5f9a69" stroke="#147a50" stroke-width="2"/>
+        <path d="m66 94 103-44 115 34-105 46-113-36Z" fill="#94c979" stroke="#ffffff" stroke-width="2"/>
+        <path d="m66 94 113 36m105-46-105 46m-1-80v80m-32-66 32-14 32 14v20l-32 15-32-15Zm0 38 32-14 32 14v19l-32 15-32-15Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <path d="M100 78h22v11h-22z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+        <path d="M234 91h22v11h-22z" fill="#e5a33b" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="180" cy="91" r="5" fill="#ffffff" stroke="#147a50" stroke-width="2"/>
+      </svg>
+      <div class="sport-window-meta"><strong>Illustrative ground</strong><span>FIELD · GAME · SPORT</span></div>
+    </div>
+  </template>
+
+  <template id="c20-football">
+    <svg class="football-mark" viewBox="0 0 48 48" role="img" aria-label="Football">
+      <circle cx="24" cy="24" r="19"></circle>
+      <path d="m24 13 7 5-3 8h-8l-3-8 7-5Zm0 0-1-7m8 12 7-3m-10 14 2 8m-12-11-7 4m3-12-1-8m18 0 1-7m-1 35 7-3m-20-4-7 4"></path>
+    </svg>
+  </template>
+
+  <template id="c21-cricket-ground">
+    <img class="ground-art-preview" src="assets/generated/cricket-ground-isometric.svg" alt="Isometric cricket ground with pitch, wickets, players and floodlights">
+  </template>
+
+  <template id="c22-football-pitch">
+    <img class="ground-art-preview" src="assets/generated/football-pitch-isometric.svg" alt="Isometric football pitch with center circle, goals, players and floodlights">
+  </template>
+
+  <template id="c23-ground-discovery">
+    <img class="ground-window-preview" src="assets/generated/ground-discovery-window.svg" alt="Kridaz ground discovery window with cricket, football and badminton filters">
+  </template>
+
+  <script>
+    document.querySelectorAll("[data-template]").forEach((stage) => {
+      const template = document.getElementById(stage.dataset.template);
+      if (template) stage.append(template.content.cloneNode(true));
+    });
+  </script>
+</body>
+</html>

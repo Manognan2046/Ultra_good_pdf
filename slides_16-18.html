@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 16–18</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-blue);
+    }
+
+    .slide-header {
+      margin-bottom: 14px;
+    }
+
+    .slide-content {
+      margin-bottom: 46px;
+    }
+
+    .slide-16 {
+      --accent: var(--kridaz-lime);
+      background: #10241b;
+      color: #f8fafc;
+    }
+
+    .slide-16::before {
+      background:
+        radial-gradient(ellipse at 18% 82%, rgb(20 122 80 / 26%), transparent 36%),
+        radial-gradient(ellipse at 90% 8%, rgb(197 243 106 / 12%), transparent 34%);
+    }
+
+    .slide-16 .live-layout {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: 0.82fr 1.38fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 18px 30px;
+    }
+
+    .scoreboard-stage {
+      position: relative;
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid #315a47;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #173b2a, #10241b 75%);
+      box-shadow: 0 4px 12px rgb(3 14 9 / 16%), 0 24px 48px -12px rgb(197 243 106 / 12%);
+    }
+
+    .scoreboard-ground {
+      position: absolute;
+      z-index: 0;
+      right: -80px;
+      bottom: -72px;
+      width: 430px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .stadium-board {
+      position: relative;
+      z-index: 1;
+      padding: 24px;
+      border: 2px solid #52765d;
+      border-radius: 12px;
+      background: rgb(8 23 16 / 92%);
+      box-shadow: 0 0 0 5px rgb(197 243 106 / 7%), 0 0 36px rgb(197 243 106 / 13%);
+    }
+
+    .stadium-board-header,
+    .stadium-board-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stadium-board-header {
+      color: #c3d2c8;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--kridaz-lime);
+    }
+
+    .live-indicator::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--kridaz-lime);
+      box-shadow: 0 0 12px rgb(197 243 106 / 75%);
+      content: "";
+    }
+
+    .scoreboard-main {
+      margin: 20px 0 15px;
+      color: var(--kridaz-lime);
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      text-shadow: 0 0 22px rgb(197 243 106 / 20%);
+    }
+
+    .scoreboard-caption {
+      margin: 7px 0 0;
+      color: #c3d2c8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stadium-board-meta {
+      flex-wrap: wrap;
+      padding-top: 15px;
+      border-top: 1px solid #315a47;
+      color: #d7e5d9;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .score-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .score-control {
+      padding: 6px 9px;
+      border: 1px solid #52765d;
+      border-radius: 999px;
+      color: #e6efe7;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .score-control.run {
+      border-color: #9dc94e;
+      background: rgb(197 243 106 / 12%);
+      color: var(--kridaz-lime);
+    }
+
+    .flow-panel {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .flow-heading {
+      margin: 0 0 12px;
+      color: #dce8df;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .event-flow {
+      display: grid;
+      min-height: 0;
+      grid-template-rows: repeat(6, minmax(47px, 1fr));
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 30px 38px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 5px 14px;
+      border: 1px solid #315a47;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 4%);
+    }
+
+    .event-step:not(:last-child)::after {
+      position: absolute;
+      z-index: 2;
+      bottom: -8px;
+      left: 32px;
+      width: 2px;
+      height: 9px;
+      background: #829c74;
+      content: "";
+    }
+
+    .event-number {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      background: #c5f36a;
+      color: #10241b;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event-icon {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: var(--kridaz-lime);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .event-copy {
+      margin: 0;
+      color: #f2f7f3;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .scoring-details {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .scoring-detail {
+      min-width: 0;
+      padding: 12px 15px;
+      border: 1px solid #315a47;
+      border-left: 3px solid var(--kridaz-lime);
+      border-radius: 9px;
+      background: rgb(255 255 255 / 4%);
+    }
+
+    .scoring-detail strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--kridaz-lime);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scoring-detail span {
+      display: block;
+      color: #e0ebe2;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .slide-17 {
+      --accent: var(--kridaz-blue);
+      background: #f2f6fc;
+    }
+
+    .actor-map {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: 226px 76px minmax(0, 1fr);
+    }
+
+    .actor-rail,
+    .connector-rail {
+      display: grid;
+      min-height: 0;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    .actor-card {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 13px;
+      border: 1px solid #dce5ef;
+      border-radius: 13px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .actor-illustration {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 48px;
+      color: var(--actor-accent);
+    }
+
+    .actor-illustration svg {
+      display: block;
+      width: 42px;
+      height: 48px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .actor-label {
+      margin: 0;
+      color: #1b3026;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .connector {
+      position: relative;
+      align-self: center;
+      height: 2px;
+      margin-right: 10px;
+      background: var(--connector-accent);
+    }
+
+    .connector::after {
+      position: absolute;
+      top: -4px;
+      right: -1px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid var(--connector-accent);
+      border-right: 2px solid var(--connector-accent);
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .platform-boundary {
+      position: relative;
+      min-width: 0;
+      margin: 12px 0;
+      padding: 12px 16px;
+      border: 2px solid #9eb4cd;
+      border-radius: 19px;
+      background: rgb(255 255 255 / 64%);
+    }
+
+    .platform-label {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      margin: 0;
+      padding: 2px 10px;
+      background: #f2f6fc;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .use-case-rows {
+      display: grid;
+      height: 100%;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .use-case-row {
+      display: flex;
+      min-width: 0;
+      align-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 7px 9px;
+      border-bottom: 1px solid #dce5ef;
+    }
+
+    .use-case-row:last-child {
+      border-bottom: 0;
+    }
+
+    .use-case {
+      display: inline-flex;
+      min-height: 29px;
+      align-items: center;
+      padding: 5px 10px;
+      border: 1px solid #d7e2ee;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #344b60;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .slide-18 {
+      --accent: var(--kridaz-green);
+      background: #ffffff;
+    }
+
+    .phone-showcase {
+      position: relative;
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .showcase-ground {
+      position: absolute;
+      z-index: 0;
+      top: 45px;
+      left: 0;
+      width: 320px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .phone-column {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding-top: var(--phone-offset, 0);
+    }
+
+    .phone-caption {
+      min-height: 28px;
+      margin: 0 0 6px;
+      color: #147a50;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .showcase-phone {
+      width: 100%;
+      height: 462px;
+      min-height: 0;
+      padding: 24px 10px 10px;
+      border-width: 6px;
+      border-radius: 27px;
+      box-shadow: 0 4px 12px rgb(20 37 31 / 6%), 0 20px 36px -12px rgb(20 122 80 / 16%);
+    }
+
+    .showcase-phone::before {
+      top: 8px;
+      width: 42px;
+      height: 6px;
+    }
+
+    .showcase-phone .phone-status {
+      margin: 0 3px 8px;
+      font-size: 8px;
+    }
+
+    .mock-screen {
+      display: flex;
+      min-height: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 11px 10px;
+      border-radius: 14px;
+      background: #f8fbf8;
+    }
+
+    .mock-app-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 0 0 10px;
+      color: #17352a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .mock-app-mark {
+      color: #147a50;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .sport-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sport-filter {
+      padding: 4px 6px;
+      border: 1px solid #dce5df;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .sport-filter.active {
+      border-color: #147a50;
+      background: #e8f4e9;
+      color: #145a3c;
+    }
+
+    .venue-item {
+      margin-bottom: 8px;
+      padding: 10px 9px;
+      border: 1px solid #e0e9e2;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .venue-name {
+      margin: 0 0 3px;
+      color: #19382b;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .venue-location {
+      margin: 0 0 8px;
+      color: #697770;
+      font-size: 8px;
+      font-weight: 600;
+    }
+
+    .venue-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      color: #304d3c;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .date-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3px;
+      margin-bottom: 11px;
+    }
+
+    .date-chip {
+      padding: 6px 1px;
+      border: 1px solid #dce5df;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .date-chip.selected {
+      border-color: #147a50;
+      background: #e8f4e9;
+      color: #145a3c;
+    }
+
+    .slot-heading {
+      margin: 0 0 6px;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .slot-cell {
+      padding: 8px 2px;
+      border: 1px solid #dce5df;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #52635d;
+      font-size: 7px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .slot-cell.selected {
+      border-color: #147a50;
+      background: #e8f4e9;
+      color: #145a3c;
+    }
+
+    .booking-summary {
+      margin-top: auto;
+      padding: 10px;
+      border: 1px solid #d6e8d8;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .booking-summary p {
+      margin: 0;
+      color: #52635d;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .booking-summary strong {
+      display: block;
+      margin: 4px 0 8px;
+      color: #17352a;
+      font-size: 14px;
+    }
+
+    .pay-button {
+      display: block;
+      padding: 8px 5px;
+      border-radius: 7px;
+      background: #147a50;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .wallet-balance {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background: #e8f4e9;
+    }
+
+    .wallet-balance span {
+      display: block;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .wallet-balance strong {
+      display: block;
+      margin: 4px 0 8px;
+      color: #17352a;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .add-money {
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px solid #147a50;
+      border-radius: 999px;
+      color: #147a50;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .ledger-label {
+      margin: 0 0 6px;
+      color: #52635d;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .ledger-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e3ebe5;
+      color: #30443a;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ledger-entry strong {
+      color: #147a50;
+      font-size: 8px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ledger-entry .debit {
+      color: #c25343;
+    }
+
+    .feed-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-bottom: 12px;
+      padding: 7px 2px;
+      border-bottom: 1px solid #dce5df;
+    }
+
+    .feed-tab {
+      color: #697770;
+      font-size: 7px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .feed-tab.active {
+      color: #147a50;
+    }
+
+    .feed-post {
+      display: flex;
+      min-height: 74px;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 9px;
+      padding: 10px 8px;
+      border: 1px solid #e0e9e2;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .feed-avatar {
+      display: grid;
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border-radius: 50%;
+      background: #dcefe1;
+      color: #145a3c;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .feed-post strong {
+      color: #30443a;
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .illustrative-label {
+      margin: auto 0 0;
+      padding-top: 9px;
+      color: #708178;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide dark slide-16" aria-labelledby="slide-16-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 16 / 40</p>
+      <h1 id="slide-16-title">Live scoring sequence</h1>
+    </header>
+    <main class="slide-content">
+      <div class="live-layout">
+        <section class="scoreboard-stage" aria-label="Stadium-style live scoring console">
+          <img class="scoreboard-ground" src="assets/generated/cricket-ground-isometric.svg" alt="">
+          <div class="stadium-board">
+            <div class="stadium-board-header">
+              <span>Ball-by-ball</span>
+              <span class="live-indicator">Live</span>
+            </div>
+            <div class="scoreboard-main">0–6</div>
+            <p class="scoreboard-caption">Runs supported</p>
+            <div class="stadium-board-meta">
+              <span>Wicket</span>
+              <span>Wide · No-ball · Bye</span>
+            </div>
+            <div class="score-controls" aria-label="Scoring actions">
+              <span class="score-control run">Run</span>
+              <span class="score-control">Undo</span>
+              <span class="score-control">End over</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="flow-panel" aria-label="Live scoring event flow">
+          <h2 class="flow-heading">One ball, six connected updates</h2>
+          <ol class="event-flow">
+            <li class="event-step">
+              <span class="event-number">1</span>
+              <svg class="event-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 34V15c0-3 5-3 5 0v9V9c0-3 5-3 5 0v15V12c0-3 5-3 5 0v12V16c0-3 5-3 5 0v10c0 6-4 9-10 9h-3c-3 0-5-2-7-5l-3-4c-2-3 2-6 4-3l4 4"></path></svg>
+              <p class="event-copy">Scorer taps run or wicket</p>
+            </li>
+            <li class="event-step">
+              <span class="event-number">2</span>
+              <svg class="event-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="5"></circle><circle cx="9" cy="11" r="3"></circle><circle cx="31" cy="11" r="3"></circle><circle cx="9" cy="29" r="3"></circle><circle cx="31" cy="29" r="3"></circle><path d="m12 13 5 5m6 0 5-5m-16 13 5-5m6 0 5 5"></path></svg>
+              <p class="event-copy">Socket.io sends ball event</p>
+            </li>
+            <li class="event-step">
+              <span class="event-number">3</span>
+              <svg class="event-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 32 10v9c0 8-5 13-12 17C13 32 8 27 8 19v-9l12-5Z"></path><path d="m14 20 4 4 8-9"></path></svg>
+              <p class="event-copy">Server validates</p>
+            </li>
+            <li class="event-step">
+              <span class="event-number">4</span>
+              <svg class="event-icon" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="9" rx="12" ry="5"></ellipse><path d="M8 9v20c0 3 5 6 12 6s12-3 12-6V9M8 19c0 3 5 5 12 5s12-2 12-5"></path></svg>
+              <p class="event-copy">Ball saved in database</p>
+            </li>
+            <li class="event-step">
+              <span class="event-number">5</span>
+              <svg class="event-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="20" r="3"></circle><path d="M14 14a9 9 0 0 1 0 12m6-18a17 17 0 0 1 0 24m6-28a24 24 0 0 1 0 32"></path></svg>
+              <p class="event-copy">Score broadcast to match room</p>
+            </li>
+            <li class="event-step">
+              <span class="event-number">6</span>
+              <svg class="event-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="21" height="16" rx="2"></rect><path d="M10 29h9m-4-6v6"></path><rect x="28" y="12" width="8" height="19" rx="2"></rect><path d="M31 27h2"></path></svg>
+              <p class="event-copy">Spectator screens update</p>
+            </li>
+          </ol>
+        </section>
+
+        <div class="scoring-details" aria-label="Scoring features">
+          <div class="scoring-detail"><strong>Scoring actions</strong><span>Runs 0–6, wicket, wide, no-ball, bye, undo and end over</span></div>
+          <div class="scoring-detail"><strong>Live cache</strong><span>Redis caches the live scoreboard</span></div>
+          <div class="scoring-detail"><strong>Leaderboard</strong><span>Totals update at the end of an innings</span></div>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">16</span></footer>
+  </section>
+
+  <section class="slide blue slide-17" aria-labelledby="slide-17-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 17 / 40</p>
+      <h1 id="slide-17-title">Use cases by role</h1>
+    </header>
+    <main class="slide-content">
+      <div class="actor-map" aria-label="Actors connect to use cases inside the Kridaz platform">
+        <div class="actor-rail">
+          <article class="actor-card" style="--actor-accent:#2563eb">
+            <div class="actor-illustration">
+              <svg viewBox="0 0 48 56" aria-hidden="true"><circle cx="20" cy="11" r="7"></circle><path d="M20 18v17m0-11-9 8m9-8 9 8m-9 3-8 13m8-13 9 13"></path><circle cx="39" cy="12" r="5"></circle><path d="m36 10 3 2 3-3"></path></svg>
+            </div>
+            <p class="actor-label">Player</p>
+          </article>
+          <article class="actor-card" style="--actor-accent:#147a50">
+            <div class="actor-illustration">
+              <svg viewBox="0 0 48 56" aria-hidden="true"><circle cx="24" cy="11" r="7"></circle><path d="M24 18v18m0-11-10 8m10-8 10 8m-10 3-8 12m8-12 8 12M14 34h20"></path><path d="m35 8 4 4-4 4m4-4h5"></path></svg>
+            </div>
+            <p class="actor-label">Sports professional</p>
+          </article>
+          <article class="actor-card" style="--actor-accent:#e5a33b">
+            <div class="actor-illustration">
+              <svg viewBox="0 0 48 56" aria-hidden="true"><circle cx="20" cy="11" r="7"></circle><path d="M20 18v18m0-11-10 8m10-8 10 8m-10 3-8 12m8-12 8 12"></path><path d="M31 25h10v10H31zM31 29h10m-5-4v10"></path></svg>
+            </div>
+            <p class="actor-label">Venue owner</p>
+          </article>
+          <article class="actor-card" style="--actor-accent:#e86e5b">
+            <div class="actor-illustration">
+              <svg viewBox="0 0 48 56" aria-hidden="true"><circle cx="24" cy="12" r="7"></circle><path d="M24 19v17m0-10-10 8m10-8 10 8m-10 3-8 12m8-12 8 12"></path><path d="M34 7h9v10h-9z"></path><circle cx="38" cy="12" r="1"></circle></svg>
+            </div>
+            <p class="actor-label">Platform admin</p>
+          </article>
+        </div>
+
+        <div class="connector-rail" aria-hidden="true">
+          <div class="connector" style="--connector-accent:#2563eb"></div>
+          <div class="connector" style="--connector-accent:#147a50"></div>
+          <div class="connector" style="--connector-accent:#e5a33b"></div>
+          <div class="connector" style="--connector-accent:#e86e5b"></div>
+        </div>
+
+        <section class="platform-boundary" aria-label="Kridaz platform use cases">
+          <p class="platform-label">Kridaz platform</p>
+          <div class="use-case-rows">
+            <div class="use-case-row">
+              <span class="use-case">Book venues</span>
+              <span class="use-case">Host or join games</span>
+              <span class="use-case">Manage team and wallet</span>
+              <span class="use-case">Use community</span>
+              <span class="use-case">Search professionals</span>
+              <span class="use-case">View scores</span>
+            </div>
+            <div class="use-case-row">
+              <span class="use-case">Register and complete KYC</span>
+              <span class="use-case">Score matches</span>
+              <span class="use-case">View analytics dashboard</span>
+            </div>
+            <div class="use-case-row">
+              <span class="use-case">Complete KYC</span>
+              <span class="use-case">Manage venue and slots</span>
+              <span class="use-case">View analytics</span>
+            </div>
+            <div class="use-case-row">
+              <span class="use-case">Approve KYC</span>
+              <span class="use-case">Moderate the platform</span>
+              <span class="use-case">Oversee venues</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">17</span></footer>
+  </section>
+
+  <section class="slide slide-18" aria-labelledby="slide-18-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 18 / 40</p>
+      <h1 id="slide-18-title">Screens: booking and wallet</h1>
+    </header>
+    <main class="slide-content">
+      <div class="phone-showcase" aria-label="Four illustrative HTML phone mockups">
+        <img class="showcase-ground" src="assets/generated/cricket-ground-isometric.svg" alt="">
+
+        <article class="phone-column" style="--phone-offset:0">
+          <h2 class="phone-caption">Venue listing</h2>
+          <div class="phone-frame showcase-phone">
+            <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+            <div class="mock-screen">
+              <h3 class="mock-app-title"><span>Find a venue</span><span class="mock-app-mark">KRIDAZ</span></h3>
+              <div class="sport-filters" aria-label="Sport filters">
+                <span class="sport-filter active">All</span><span class="sport-filter">Cricket</span><span class="sport-filter">Football</span><span class="sport-filter">Badminton</span>
+              </div>
+              <article class="venue-item">
+                <h4 class="venue-name">Green Arena Turf</h4>
+                <p class="venue-location">Gachibowli</p>
+                <div class="venue-meta"><span>₹1,200/hr</span><span>★ 4.6</span></div>
+              </article>
+              <article class="venue-item">
+                <h4 class="venue-name">Striker's Ground</h4>
+                <p class="venue-location">Madhapur</p>
+                <div class="venue-meta"><span>₹900/hr</span><span>★ 4.4</span></div>
+              </article>
+              <p class="illustrative-label">Illustrative HTML mockup · screenshot slot</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="phone-column" style="--phone-offset:16px">
+          <h2 class="phone-caption">Slot booking</h2>
+          <div class="phone-frame showcase-phone">
+            <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+            <div class="mock-screen">
+              <h3 class="mock-app-title"><span>Choose your slot</span><span class="mock-app-mark">KRIDAZ</span></h3>
+              <div class="date-strip" aria-label="Date selector">
+                <span class="date-chip">Mon<br>8</span><span class="date-chip selected">Tue<br>9</span><span class="date-chip">Wed<br>10</span><span class="date-chip">Thu<br>11</span><span class="date-chip">Fri<br>12</span>
+              </div>
+              <p class="slot-heading">60-min slots</p>
+              <div class="slot-grid" aria-label="60-minute slot grid">
+                <span class="slot-cell">60 min</span><span class="slot-cell selected">60 min</span><span class="slot-cell">60 min</span>
+                <span class="slot-cell">60 min</span><span class="slot-cell selected">60 min</span><span class="slot-cell">60 min</span>
+              </div>
+              <div class="booking-summary">
+                <p>2 slots • Tue 9</p>
+                <strong>₹2,400</strong>
+                <span class="pay-button">Confirm &amp; Pay securely</span>
+              </div>
+              <p class="illustrative-label">Illustrative HTML mockup · screenshot slot</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="phone-column" style="--phone-offset:7px">
+          <h2 class="phone-caption">Wallet ledger</h2>
+          <div class="phone-frame showcase-phone">
+            <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+            <div class="mock-screen">
+              <h3 class="mock-app-title"><span>Wallet</span><span class="mock-app-mark">KRIDAZ</span></h3>
+              <div class="wallet-balance">
+                <span>Available credits</span>
+                <strong>₹1,850</strong>
+                <span class="add-money">+Add money</span>
+              </div>
+              <p class="ledger-label">Transactions</p>
+              <div class="ledger-entry"><span>Refund Green Arena</span><strong>+₹600</strong></div>
+              <div class="ledger-entry"><span>Slot booking</span><strong class="debit">-₹2,400</strong></div>
+              <div class="ledger-entry"><span>Top-up via Razorpay</span><strong>+₹3,000</strong></div>
+              <div class="ledger-entry"><span>Game split Hawks</span><strong class="debit">-₹171</strong></div>
+              <p class="illustrative-label">Illustrative HTML mockup · screenshot slot</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="phone-column" style="--phone-offset:20px">
+          <h2 class="phone-caption">Community feed</h2>
+          <div class="phone-frame showcase-phone">
+            <div class="phone-status"><span>9:41</span><span>4G · 100%</span></div>
+            <div class="mock-screen">
+              <h3 class="mock-app-title"><span>Community</span><span class="mock-app-mark">KRIDAZ</span></h3>
+              <div class="feed-tabs" aria-label="Community sections">
+                <span class="feed-tab active">Feed</span><span class="feed-tab">Reels</span><span class="feed-tab">Followers</span><span class="feed-tab">Groups</span>
+              </div>
+              <article class="feed-post"><span class="feed-avatar">AR</span><strong>Arjun R.</strong></article>
+              <article class="feed-post"><span class="feed-avatar">IS</span><strong>Imran S.</strong></article>
+              <p class="illustrative-label">Illustrative HTML mockup · screenshot slot</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">18</span></footer>
+  </section>
+</body>
+</html>

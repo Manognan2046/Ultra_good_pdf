@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Kridaz · Slides 7–9</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .slide {
+      --accent: var(--kridaz-green);
+    }
+
+    .slide-header {
+      margin-bottom: 15px;
+    }
+
+    .slide-content {
+      flex: 0 0 535px;
+      height: 535px;
+    }
+
+    .slide-7 {
+      --accent: var(--kridaz-green);
+    }
+
+    .comparison {
+      display: grid;
+      height: 100%;
+      grid-template-rows: 79px repeat(7, minmax(0, 1fr)) 40px;
+      gap: 5px;
+    }
+
+    .comparison-head,
+    .comparison-row {
+      display: grid;
+      grid-template-columns: minmax(270px, 1.1fr) repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .comparison-head {
+      align-items: end;
+      padding-bottom: 4px;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: end;
+      padding: 0 14px 12px;
+      color: #64746b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .app-tile {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 15px;
+      border: 1px solid #dfe7e2;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .app-tile.kridaz {
+      border-color: #9bc55c;
+      background: #eff8d7;
+      box-shadow: var(--kridaz-shadow-lifted);
+    }
+
+    .app-monogram {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #dce5df;
+      border-radius: 12px;
+      background: #f3f6f4;
+      color: var(--kridaz-ink);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .app-tile.kridaz .app-monogram {
+      border-color: #b7d77f;
+      background: #dff3a8;
+      color: #335b21;
+    }
+
+    .app-title {
+      color: var(--kridaz-ink);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .app-source {
+      margin-top: 4px;
+      color: #74837a;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .comparison-row {
+      align-items: center;
+      min-height: 0;
+      border: 1px solid #e0e7e2;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 3px 9px rgb(20 37 31 / 3%);
+    }
+
+    .comparison-row > * {
+      height: 100%;
+    }
+
+    .feature-name {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      color: #263a30;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .comparison-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 9px;
+      border-left: 1px solid #edf1ee;
+      color: #52635d;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .comparison-cell.kridaz-cell {
+      border-left-color: #d8e8b5;
+      background: rgb(239 248 215 / 55%);
+      color: #36592a;
+    }
+
+    .status-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .status-icon.check {
+      padding: 3px;
+      border-radius: 50%;
+      background: #e8f4e9;
+      stroke: var(--kridaz-green);
+    }
+
+    .status-icon.dash {
+      padding: 4px;
+      border-radius: 50%;
+      background: #f0f2f1;
+      stroke: #85918b;
+    }
+
+    .status-icon.clock {
+      padding: 2px;
+      border: 1px solid #e6b458;
+      border-radius: 50%;
+      background: #fff8e9;
+      stroke: #b37b1e;
+    }
+
+    .comparison-footnote {
+      display: flex;
+      align-items: center;
+      padding: 0 13px;
+      border-left: 3px solid var(--kridaz-amber);
+      border-radius: 5px;
+      background: #fffbf2;
+      color: #5c5b51;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .slide-8 {
+      --accent: var(--kridaz-lime);
+      background: var(--kridaz-deep);
+      color: #f8fafc;
+    }
+
+    .slide-8::before {
+      background:
+        radial-gradient(ellipse at 88% 26%, rgb(197 243 106 / 12%), transparent 29%),
+        radial-gradient(ellipse at 15% 82%, rgb(56 189 248 / 7%), transparent 35%);
+    }
+
+    .slide-8 .eyebrow {
+      color: var(--kridaz-lime);
+    }
+
+    .slide-8 h1 {
+      color: #f8fafc;
+    }
+
+    .slide-8 .lead {
+      color: #c3d2c8;
+    }
+
+    .slide-8 .slide-content {
+      flex: 0 0 503px;
+      height: 503px;
+    }
+
+    .convergence {
+      position: relative;
+      display: grid;
+      height: 100%;
+      grid-template-rows: 330px 1fr;
+    }
+
+    .venn-art {
+      position: absolute;
+      inset: 4px 0 auto;
+      width: 100%;
+      height: 330px;
+      overflow: visible;
+    }
+
+    .convergence-headings {
+      position: relative;
+      display: block;
+      padding: 0;
+      pointer-events: none;
+    }
+
+    .circle-heading {
+      position: absolute;
+      top: 67px;
+      display: flex;
+      width: 212px;
+      height: 212px;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-radius: 50%;
+      color: #eef4f0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .circle-heading:nth-child(1) {
+      left: 176px;
+    }
+
+    .circle-heading:nth-child(2) {
+      left: 468px;
+    }
+
+    .circle-heading:nth-child(3) {
+      left: 760px;
+    }
+
+    .circle-heading.muted {
+      color: #c8d4cd;
+    }
+
+    .circle-heading.gap {
+      color: #ffd3ca;
+    }
+
+    .circle-heading.solution {
+      color: #dfff9f;
+    }
+
+    .convergence-lists {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 15px;
+      padding: 4px 24px 0;
+    }
+
+    .convergence-list {
+      display: flex;
+      min-height: 166px;
+      align-items: center;
+      padding: 15px 18px;
+      border: 1px solid #315a47;
+      border-radius: 10px;
+      background: rgb(16 36 27 / 84%);
+      box-shadow: var(--kridaz-shadow-deep);
+    }
+
+    .convergence-list.gap-list {
+      border-color: #815145;
+      background: rgb(65 35 32 / 82%);
+    }
+
+    .convergence-list.solution-list {
+      border-color: #799942;
+      background: rgb(31 56 34 / 88%);
+    }
+
+    .convergence-list ul {
+      display: grid;
+      width: 100%;
+      gap: 13px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .convergence-list li {
+      position: relative;
+      padding-left: 16px;
+      color: #d2ded6;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .convergence-list li::before {
+      position: absolute;
+      top: 0.45em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8db4a0;
+      content: "";
+    }
+
+    .gap-list li::before {
+      background: var(--kridaz-coral);
+    }
+
+    .solution-list li {
+      color: #e2f5d0;
+    }
+
+    .solution-list li::before {
+      background: var(--kridaz-lime);
+    }
+
+    .slide-9 {
+      --accent: var(--kridaz-green);
+    }
+
+    .persona-strip {
+      display: grid;
+      height: 100%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      padding-top: 8px;
+    }
+
+    .persona-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      padding: 17px 18px 16px;
+      border: 1px solid #e1e8e3;
+      border-top: 4px solid var(--persona-color);
+      border-radius: 11px;
+      background: #ffffff;
+      box-shadow: var(--kridaz-shadow-card);
+    }
+
+    .persona-avatar {
+      width: 91px;
+      height: 91px;
+      margin: 0 0 5px;
+      overflow: visible;
+    }
+
+    .persona-avatar .avatar-line {
+      fill: none;
+      stroke: #14251f;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .persona-avatar .avatar-skin {
+      stroke: #14251f;
+      stroke-width: 2;
+    }
+
+    .persona-avatar .avatar-shirt {
+      stroke: #14251f;
+      stroke-width: 2;
+    }
+
+    .persona-title {
+      margin: 3px 0 13px;
+      color: var(--kridaz-ink);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .persona-accent {
+      width: 35px;
+      height: 3px;
+      margin: 0 0 15px;
+      border-radius: 3px;
+      background: var(--persona-color);
+    }
+
+    .persona-list {
+      display: grid;
+      flex: 1 1 auto;
+      width: 100%;
+      align-content: space-evenly;
+      gap: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .persona-list li {
+      display: grid;
+      min-height: 53px;
+      grid-template-columns: 27px minmax(0, 1fr);
+      align-items: start;
+      gap: 9px;
+      color: #44564b;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .persona-bullet {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--persona-color) 35%, white);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--persona-color) 11%, white);
+      color: var(--persona-color);
+      font-size: 12px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide blue slide-7" aria-labelledby="slide-7-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 7 / 40</p>
+      <h1 id="slide-7-title">Literature survey: existing apps</h1>
+    </header>
+    <main class="slide-content">
+      <div class="comparison">
+        <div class="comparison-head">
+          <div class="feature-head">Feature</div>
+          <div class="app-tile">
+            <span class="app-monogram" aria-hidden="true">P</span>
+            <span><span class="app-title">Playo</span><span class="app-source">[5] · App Store listing</span></span>
+          </div>
+          <div class="app-tile">
+            <span class="app-monogram" aria-hidden="true">H</span>
+            <span><span class="app-title">Hudle</span><span class="app-source">[6] · App Store listing</span></span>
+          </div>
+          <div class="app-tile kridaz">
+            <span class="app-monogram" aria-hidden="true">K</span>
+            <span><span class="app-title">Kridaz design</span><span class="app-source">Platform proposal</span></span>
+          </div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Venue booking</div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="m5 12 5 5L19 7"></path></svg><span>Yes</span></div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Finding players</div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="m5 12 5 5L19 7"></path></svg><span>Yes</span></div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Coaches or trainers</div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="m5 12 5 5L19 7"></path></svg><span>Yes, after KYC</span></div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Split payment</div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon clock" viewBox="0 0 24 24" role="img" aria-label="Planned"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Planned automation</span></div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Skill rating</div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Listed"><path d="m5 12 5 5L19 7"></path></svg><span>Listed</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="m5 12 5 5L19 7"></path></svg><span>Leaderboard</span></div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Verified match officials</div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="m5 12 5 5L19 7"></path></svg><span>Yes</span></div>
+        </div>
+        <div class="comparison-row">
+          <div class="feature-name">Ball-by-ball cricket scoring</div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell"><svg class="status-icon dash" viewBox="0 0 24 24" role="img" aria-label="Not seen"><path d="M6 12h12"></path></svg><span>Not seen</span></div>
+          <div class="comparison-cell kridaz-cell"><svg class="status-icon check" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="m5 12 5 5L19 7"></path></svg><span>Yes</span></div>
+        </div>
+        <div class="comparison-footnote">Based on App Store listings only. 'Not seen' does not prove the app lacks the feature.</div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">7</span></footer>
+  </section>
+
+  <section class="slide dark slide-8" aria-labelledby="slide-8-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 8 / 40</p>
+      <h1 id="slide-8-title">Research gap</h1>
+      <p class="lead">Three strands of work converge in one connected sports platform.</p>
+    </header>
+    <main class="slide-content">
+      <div class="convergence">
+        <svg class="venn-art" viewBox="0 0 1168 330" role="img" aria-label="Three overlapping circles converge into the Kridaz solution">
+          <defs>
+            <radialGradient id="solved-fill" cx="45%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#557c65" stop-opacity="0.62"></stop>
+              <stop offset="100%" stop-color="#254b39" stop-opacity="0.76"></stop>
+            </radialGradient>
+            <radialGradient id="gap-fill" cx="48%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#9a5849" stop-opacity="0.55"></stop>
+              <stop offset="100%" stop-color="#512f2d" stop-opacity="0.72"></stop>
+            </radialGradient>
+            <radialGradient id="solution-fill" cx="48%" cy="35%" r="72%">
+              <stop offset="0%" stop-color="#c5f36a" stop-opacity="0.34"></stop>
+              <stop offset="100%" stop-color="#446528" stop-opacity="0.72"></stop>
+            </radialGradient>
+            <marker id="converge-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M1 1 8 5 1 9" fill="none" stroke="#c5f36a" stroke-width="2"></path>
+            </marker>
+          </defs>
+          <path d="M380 118C520 76 730 76 872 118" fill="none" stroke="#c5f36a" stroke-width="2" stroke-dasharray="7 8" marker-end="url(#converge-arrow)"></path>
+          <path d="M656 172C730 136 806 132 870 154" fill="none" stroke="#e86e5b" stroke-width="2" stroke-dasharray="7 8" marker-end="url(#converge-arrow)"></path>
+          <circle cx="282" cy="169" r="133" fill="url(#solved-fill)" stroke="#6b947a" stroke-width="2"></circle>
+          <circle cx="574" cy="169" r="133" fill="url(#gap-fill)" stroke="#e86e5b" stroke-width="2"></circle>
+          <circle cx="866" cy="169" r="133" fill="url(#solution-fill)" stroke="#c5f36a" stroke-width="2"></circle>
+          <circle cx="866" cy="169" r="143" fill="none" stroke="#c5f36a" stroke-width="2" stroke-opacity="0.24"></circle>
+        </svg>
+        <div class="convergence-headings" aria-hidden="true">
+          <div class="circle-heading muted">Already solved</div>
+          <div class="circle-heading gap">Weak in reviewed work</div>
+          <div class="circle-heading solution">What Kridaz combines</div>
+        </div>
+        <div class="convergence-lists">
+          <div class="convergence-list">
+            <ul>
+              <li>Online slot booking</li>
+              <li>Owner and admin management</li>
+              <li>Finding nearby players</li>
+            </ul>
+          </div>
+          <div class="convergence-list gap-list">
+            <ul>
+              <li>No verification flow for match officials</li>
+              <li>Match scoring not covered</li>
+              <li>Limited testing evidence in the papers</li>
+            </ul>
+          </div>
+          <div class="convergence-list solution-list">
+            <ul>
+              <li>KYC-verified professionals</li>
+              <li>Live scoring and leaderboard</li>
+              <li>Booking, wallet and community in one app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">8</span></footer>
+  </section>
+
+  <section class="slide slide-9" aria-labelledby="slide-9-title">
+    <header class="slide-header">
+      <p class="eyebrow">KRIDAZ · INTERNSHIP PROJECT · 9 / 40</p>
+      <h1 id="slide-9-title">Proposed solution by user</h1>
+    </header>
+    <main class="slide-content">
+      <div class="persona-strip">
+        <article class="persona-card" style="--persona-color: #147a50">
+          <svg class="persona-avatar" viewBox="0 0 96 96" role="img" aria-label="Player avatar with ball">
+            <path class="avatar-line" d="M15 81c2-17 13-27 33-27s31 10 33 27v7H15z" fill="#147a50"></path>
+            <path class="avatar-skin" d="M31 38c0-15 7-24 18-24s18 9 18 24-7 24-18 24-18-9-18-24z" fill="#c98d67"></path>
+            <path d="M31 35c1-16 8-24 19-24 10 0 17 7 18 21-7 1-13-3-18-10-4 7-10 11-19 13z" fill="#14251f" stroke="#14251f" stroke-width="2"></path>
+            <circle cx="74" cy="75" r="11" fill="#ffffff" stroke="#e5a33b" stroke-width="2"></circle>
+            <path d="m69 69 5 5 5-5m-10 12 5-5 5 5" fill="none" stroke="#147a50" stroke-width="2"></path>
+          </svg>
+          <h2 class="persona-title">Players</h2>
+          <span class="persona-accent"></span>
+          <ul class="persona-list">
+            <li><span class="persona-bullet">⌖</span><span>Search venues and book hourly slots</span></li>
+            <li><span class="persona-bullet">↗</span><span>Host or join games</span></li>
+            <li><span class="persona-bullet">▣</span><span>Manage team and wallet</span></li>
+            <li><span class="persona-bullet">★</span><span>Follow the community and leaderboard</span></li>
+          </ul>
+        </article>
+        <article class="persona-card" style="--persona-color: #2563eb">
+          <svg class="persona-avatar" viewBox="0 0 96 96" role="img" aria-label="Sports professional avatar with whistle">
+            <path class="avatar-line" d="M15 81c2-17 13-27 33-27s31 10 33 27v7H15z" fill="#2563eb"></path>
+            <path class="avatar-skin" d="M31 38c0-15 7-24 18-24s18 9 18 24-7 24-18 24-18-9-18-24z" fill="#e0af87"></path>
+            <path d="M31 35c1-16 8-24 19-24 10 0 17 7 18 21-7 1-13-3-18-10-4 7-10 11-19 13z" fill="#14251f" stroke="#14251f" stroke-width="2"></path>
+            <path d="M73 63v9c0 5-4 9-9 9h-5v-8h5v-7m0 7h-5" fill="none" stroke="#e5a33b" stroke-width="2"></path>
+            <circle cx="58" cy="76" r="3" fill="#e5a33b"></circle>
+          </svg>
+          <h2 class="persona-title">Professionals</h2>
+          <span class="persona-accent"></span>
+          <ul class="persona-list">
+            <li><span class="persona-bullet">＋</span><span>Register as umpire or coach</span></li>
+            <li><span class="persona-bullet">✓</span><span>Complete KYC</span></li>
+            <li><span class="persona-bullet">●</span><span>Score matches</span></li>
+            <li><span class="persona-bullet">▥</span><span>View analytics dashboard</span></li>
+          </ul>
+        </article>
+        <article class="persona-card" style="--persona-color: #e5a33b">
+          <svg class="persona-avatar" viewBox="0 0 96 96" role="img" aria-label="Venue owner avatar with key">
+            <path class="avatar-line" d="M15 81c2-17 13-27 33-27s31 10 33 27v7H15z" fill="#e5a33b"></path>
+            <path class="avatar-skin" d="M31 38c0-15 7-24 18-24s18 9 18 24-7 24-18 24-18-9-18-24z" fill="#8d5d42"></path>
+            <path d="M31 35c1-16 8-24 19-24 10 0 17 7 18 21-7 1-13-3-18-10-4 7-10 11-19 13z" fill="#14251f" stroke="#14251f" stroke-width="2"></path>
+            <circle cx="69" cy="75" r="6" fill="none" stroke="#14251f" stroke-width="2"></circle>
+            <path d="M74 75h11m-4 0v5m-4-5v4" fill="none" stroke="#14251f" stroke-width="2"></path>
+          </svg>
+          <h2 class="persona-title">Venue owners</h2>
+          <span class="persona-accent"></span>
+          <ul class="persona-list">
+            <li><span class="persona-bullet">✓</span><span>Verify the venue</span></li>
+            <li><span class="persona-bullet">◷</span><span>Publish hours and slots</span></li>
+            <li><span class="persona-bullet">↗</span><span>Receive bookings and payouts</span></li>
+            <li><span class="persona-bullet">▥</span><span>Track occupancy and earnings</span></li>
+          </ul>
+        </article>
+        <article class="persona-card" style="--persona-color: #e86e5b">
+          <svg class="persona-avatar" viewBox="0 0 96 96" role="img" aria-label="Platform administrator avatar with shield badge">
+            <path class="avatar-line" d="M15 81c2-17 13-27 33-27s31 10 33 27v7H15z" fill="#e86e5b"></path>
+            <path class="avatar-skin" d="M31 38c0-15 7-24 18-24s18 9 18 24-7 24-18 24-18-9-18-24z" fill="#b87756"></path>
+            <path d="M31 35c1-16 8-24 19-24 10 0 17 7 18 21-7 1-13-3-18-10-4 7-10 11-19 13z" fill="#14251f" stroke="#14251f" stroke-width="2"></path>
+            <path d="m74 63 12 5v8c0 7-5 11-12 15-7-4-12-8-12-15v-8z" fill="#ffffff" stroke="#14251f" stroke-width="2"></path>
+            <path d="m69 75 4 4 7-8" fill="none" stroke="#e86e5b" stroke-width="2"></path>
+          </svg>
+          <h2 class="persona-title">Administrators</h2>
+          <span class="persona-accent"></span>
+          <ul class="persona-list">
+            <li><span class="persona-bullet">✓</span><span>Approve KYC</span></li>
+            <li><span class="persona-bullet">◇</span><span>Moderate content</span></li>
+            <li><span class="persona-bullet">⌂</span><span>Oversee venue inventory</span></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+    <footer class="slide-footer"><span>SAAVIK SOLUTIONS · SUMMER 2026</span><span class="page-number">9</span></footer>
+  </section>
+</body>
+</html>
